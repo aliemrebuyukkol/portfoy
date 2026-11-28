@@ -6,26 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141A30">
 <title>Muchineko — Ali Emre Büyükkol</title>
-<meta name="description" content="Muchineko: krem kâğıt ve mürekkepten bir şehrin çatılarında kedini koşturduğun yatay iPhone oyunu. Ne kadar tok olduğun, nasıl zıpladığını belirler.">
+<meta name="description" content="Muchineko: krem kâğıt ve mürekkepten bir şehrin çatılarında kedini koşturduğun yatay iPhone oyunu. iPhone için App Store’da ücretsiz.">
 <meta property="og:title" content="Muchineko">
-<meta property="og:description" content="Kedi kendi koşar, sen zıplatırsın. Tokluk ne kadarsa sıçrayış o kadar.">
+<meta property="og:description" content="Kedini çatıdan çatıya zıplat. Muchineko iPhone için App Store’da ücretsiz.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://buyukkol.com/muchineko.html">
 <meta property="og:url" content="https://buyukkol.com/muchineko.html">
 <meta property="og:site_name" content="Büyükkol">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://buyukkol.com/img/og-muchineko.png">
-<meta property="og:image:secure_url" content="https://buyukkol.com/img/og-muchineko.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://buyukkol.com/img/og-muchineko-launch.jpg">
+<meta property="og:image:secure_url" content="https://buyukkol.com/img/og-muchineko-launch.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Piksel ormanda çiçekli ağacın altında kediler ve Muchineko oyun kartı.">
+<meta property="og:image:alt" content="Muchineko App Store görseli: Mochi çatıların arasında zıplıyor.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muchineko">
-<meta name="twitter:description" content="Kedi kendi koşar, sen zıplatırsın. Tokluk ne kadarsa sıçrayış o kadar.">
-<meta name="twitter:image" content="https://buyukkol.com/img/og-muchineko.png">
-<meta name="twitter:image:alt" content="Piksel ormanda çiçekli ağacın altında kediler ve Muchineko oyun kartı.">
+<meta name="twitter:description" content="Kedini çatıdan çatıya zıplat. Muchineko iPhone için App Store’da ücretsiz.">
+<meta name="twitter:image" content="https://buyukkol.com/img/og-muchineko-launch.jpg">
+<meta name="twitter:image:alt" content="Muchineko App Store görseli: Mochi çatıların arasında zıplıyor.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23141A30'/%3E%3Crect x='3' y='6' width='10' height='7' fill='%23F3ECDD'/%3E%3Crect x='3' y='4' width='2' height='2' fill='%23F3ECDD'/%3E%3Crect x='11' y='4' width='2' height='2' fill='%23F3ECDD'/%3E%3Crect x='9' y='6' width='4' height='3' fill='%23141A30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -41,14 +41,16 @@
 .hint{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:30px;z-index:2;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:#E4DDEC;text-shadow:0 1px 0 rgba(14,16,30,.9)}
 @media (max-width:420px){.hint{display:none}}
 .intro{display:flex;flex-direction:column;gap:18px;padding-top:8px}
-.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.title-row{display:flex;align-items:center;gap:14px}
+.title-row > div:last-child{min-width:0}
 .mark{width:64px;height:64px;border-radius:14px;background:#1E2442;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;flex:0 0 64px}
 .mark svg{width:40px;height:40px}
 h1{color:var(--accent)}
 .sub{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,24px);color:var(--text);margin-top:4px}
-.status{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-left:0;border-radius:4px;padding:14px 16px;font-size:15px;color:var(--muted)}
-.status b{color:var(--text);font-weight:600}
-.status .led{flex:0 0 10px;height:10px;margin-top:7px;background:#FFD28A;box-shadow:0 0 0 3px rgba(255,210,138,.18)}
+.store-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.store-row .btn{background:var(--accent)}
+.store-row .btn:hover{background:#ffd2e6}
+.store-note{font-size:14px;color:var(--muted)}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .feat .card{padding:18px}
@@ -56,8 +58,8 @@ h1{color:var(--accent)}
 .bays{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
 .bays li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;font-size:15px}
 .bays span{font-family:var(--pixel);font-size:13px;color:var(--soft);flex:0 0 46px}
-.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 14px;margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
-.shot{flex:0 0 clamp(280px,78vw,520px);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:8px var(--pad) 14px;margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
+.shot{flex:0 0 clamp(280px,85vw,580px);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 6px #0E1222,0 0 0 7px var(--line2);background:#F1ECE1}
 .shot figcaption{font-size:14px;color:var(--muted);text-align:center}
 .build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
@@ -89,10 +91,13 @@ h1{color:var(--accent)}
 <section class="intro" aria-labelledby="baslik">
 <div class="title-row">
 <div class="mark" aria-hidden="true"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="4" width="8" height="5" fill="#F3ECDD"/><rect x="1" y="2" width="2" height="2" fill="#F3ECDD"/><rect x="7" y="2" width="2" height="2" fill="#F3ECDD"/><rect x="5" y="4" width="4" height="3" fill="#1A1A1A"/><rect x="7" y="2" width="2" height="2" fill="#1A1A1A"/><rect x="2" y="5" width="1" height="1" fill="#1A1A1A"/><rect x="6" y="5" width="1" height="1" fill="#F3ECDD"/><rect x="0" y="5" width="1" height="2" fill="#F3ECDD"/></svg></div>
-<div><p class="eyebrow">OYUN · iPHONE · YATAY</p><h1 id="baslik">Muchineko</h1><p class="sub">むちねこ · Küçük bir çatı macerası</p></div>
+<div><p class="eyebrow">OYUN · iPHONE · APP STORE’DA</p><h1 id="baslik">Muchineko</h1><p class="sub">むちねこ · Küçük bir çatı macerası</p></div>
 </div>
 <p class="lead">Krem kâğıt ve mürekkepten çizilmiş bir şehrin çatılarında kedin kendi koşar; sen yalnızca zıplatırsın. Asıl mesele ne kadar tok olduğun: yediğin mama sıçrayışını değiştirir, rotayı ona göre okursun.</p>
-<div class="status" role="note"><span class="led" aria-hidden="true"></span><p><b>Yakında App Store'da.</b> Sürüm 1.0 yayına hazırlanıyor. Ücretsiz indirilir; yayımlandığında indirme bağlantısı burada olacak.</p></div>
+<div class="store-row">
+<a class="btn" id="store-download" href="https://apps.apple.com/app/muchineko/id6823656419">App Store’dan ücretsiz indir</a>
+<p class="store-note">Uygulama içi satın alımlar var.</p>
+</div>
 <div class="facts" aria-label="Oyun bilgileri"><span class="chip">iPhone · iOS 18+</span><span class="chip">Yatay oynanır</span><span class="chip">10 harita · 81 rota</span><span class="chip">21 kedi</span><span class="chip">11 dil</span><span class="chip">Çevrimdışı oynanır</span></div>
 </section>
 
@@ -142,12 +147,13 @@ h1{color:var(--accent)}
 <div class="section-head"><p class="eyebrow">04 · EKRANLAR</p></div>
 <h2 id="ekranlar">Oyundan kareler</h2>
 <div class="shots" tabindex="0" aria-label="Ekran görüntüleri, yatay kaydırılabilir">
-<figure class="shot"><img src="img/muchineko-v1-ana.webp" width="1200" height="637" loading="lazy" alt="Muchineko ana ekranı: 'Bir lokma daha.' başlığı, Çatılara çık düğmesi, Görevler, Rotalar, Kediler, Koleksiyon ve Bugün kartları, çatıda yatan siyah beyaz kedi Mochi."><figcaption>Ana ekran</figcaption></figure>
-<figure class="shot"><img src="img/muchineko-v1-kosu.webp" width="1200" height="637" loading="lazy" alt="Koşu: mürekkep çizimi çatıların üstünde zıplayan kedi, tokluk göstergesi ve havada mama taneleri."><figcaption>Sessiz Çatılar'da koşu</figcaption></figure>
-<figure class="shot"><img src="img/muchineko-v1-harita.webp" width="1200" height="637" loading="lazy" alt="Ayın Arka Sokağı serisinden bir rota: gece çatıları ve ışıklar."><figcaption>Ayın Arka Sokağı</figcaption></figure>
-<figure class="shot"><img src="img/muchineko-v1-pazar.webp" width="1200" height="637" loading="lazy" alt="Özel harita Gece Pazarı: tezgâh ışıklarının arasında koşan kedi."><figcaption>Özel harita: Gece Pazarı</figcaption></figure>
-<figure class="shot"><img src="img/muchineko-v1-kediler.webp" width="1200" height="637" loading="lazy" alt="Kediler ekranı: farklı renk ve desenlerde kedi kartları."><figcaption>Yirmi bir kedi</figcaption></figure>
-<figure class="shot"><img src="img/muchineko-v1-widget.webp" width="1200" height="637" loading="lazy" alt="Ana ekran widget'ı: Mochi, sabah, öğle ve akşam öğünleri, Kuru, Yaş ve Balık mama düğmeleri, Sev düğmesi."><figcaption>Günlük besleme widget'ı</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-01-hero.webp" data-src-en="img/muchineko-store-en-01-hero.webp" width="1434" height="660" loading="lazy" alt="Mochi gündüz çatıların arasında zıplıyor. Havada mama taneleri, üstte tokluk göstergesi var."><figcaption>Çatılarda bir kedi</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-02-fullness.webp" data-src-en="img/muchineko-store-en-02-fullness.webp" width="1434" height="660" loading="lazy" alt="Mochi bir çatının kenarında. Tokluk göstergesi ve farklı yüksekliklerde mama taneleri görünüyor."><figcaption>Tokluk bir strateji</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-03-maps.webp" data-src-en="img/muchineko-store-en-03-maps.webp" width="1434" height="660" loading="lazy" alt="Mochi ay ışığında çatılar arasında zıplıyor. Karanlık rota, aydınlık pencereler ve bir ışık bölgesi görünüyor."><figcaption>10 harita, 81 rota</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-04-special.webp" data-src-en="img/muchineko-store-en-04-special.webp" width="1434" height="660" loading="lazy" alt="Mochi ışıklı tezgâhların ve flamaların bulunduğu gece pazarında koşuyor."><figcaption>Özel harita: Gece Pazarı</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-05-cats.webp" data-src-en="img/muchineko-store-en-05-cats.webp" width="1434" height="660" loading="lazy" alt="Kediler ekranında Mochi ve farklı desenlere sahip kedi kartları."><figcaption>Yirmi bir kedi</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-06-widget.webp" data-src-en="img/muchineko-store-en-06-widget.webp" width="1434" height="660" loading="lazy" alt="Ana ekran widget’ında Mochi, öğün göstergesi ve mama seçenekleri."><figcaption>Günlük besleme widget’ı</figcaption></figure>
+<figure class="shot"><img src="img/muchineko-store-tr-07-offline.webp" data-src-en="img/muchineko-store-en-07-offline.webp" width="1434" height="660" loading="lazy" alt="Muchineko ana ekranında Mochi, Çatılara çık düğmesi ve görev, rota, kedi kartları."><figcaption>Çevrimdışı oyun</figcaption></figure>
 </div>
 </section>
 
@@ -174,7 +180,7 @@ h1{color:var(--accent)}
 </footer>
 <script src="engine.js"></script>
 <script src="lightbox.js" defer></script>
-<script src="i18n.js" defer></script>
+<script src="i18n.js?v=muchineko-1" defer></script>
 <script>
 "use strict";
 (function () {

@@ -340,11 +340,13 @@
     },
     muchineko: {
       title: 'Muchineko — Ali Emre Büyükkol',
-      desc: 'Muchineko: a landscape iPhone runner across rooftops of cream paper and ink. How full your cat is decides how it jumps.',
+      desc: 'Muchineko: a landscape iPhone runner across rooftops of cream paper and ink. Free on the App Store for iPhone.',
       soundOff: 'Enable sound',
       text: {
         '.stage .hint': 'TAP THE CATS',
-        '.intro .eyebrow': 'GAME · iPHONE · LANDSCAPE',
+        '.intro .eyebrow': 'GAME · iPHONE · ON THE APP STORE',
+        '#store-download': 'Download free on the App Store',
+        '.store-note': 'Offers in-app purchases.',
         '.intro .sub': 'むちねこ · A little rooftop adventure',
         '.intro .lead': 'Across rooftops sketched in cream paper and ink, your cat runs on its own—you just time the jump. The catch is how full you are: the kibble you eat shifts your arc, so you read the route accordingly.',
         '#nasil': 'Tap, jump, balance your appetite',
@@ -353,9 +355,6 @@
         '#ekranlar': 'From the game',
         '#yapim': 'How was it built?',
         'section[aria-labelledby="haritalar"] > .muted': 'Sixteen neighbourhood routes plus ten series: wind, steam, wet roofs, slipping past the lights, landing on the market drum\'s beat. A new Route of the Day opens every day.'
-      },
-      html: {
-        '.status p': '<b>Coming soon to the App Store.</b> Version 1.0 is getting ready for release. Free to download; the link will appear here once it is live.'
       },
       lists: {
         '.facts .chip': ['iPhone · iOS 18+', 'Landscape mode', '10 maps · 81 routes', '21 cats', '11 languages', 'Playable offline'],
@@ -376,7 +375,7 @@
           'Pick your cat and serve its favourite food from the home screen at breakfast, lunch and dinner to grow your feeding streak.',
           'No internet or account needed. Relaxed jumps, large text and Reduce Motion support.'
         ],
-        '.shot figcaption': ['Home screen', 'Running in Quiet Rooftops', "The Moon's Back Alley", 'Special map: Night Market', 'Twenty-one cats', 'Daily feeding widget'],
+        '.shot figcaption': ['A cat on the rooftops', 'Fullness changes your jump', '10 maps, 81 routes', 'Special map: Night Market', 'Twenty-one cats', 'Daily feeding widget', 'Offline play'],
         'section[aria-labelledby="yapim"] .muted': ['A landscape iPhone game written in SwiftUI and SpriteKit, drawn entirely in a cream-paper-and-ink style. It plays offline, with progress written first to a local save on the device. The free version shows ads; the one-time Ad-Free, Whole City and Premium Cats packs and the yearly Cat Club subscription are optional.'],
         '.build .stat span': ['maps, 81 routes', 'cats, each jumps its own way', 'languages', 'first App Store release'],
         'section[aria-labelledby="yapim"] .note': ['Developer: Ali Emre Büyükkol.']
@@ -390,12 +389,13 @@
         '.shots': ['aria-label', 'Screenshots, horizontally scrollable']
       },
       imgAlts: [
-        'Muchineko home screen: "One more bite." heading, Hit the Roofs button, Missions, Routes, Cats, Collection and Today cards, and black-and-white cat Mochi lying on a roof.',
-        'Gameplay: a cat leaping across ink-drawn rooftops with the fullness gauge and kibble floating ahead.',
-        "A route from The Moon's Back Alley series: night rooftops and lights.",
-        'Special map Night Market: a cat running between stall lights.',
-        'Cats screen: cat cards in different colours and patterns.',
-        'Home screen widget: Mochi, breakfast, lunch and dinner meals, Dry, Wet and Fish food buttons, and a Pet button.'
+        'Mochi jumps between daytime rooftops with kibble in the air and the fullness gauge at the top.',
+        'Mochi stands at a roof edge with the fullness gauge on screen and kibble at different heights.',
+        'Mochi jumps between rooftops at night, above lit windows and a patch of light.',
+        'Mochi runs past lit stalls and bunting in the Night Market.',
+        'The cats screen shows Mochi and a grid of cats with different coats.',
+        'The Home Screen widget shows Mochi, a meal tracker and food options.',
+        'The Muchineko home screen shows Mochi, the Hit the Roofs button and cards for missions, routes and cats.'
       ]
     },
     uporoops: {
@@ -635,6 +635,7 @@
 
     syncSoundLabel(cfg);
     syncCopyBtn();
+    document.querySelectorAll('img[data-src-en]').forEach((img) => setAttr(img, 'src', img.dataset.srcEn));
     window.dispatchEvent(new CustomEvent('buyukkol:lang', { detail: { lang } }));
   };
 
