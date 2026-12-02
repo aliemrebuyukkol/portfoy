@@ -75,7 +75,7 @@
         'main > .section .eyebrow': ['01 · IN THE WOODS', '02 · TOOLS', '03 · CONTACT'],
         '.work-meta': [
           'A journal and focus app: write a few lines, spark your fire, and grow your camp.',
-          'A landscape iPhone game where your cat runs across rooftops drawn in ink and cream paper: 10 maps, 21 cats. SwiftUI, SpriteKit.',
+          'A landscape iPhone game on ink-drawn rooftops. See the 1.0.1 preview with 18 maps, 102 routes and a reanimated Bond screen.',
           'A cozy 3D reaction game: jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 sculpted animals across 6 biomes and 200 stages in 10 chapters. Three.js, React, Capacitor.',
           'Spot litter, spray & horn culprits! 236 levels across toy-like 3D worlds, 12 twists, and 50 animal pals. RealityKit, SwiftUI.',
           "A living web world placing Turkey's cult viral videos onto isometric miniature islands. React, PixiJS.",
@@ -340,62 +340,62 @@
     },
     muchineko: {
       title: 'Muchineko — Ali Emre Büyükkol',
-      desc: 'Muchineko: a landscape iPhone runner across rooftops of cream paper and ink. Free on the App Store for iPhone.',
+      desc: 'Muchineko is on the App Store for iPhone. Preview 18 maps, 102 routes and the reanimated Bond screen in 1.0.1.',
       soundOff: 'Enable sound',
       text: {
         '.stage .hint': 'TAP THE CATS',
         '.intro .eyebrow': 'GAME · iPHONE · ON THE APP STORE',
         '#store-download': 'Download free on the App Store',
         '.store-note': 'Offers in-app purchases.',
+        '#release-title': '1.0 on the App Store · 1.0.1 submitted for review',
+        '#release-note': 'The maps, Collection and new Bond animations below are from the 1.0.1 update.',
         '.intro .sub': 'むちねこ · A little rooftop adventure',
-        '.intro .lead': 'Across rooftops sketched in cream paper and ink, your cat runs on its own—you just time the jump. The catch is how full you are: the kibble you eat shifts your arc, so you read the route accordingly.',
+        '.intro .lead': 'Across rooftops sketched in cream paper and ink, your cat runs on its own—you just time the jump. The catch is how full you are: kibble and catnip change which lines you can cross and how high you bounce off awnings.',
         '#nasil': 'Tap, jump, balance your appetite',
-        '#haritalar': 'Every series has its own rule',
+        '#haritalar': 'Finish missions to unlock new maps',
         '#kediler': 'Twenty-one cats, each jumps its own way',
-        '#ekranlar': 'From the game',
+        '#ekranlar': 'Screens from 1.0.1',
         '#yapim': 'How was it built?',
-        'section[aria-labelledby="haritalar"] > .muted': 'Sixteen neighbourhood routes plus ten series: wind, steam, wet roofs, slipping past the lights, landing on the market drum\'s beat. A new Route of the Day opens every day.'
+        'section[aria-labelledby="haritalar"] > .muted': 'Start on the Neighbourhood Rooftops. Finish each map’s routes and main finale mission to earn its seal. Master awnings, rising air currents and wet roofs in six new finales from Kyoto to Guanajuato. Some maps require Whole City or Cat Club.'
       },
       lists: {
-        '.facts .chip': ['iPhone · iOS 18+', 'Landscape mode', '10 maps · 81 routes', '21 cats', '11 languages', 'Playable offline'],
-        'main > .section .eyebrow': ['01 · HOW TO PLAY', '02 · TEN MAPS', '03 · CATS & WIDGET', '04 · SCREENS', '05 · BUILD NOTES'],
+        '.facts .chip': ['iPhone · iOS 18+', 'Landscape mode', '18 maps · 102 routes', '21 cats', '11 languages', 'Playable offline'],
+        'main > .section .eyebrow': ['01 · HOW TO PLAY', '02 · MAPS AND MISSIONS', '03 · CATS & WIDGET', '04 · SCREENS', '05 · BUILD NOTES'],
         'section[aria-labelledby="nasil"] .muted': [
-          'Tap short for a short hop; hold to go higher. Kibble increases fullness while catnip lowers it. The fullness gauge tells you which routes are open:',
+          'Tap short for a short hop; hold to go higher. Kibble increases fullness while catnip lowers it. The fullness gauge shows which rooftop features you can use.',
           'A fall never costs the whole route: you carry on from the last roof you reached. At the end of a route you greet your cat, deepen your bond, and add a lasting detail to your rooftop.'
         ],
-        '.rule div b': ['UNDER 40 · LIGHT', '40–70 · FIT', 'OVER 70 · CHUBBY'],
+        '.rule div b': ['UNDER 40 · HUNGRY', '40–59 · BALANCED', '60 AND ABOVE · FULL'],
         '.rule div p': [
           'Land safely on clotheslines—only a light cat will be carried across.',
-          'Strongest jump. The tallest roofs are reachable in this sweet spot.',
-          'Drop onto shop awnings to bounce straight up to high sky paths.'
+          'A balanced starting point for most routes.',
+          'Tap beside an awning to bounce. A fuller cat bounces higher.'
         ],
         '.feat h3': ['BOND & MEMORIES', 'HOME SCREEN WIDGET', 'FOR EVERYONE'],
         '.feat .muted': [
-          'You start with Mochi and tabby Sumi. The more routes you run together, the more your bond grows and new cats and memories open.',
+          'Start with Mochi and tabby Sumi. Run together to unlock cats and memories. Your cat lowers its head when petted and raises a paw for a high five. Place earned items in the Roof workshop.',
           'Pick your cat and serve its favourite food from the home screen at breakfast, lunch and dinner to grow your feeding streak.',
           'No internet or account needed. Relaxed jumps, large text and Reduce Motion support.'
         ],
-        '.shot figcaption': ['A cat on the rooftops', 'Fullness changes your jump', '10 maps, 81 routes', 'Special map: Night Market', 'Twenty-one cats', 'Daily feeding widget', 'Offline play'],
+        '.shot figcaption': ['The reanimated Bond screen', 'See your route and the next map', 'Bounce off an awning', 'Kyoto finale', 'Collection and Roof workshop'],
         'section[aria-labelledby="yapim"] .muted': ['A landscape iPhone game written in SwiftUI and SpriteKit, drawn entirely in a cream-paper-and-ink style. It plays offline, with progress written first to a local save on the device. The free version shows ads; the one-time Ad-Free, Whole City and Premium Cats packs and the yearly Cat Club subscription are optional.'],
-        '.build .stat span': ['maps, 81 routes', 'cats, each jumps its own way', 'languages', 'first App Store release'],
+        '.build .stat span': ['maps', 'cats, each jumps its own way', 'languages', 'routes'],
         'section[aria-labelledby="yapim"] .note': ['Developer: Ali Emre Büyükkol.']
       },
       ownLists: {
-        '.bays li': ['Awning Postal Cats', "The Moon's Back Alley", 'Steamy Courtyard', 'Wind Mapmakers', 'Storeroom of Lost Sounds', 'Greenhouse Knot', 'After the Rain', 'Lantern Parade', 'Misty Shore', 'Night Market · special map']
+        '.bays li': ['Neighbourhood Rooftops', 'Japan · Kyoto', 'Awning Postal Cats', 'France · Paris', 'The Moon’s Back Alley', 'Istanbul Trails', 'Netherlands · Amsterdam', 'Night Market · special map', 'Italy · Venice', 'Wind Mapmakers', 'Egypt · Cairo', 'Misty Shore', 'Mexico · Guanajuato', 'Steamy Courtyard', 'Storeroom of Lost Sounds', 'Greenhouse Knot', 'After the Rain', 'Lantern Parade']
       },
       attrs: {
         '#scene': ['aria-label', 'Pixel-art forest: cats napping and chasing butterflies beneath a blooming tree.'],
-        '.facts': ['aria-label', 'Game details'],
+        '.facts': ['aria-label', '1.0.1 preview details'],
         '.shots': ['aria-label', 'Screenshots, horizontally scrollable']
       },
       imgAlts: [
-        'Mochi jumps between daytime rooftops with kibble in the air and the fullness gauge at the top.',
-        'Mochi stands at a roof edge with the fullness gauge on screen and kibble at different heights.',
-        'Mochi jumps between rooftops at night, above lit windows and a patch of light.',
-        'Mochi runs past lit stalls and bunting in the Night Market.',
-        'The cats screen shows Mochi and a grid of cats with different coats.',
-        'The Home Screen widget shows Mochi, a meal tracker and food options.',
-        'The Muchineko home screen shows Mochi, the Hit the Roofs button and cards for missions, routes and cats.'
+        'Sumi lifts a paw on the Bond screen, beside the interaction buttons.',
+        'The Routes screen shows completed routes, map tabs and locked missions.',
+        'Mochi bounces off an awning in daylight with the fullness gauge and kibble on screen.',
+        'Mochi runs across Kyoto’s rooftops under the crescent moon in the Trial of the Pagodas finale.',
+        'The Collection screen shows the Roof workshop, eight rooftop items and shortcuts to cats, memories and achievements.'
       ]
     },
     uporoops: {
