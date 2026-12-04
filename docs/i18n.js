@@ -73,9 +73,12 @@
           'And we love everyone. Whoever you are, welcome to the woods.'
         ],
         'main > .section .eyebrow': ['01 · IN THE WOODS', '02 · TOOLS', '03 · CONTACT'],
+        '.list .work-name': [undefined, undefined, 'Plump Jar'],
+        '.list .tag': [undefined, undefined, 'COMING SOON'],
         '.work-meta': [
           'A journal and focus app: write a few lines, spark your fire, and grow your camp.',
           'A landscape iPhone game on ink-drawn rooftops. See the 1.0.1 preview with 18 maps, 102 routes and a reanimated Bond screen.',
+          'A physics drop-and-merge puzzle: drop chubby friends into a glass jar, and when two match they hug into the next one. 11 friends, 300 levels across 15 regions, 33 languages. TypeScript, Canvas, Capacitor.',
           'A cozy 3D reaction game: jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 sculpted animals across 6 biomes and 200 stages in 10 chapters. Three.js, React, Capacitor.',
           'Spot litter, spray & horn culprits! 236 levels across toy-like 3D worlds, 12 twists, and 50 animal pals. RealityKit, SwiftUI.',
           "A living web world placing Turkey's cult viral videos onto isometric miniature islands. React, PixiJS.",
@@ -398,6 +401,95 @@
         'The Collection screen shows the Roof workshop, eight rooftop items and shortcuts to cats, memories and achievements.'
       ]
     },
+    tombulkavanoz: {
+      title: 'Plump Jar — Ali Emre Büyükkol',
+      desc: 'Plump Jar: a physics drop-and-merge puzzle. Drop chubby friends into a glass jar; when two match they hug into the next friend in the chain. 11 friends, 300 levels across 15 regions, 33 languages.',
+      soundOff: 'Hear the jar',
+      text: {
+        '.stage .hint': 'TAP THE JAR TO DROP A FRIEND',
+        '.intro .eyebrow': 'GAME · iPHONE · PUZZLE',
+        '#baslik': 'Plump Jar',
+        '.intro .sub': 'Drop, hug, grow—chubby friends in a physics jar',
+        '.intro .lead': 'Slide your finger across the top of the jar and let go to drop a chubby friend. When two matching friends touch, they hug and the next friend in the chain is born: from Dot to Pip, from Pip to Nutty, all the way up to the crowned King Blue. Every drop is your call: merge now, or make room for the next friend?',
+        '#nasil': 'One finger, one jar',
+        '#dostlar': 'From Dot to King Blue',
+        '.chain-lead': 'Every friend is drawn in code: bold-outlined sticker characters with rosy cheeks. Each tier is about 21% bigger than the last, and every friend you meet unlocks in the Album.',
+        '#bolgeler': '300 levels, seven jar mechanics',
+        '.mech-lead': 'The first 35 levels are handcrafted; after that each region follows a climb-and-breathe difficulty rhythm. Every new mechanic is taught on its own first, then mixed with the others.',
+        '#ekranlar': 'From the game',
+        '#yapim': 'How was it built?',
+        '#destek': 'Help & privacy'
+      },
+      html: {
+        '.status p': '<b>Coming soon to iPhone.</b> 300 levels, 33 languages and the Daily Jar are in final pre-release testing. The App Store link will appear here at launch.'
+      },
+      lists: {
+        '.facts .chip': ['11 chubby friends', '300 levels · 15 regions', '7 jar mechanics', '33 languages · Offline'],
+        'main > .section .eyebrow': ['01 · HOW TO PLAY', '02 · AN 11-FRIEND CHAIN', '03 · 15 REGIONS & MODES', '04 · SCREENS', '05 · BUILD NOTES', '06 · SUPPORT'],
+        'section[aria-labelledby="nasil"] .muted': [
+          'Played one-handed in portrait. A dashed aim line shows where your friend will land, and a small ring lights up around the friend it will match.',
+          'Level goals change: reach a certain friend, hit a score, make several of one friend, or wake sleeping stones and sleepy friends. The more drops you have left, the more stars you earn.'
+        ],
+        '.rule div b': ['AIM', 'DROP', 'HUG', 'OVERFLOW', 'SHAKE · POP', 'WOODEN PEGS', 'SLEEPING STONES', 'SLEEPY FRIENDS', 'WIND', 'HONEY STRIPS', 'MUSHROOM PEGS', 'HANGING ICE'],
+        '.rule div p': [
+          'Slide your finger left and right above the jar; the next friend waits in the top corner.',
+          'Lift your finger and the friend falls. It rolls, bounces and nudges its neighbors—all real physics.',
+          'When two matching friends touch, they hug and a bigger one is born. Quick chains add a combo multiplier.',
+          'If friends stay above the red dashed line for 2.2 seconds, the jar overflows. The line flashes a warning first.',
+          'Two boosters bought with coins: Shake jostles the friends, Pop removes the one you tap.',
+          'Fixed pegs break up the fall; friends slide around them on the way down.',
+          'Two merges next to a stone crack it open and free up space.',
+          'They will not merge while asleep; a hug right next to them wakes them up.',
+          'Pushes airborne friends sideways. The aim line bends with the wind.',
+          'Friends touching the floor or walls stick in place and stop rolling.',
+          'Springy mushrooms bounce friends high, opening up bank shots.',
+          'Frozen friends hang mid-air and thaw into the jar when a merge happens beside them.'
+        ],
+        '.chain span.d': [
+          'Small and round. Easily lost inside the jar.',
+          'Chirps every time it lands.',
+          'Loves rolling right into cozy corners.',
+          'Looks prickly, actually gives the softest hugs.',
+          'Bounces with joy whenever friends merge nearby.',
+          'Even its scarf keeps smiling in the jar.',
+          'Quietly waits for another fox friend.',
+          'Chews bamboo leaves between sleepy naps.',
+          'Heavy, calm, and very proud of its snout.',
+          'The second-largest friend—everyone makes room.',
+          'The crowned giant! Two Kings vanish in golden confetti.'
+        ],
+        '.feat .card h3': ['DAILY JAR', 'ENDLESS MODE', 'MILESTONE CHEST'],
+        '.feat .card p': [
+          'The same board and the same friend order for everyone each day. No penalty for a broken streak; solve it for 40 coins.',
+          'Unlocks after level 3. No drop limit—grow your record until the jar overflows.',
+          'A chest every 10 levels with coins and a booster. Unfinished games pick up from the same jar with Continue.'
+        ],
+        '.shot figcaption': ['Home screen', 'Combo moment · Score Storm', 'The wind bends your aim', 'Wake the sleepy friends', 'Map · Sleepy & Windy Vale', 'Album · 11 friends'],
+        'section[aria-labelledby="yapim"] .muted': ['Written in TypeScript with Vite and packaged for iPhone with Capacitor. Physics runs on a deterministic Verlet engine at a fixed 60 steps per second with 6 substeps each; the same seed always builds the same jar, so a bot can balance-test all 300 levels automatically. The characters are not image files but drawn in code with Canvas 2D, and the sounds are synthesized on the fly with Web Audio instead of loaded from files.'],
+        '.build .stat b': ['11', '60 Hz', '33 languages', '300'],
+        '.build .stat span': ['friends drawn in code', 'deterministic Verlet physics', 'right-to-left support incl. Arabic and Hebrew', 'levels · 15 regions'],
+        'section[aria-labelledby="yapim"] .note': ['Developer: Ali Emre Büyükkol.'],
+        'section[aria-labelledby="destek"] .muted': ['No account or sign-in needed; your progress, stars and album stay on your device. The whole game can be played without watching ads or paying. No gameplay power is sold; the planned purchases are only an ad-free version and cosmetic jar themes.'],
+        'section[aria-labelledby="destek"] .btn': ['Privacy policy', 'Support', 'Terms of use']
+      },
+      ownLists: {
+        '.chain b': ['Dot', 'Pip', 'Nutty', 'Spiky', 'Ribbit', 'Waddle', 'Rusty', 'Bamboo', 'Sir Oink', 'Mane', 'King Blue'],
+        '.bays li': ['Sunny Meadow', 'Sleepy & Windy Vale', 'Mushroom Grove', 'Honey Orchard', 'Frost Cavern', 'Crystal Falls', 'Amber Ridge', 'Whispering Pines', 'Blossom Terrace', 'Twilight Peaks', 'Starlight Basin', 'Sunlit Canyon', 'Aurora Heights', 'Royal Conservatory', 'Crown Summit']
+      },
+      attrs: {
+        '#scene': ['aria-label', 'Pixel-art meadow clearing: chubby friends tumble into a glass jar on a wooden stand and hug into bigger friends when two match, beside a sleeping frog and a hopping chick.'],
+        '.facts': ['aria-label', 'Game details'],
+        '.shots': ['aria-label', 'Screenshots, horizontally scrollable']
+      },
+      imgAlts: [
+        'Plump Jar home screen: a glass jar in front of sky and meadow with Play, Map, Daily Jar, Endless and Album buttons.',
+        'Score Storm level: friends stacked at the bottom of the jar, a combo label, the aim line and the Shake and Pop buttons below.',
+        'Gentle Breeze level: a dashed aim line curving in the wind, drifting leaves and the wind arrow at the jar rim.',
+        'Snore Chorus level: friends sleeping with closed eyes at the bottom of the jar and a goal to wake the sleepers.',
+        'Level map: starred level nodes in the Sleepy & Windy Vale region, locked levels and a Milestone Chest.',
+        'Album screen: cleared levels, merges and best combo stats with unlocked and locked friend cards.'
+      ]
+    },
     uporoops: {
       title: 'Up or Oops — Ali Emre Büyükkol',
       desc: 'Up or Oops: a cozy 3D reaction game inspired by classic stand-up/sit-down play. Jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 animals across 6 biomes and 200 stages in 10 chapters.',
@@ -514,6 +606,7 @@
     if (t.indexOf('Pati') >= 0) return 'patikulac';
     if (t.indexOf('Muchineko') >= 0) return 'muchineko';
     if (t.indexOf('Up or Oops') >= 0) return 'uporoops';
+    if (t.indexOf('Tombul') >= 0 || t.indexOf('Plump Jar') >= 0) return 'tombulkavanoz';
     return 'hakkimda';
   };
 

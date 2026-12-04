@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141A30">
+<title>Tombul Kavanoz — Ali Emre Büyükkol</title>
+<meta name="description" content="Tombul Kavanoz: fizikli düşür-birleştir bulmacası. Tombul dostları cam kavanoza bırak; aynı ikisi sarılınca zincirdeki sonraki dost doğar. 11 dost, 15 bölgede 300 bölüm, 33 dil.">
+<meta property="og:title" content="Tombul Kavanoz">
+<meta property="og:description" content="Bırak, sarıl, büyüt! 11 tombul dost, 15 bölgede 300 bölüm, Günlük Kavanoz ve Sonsuz mod.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://buyukkol.com/tombulkavanoz.html">
+<link rel="alternate" hreflang="tr" href="https://buyukkol.com/tombulkavanoz.html">
+<link rel="alternate" hreflang="en" href="https://buyukkol.com/en/tombulkavanoz.html">
+<link rel="alternate" hreflang="x-default" href="https://buyukkol.com/tombulkavanoz.html">
+<meta property="og:url" content="https://buyukkol.com/tombulkavanoz.html">
+<meta property="og:site_name" content="Büyükkol">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://buyukkol.com/img/og-tombulkavanoz.png">
+<meta property="og:image:secure_url" content="https://buyukkol.com/img/og-tombulkavanoz.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Piksel ormanda tahta sehpa üstünde cam kavanoz, içinde kucaklaşan tombul dostlar ve Tombul Kavanoz oyun ekranları.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tombul Kavanoz">
+<meta name="twitter:description" content="Bırak, sarıl, büyüt! 11 tombul dost, 15 bölgede 300 bölüm, Günlük Kavanoz ve Sonsuz mod.">
+<meta name="twitter:image" content="https://buyukkol.com/img/og-tombulkavanoz.png">
+<meta name="twitter:image:alt" content="Piksel ormanda tahta sehpa üstünde cam kavanoz, içinde kucaklaşan tombul dostlar ve Tombul Kavanoz oyun ekranları.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23141A30'/%3E%3Crect x='3' y='3' width='10' height='1' fill='%23F3ECDD'/%3E%3Crect x='3' y='4' width='1' height='9' fill='%23BFE3F2'/%3E%3Crect x='12' y='4' width='1' height='9' fill='%23BFE3F2'/%3E%3Crect x='3' y='13' width='10' height='1' fill='%23BFE3F2'/%3E%3Crect x='5' y='10' width='3' height='3' fill='%23FFD23F'/%3E%3Crect x='8' y='9' width='3' height='4' fill='%235CC94A'/%3E%3Crect x='6' y='7' width='2' height='2' fill='%23E8423A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--accent:#8BD86A}
+.stage{position:relative;height:clamp(300px,64vh,600px);overflow:hidden;overflow:clip;background:#141A30}
+.scene{position:absolute;left:0;bottom:0;image-rendering:pixelated;cursor:pointer;touch-action:pan-y}
+.stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(20,26,48,0),#141A30);pointer-events:none}
+.stage-ui{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:20px;z-index:2;display:flex;gap:8px;align-items:center}
+.pill{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:rgba(14,16,30,.84);color:var(--text);font-family:var(--body);font-weight:500;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:rgba(14,16,30,.96)}
+.hint{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:30px;z-index:2;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:#E4DDEC;text-shadow:0 1px 0 rgba(14,16,30,.9)}
+@media (max-width:420px){.hint{display:none}}
+.intro{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:64px;height:64px;flex:0 0 64px;border-radius:22%;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
+.mark img{width:100%;height:100%;display:block}
+h1{color:var(--accent)}
+.sub{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,24px);color:var(--text);margin-top:4px}
+.status{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-left:0;border-radius:4px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.status b{color:var(--text);font-weight:600}
+.status .led{flex:0 0 10px;height:10px;margin-top:7px;background:#8BD86A;box-shadow:0 0 0 3px rgba(139,216,106,.2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.feat .card{padding:18px}
+.feat h3{font-size:16px;font-family:var(--pixel);font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}
+.rule div{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.rule b{display:block;font-family:var(--pixel);font-size:15px;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+.rule p{font-size:14px;color:var(--muted);line-height:1.45}
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.chain li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+.chain .dot{flex:0 0 14px;height:14px;margin-top:4px;border-radius:50%;box-shadow:0 0 0 2px #2A1A17}
+.chain b{display:block;font-size:15px;color:var(--text);font-weight:600}
+.chain span.d{font-size:14px;color:var(--muted);line-height:1.4}
+.chain small{font-family:var(--pixel);font-size:12px;color:var(--soft);margin-left:6px;font-weight:400}
+.bays{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.bays li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;font-size:15px}
+.bays span{font-family:var(--pixel);font-size:13px;color:var(--soft);flex:0 0 66px;white-space:nowrap}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 14px;margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
+.shot{flex:0 0 clamp(190px,46vw,240px);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.shot img{width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 6px #0E1222,0 0 0 7px var(--line2);background:#BFE3F2}
+.shot figcaption{font-size:14px;color:var(--muted);text-align:center}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="wrap">
+<a class="back" href="index.html#tombul-kavanoz"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Ormana dön</a>
+<a class="brand" href="index.html#tombul-kavanoz" aria-label="Büyükkol ana sayfa">BÜYÜKKOL</a>
+</div>
+</header>
+
+<div class="stage" id="stage">
+<canvas class="scene" id="scene" role="img" aria-label="Piksel sanat çayır açıklığı: tahta sehpadaki cam kavanoza tombul dostlar düşüyor, aynı ikisi değince kucaklaşıp büyüyor; yanında uyuyan bir kurbağa ve zıplayan bir civciv var."></canvas>
+<span class="hint" aria-hidden="true">KAVANOZA DOKUN, DOST BIRAK</span>
+<div class="stage-ui"><button type="button" class="pill" id="snd" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 7v4h3l4 3.5v-11l-4 3.5h-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path id="snd-w" d="M12.5 6.5l4 5M16.5 6.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="snd-lbl">Kavanozu dinle</span></button></div>
+</div>
+
+<main class="wrap">
+<section class="intro" aria-labelledby="baslik">
+<div class="title-row">
+<div class="mark" aria-hidden="true"><img src="img/tombul-ikon.webp" width="96" height="96" alt=""></div>
+<div><p class="eyebrow">OYUN · iPHONE · BULMACA</p><h1 id="baslik">Tombul Kavanoz</h1><p class="sub">Bırak, sarıl, büyüt—fizikli kavanozda tombul dostlar</p></div>
+</div>
+<p class="lead">Parmağını kavanozun üstünde kaydır, bırakınca tombul bir dost düşsün. Aynı iki dost birbirine değince sarılır ve zincirdeki bir sonraki dost doğar: Uğurcuk'tan Cik'e, Cik'ten Fındık'a, ta ki taçlı Mavi Dev'e kadar. Her atışta karar senin: şimdi eşleştirmek mi, yoksa sıradaki dost için yer açmak mı?</p>
+<div class="status" role="note"><span class="led" aria-hidden="true"></span><p><b>Yakında iPhone'da.</b> 300 bölüm, 33 dil ve Günlük Kavanoz yayın öncesi son testlerde. App Store bağlantısı yayında burada olacak.</p></div>
+<div class="facts" aria-label="Oyun bilgileri"><span class="chip">11 tombul dost</span><span class="chip">300 bölüm · 15 bölge</span><span class="chip">7 kavanoz mekaniği</span><span class="chip">33 dil · Çevrimdışı</span></div>
+</section>
+
+<section class="section" aria-labelledby="nasil">
+<div class="section-head"><p class="eyebrow">01 · NASIL OYNANIR</p></div>
+<h2 id="nasil">Bir parmak, bir kavanoz</h2>
+<div class="stack">
+<p class="muted">Tek elle, dikey ekranda oynanır. Kesikli nişan çizgisi dostun nereye ineceğini gösterir; eşleşecek dostun çevresinde küçük bir halka yanar.</p>
+<div class="rule">
+<div><b>NİŞAN AL</b><p>Parmağını kavanozun üstünde sağa sola kaydır; sıradaki dost üst köşede bekler.</p></div>
+<div><b>BIRAK</b><p>Parmağını kaldır, dost düşsün. Yuvarlanır, seker, komşularını iter—hepsi gerçek fizikle.</p></div>
+<div><b>SARIL</b><p>Aynı iki dost değince kucaklaşır ve bir büyüğü doğar. Hızlı zincirler kombo çarpanı verir.</p></div>
+<div><b>TAŞMA</b><p>Dostlar kırmızı kesik çizginin üstünde 2,2 saniye kalırsa kavanoz taşar. Çizgi önceden yanıp söner.</p></div>
+<div><b>SALLA · PATLAT</b><p>Altınla alınan iki güçlendirici: Salla dostları yerinden oynatır, Patlat dokunduğun dostu çıkarır.</p></div>
+</div>
+<p class="muted">Bölüm hedefleri değişir: belli bir dosta ulaş, puan topla, belli dosttan birkaç tane yap, uyuyan taşları ya da uykucu dostları uyandır. Kalan atış hakkın ne kadar çoksa o kadar çok yıldız kazanırsın.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="dostlar">
+<div class="section-head"><p class="eyebrow">02 · 11 DOSTLUK ZİNCİR</p></div>
+<h2 id="dostlar">Uğurcuk'tan Mavi Dev'e</h2>
+<div class="stack">
+<p class="muted chain-lead">Bütün dostlar kodla çizildi; kalın konturlu, yanakları pembe çıkartma karakterler. Her kademe bir öncekinden yaklaşık %21 daha büyük. Albümde karşılaştığın her dost açılır.</p>
+<ol class="chain">
+<li><span class="dot" style="background:#E8423A" aria-hidden="true"></span><div><b>Uğurcuk<small>01</small></b><span class="d">Ufak ve yuvarlak. Kavanozda kolayca kaybolur.</span></div></li>
+<li><span class="dot" style="background:#FFD23F" aria-hidden="true"></span><div><b>Cik<small>02</small></b><span class="d">Düşünce cik diye öter.</span></div></li>
+<li><span class="dot" style="background:#B8B4C8" aria-hidden="true"></span><div><b>Fındık<small>03</small></b><span class="d">Köşelere yuvarlanmayı çok sever.</span></div></li>
+<li><span class="dot" style="background:#A86E45" aria-hidden="true"></span><div><b>Diken<small>04</small></b><span class="d">Dikenli görünür ama sarılması yumuşacık.</span></div></li>
+<li><span class="dot" style="background:#5CC94A" aria-hidden="true"></span><div><b>Vırak<small>05</small></b><span class="d">Zıpladıkça diğer dostları neşelendirir.</span></div></li>
+<li><span class="dot" style="background:#34477A" aria-hidden="true"></span><div><b>Paytak<small>06</small></b><span class="d">Atkısı bile neşeli.</span></div></li>
+<li><span class="dot" style="background:#F07A2A" aria-hidden="true"></span><div><b>Kızıl<small>07</small></b><span class="d">Sessizce eşini bekler.</span></div></li>
+<li><span class="dot" style="background:#F5F3EE" aria-hidden="true"></span><div><b>Bambu<small>08</small></b><span class="d">Bambu yaprağını ağzından düşürmez.</span></div></li>
+<li><span class="dot" style="background:#F7A1B4" aria-hidden="true"></span><div><b>Bay Domuz<small>09</small></b><span class="d">Ağır ve sakin. Burnuyla övünür.</span></div></li>
+<li><span class="dot" style="background:#F2B33D" aria-hidden="true"></span><div><b>Yeleli<small>10</small></b><span class="d">En büyük ikinci dost. Yeri geniştir.</span></div></li>
+<li><span class="dot" style="background:#4F8FE0" aria-hidden="true"></span><div><b>Mavi Dev<small>11</small></b><span class="d">Taçlı kral! İki Mavi Dev buluşunca alkışlarla uçar.</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="section" aria-labelledby="bolgeler">
+<div class="section-head"><p class="eyebrow">03 · 15 BÖLGE VE MODLAR</p></div>
+<h2 id="bolgeler">300 bölüm, yedi kavanoz mekaniği</h2>
+<div class="stack">
+<p class="muted mech-lead">İlk 35 bölüm elle tasarlandı; sonrası her bölgede yükselip rahatlayan bir zorluk ritmiyle ilerler. Her yeni mekanik önce tek başına öğretilir, sonra diğerleriyle karışır.</p>
+<div class="rule mech">
+<div><b>TAHTA ÇİVİ</b><p>Sabit çiviler düşüş rotasını kırar; dostlar etrafından kayarak iner.</p></div>
+<div><b>UYUYAN TAŞ</b><p>Yanında iki birleşme yaparsan kırılıp yer açar.</p></div>
+<div><b>UYKUCU DOST</b><p>Uyurken birleşmez; yanında bir kucaklaşma olunca uyanır.</p></div>
+<div><b>RÜZGÂR</b><p>Havadaki dostu yana iter. Nişan çizgisi rüzgârla birlikte kıvrılır.</p></div>
+<div><b>BAL ŞERİDİ</b><p>Tabana ve duvara değen dostu yerinde tutar, yuvarlanmayı keser.</p></div>
+<div><b>MANTAR ÇİVİ</b><p>Esnek mantarlar dostu yüksekten sektirir; çapraz atışlar açılır.</p></div>
+<div><b>ASILI BUZ</b><p>Havada donmuş dostlar yanında birleşme olunca eriyip düşer.</p></div>
+</div>
+<ul class="bays">
+<li><span>001–020</span>Güneşli Çayır</li>
+<li><span>021–040</span>Rüzgârlı Mağara</li>
+<li><span>041–060</span>Mantar Korusu</li>
+<li><span>061–080</span>Bal Bahçesi</li>
+<li><span>081–100</span>Buzul Mağarası</li>
+<li><span>101–120</span>Kristal Şelale</li>
+<li><span>121–140</span>Kehribar Sırtı</li>
+<li><span>141–160</span>Fısıldayan Çamlar</li>
+<li><span>161–180</span>Çiçek Terası</li>
+<li><span>181–200</span>Alacakaranlık Zirvesi</li>
+<li><span>201–220</span>Yıldız Havzası</li>
+<li><span>221–240</span>Güneş Kanyonu</li>
+<li><span>241–260</span>Kutup Işıkları</li>
+<li><span>261–280</span>Kraliyet Serası</li>
+<li><span>281–300</span>Taç Zirvesi</li>
+</ul>
+<div class="feat">
+<div class="card"><h3>GÜNLÜK KAVANOZ</h3><p>Her gün herkese aynı tahta ve aynı dost sırası. Seri kırılınca ceza yok; çözünce 40 altın.</p></div>
+<div class="card"><h3>SONSUZ MOD</h3><p>3. bölümden sonra açılır. Atış sınırı yok; kavanoz taşana kadar rekorunu büyüt.</p></div>
+<div class="card"><h3>MİL TAŞI SANDIĞI</h3><p>Her 10 bölümde bir sandık: altın ve güçlendirici. Yarım kalan oyun, Devam ile aynı kavanozdan sürer.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ekranlar">
+<div class="section-head"><p class="eyebrow">04 · EKRANLAR</p></div>
+<h2 id="ekranlar">Oyundan kareler</h2>
+<div class="shots" tabindex="0" aria-label="Ekran görüntüleri, yatay kaydırılabilir">
+<figure class="shot"><img src="img/tombul-tr-01-home.webp" data-src-en="img/tombul-en-01-home.webp" width="600" height="1298" loading="lazy" alt="Tombul Kavanoz ana ekranı: gökyüzü ve çayır önünde cam kavanoz, Oyna, Harita, Günlük Kavanoz, Sonsuz ve Albüm düğmeleri."><figcaption>Ana ekran</figcaption></figure>
+<figure class="shot"><img src="img/tombul-tr-02-play.webp" data-src-en="img/tombul-en-02-play.webp" width="600" height="1298" loading="lazy" alt="Puan Fırtınası bölümü: kavanozun dibinde istiflenmiş dostlar, kombo yazısı, nişan çizgisi ve alttaki Salla ile Patlat düğmeleri."><figcaption>Kombo anı · Puan Fırtınası</figcaption></figure>
+<figure class="shot"><img src="img/tombul-tr-03-wind.webp" data-src-en="img/tombul-en-03-wind.webp" width="600" height="1298" loading="lazy" alt="Hafif Esinti bölümü: rüzgârla kıvrılan kesikli nişan çizgisi, sürüklenen yapraklar ve kavanoz ağzındaki rüzgâr oku."><figcaption>Rüzgâr nişanı büküyor</figcaption></figure>
+<figure class="shot"><img src="img/tombul-tr-04-sleepy.webp" data-src-en="img/tombul-en-04-sleepy.webp" width="600" height="1298" loading="lazy" alt="Horultu Korosu bölümü: kavanozun dibinde gözleri kapalı uyuyan dostlar ve uykucuları uyandırma hedefi."><figcaption>Uykucuları uyandır</figcaption></figure>
+<figure class="shot"><img src="img/tombul-tr-05-map.webp" data-src-en="img/tombul-en-05-map.webp" width="600" height="1298" loading="lazy" alt="Bölüm haritası: Rüzgârlı Mağara bölgesinde yıldızlı bölüm düğümleri, kilitli bölümler ve Mil Taşı Sandığı."><figcaption>Harita · Rüzgârlı Mağara</figcaption></figure>
+<figure class="shot"><img src="img/tombul-tr-06-album.webp" data-src-en="img/tombul-en-06-album.webp" width="600" height="1298" loading="lazy" alt="Albüm ekranı: geçilen bölüm, birleşme ve en iyi kombo istatistikleri ile açılmış ve kilitli dost kartları."><figcaption>Albüm · 11 dost</figcaption></figure>
+</div>
+</section>
+
+<section class="section" aria-labelledby="yapim">
+<div class="section-head"><p class="eyebrow">05 · YAPIM NOTLARI</p></div>
+<h2 id="yapim">Nasıl yapıldı?</h2>
+<div class="stack">
+<p class="muted">TypeScript ve Vite ile yazıldı, Capacitor ile iPhone'a paketleniyor. Fizik, saniyede 60 sabit adım ve her adımda 6 alt adımla çalışan deterministik bir Verlet motoru; aynı tohum her seferinde aynı kavanozu üretir, bu yüzden 300 bölümün dengesi bir bot ile otomatik test edilebiliyor. Karakterler hazır görsel değil, Canvas 2D ile kodla çiziliyor; sesler de dosyadan değil, Web Audio ile anında sentezleniyor.</p>
+<div class="build">
+<div class="stat"><b>11</b><span>kodla çizilmiş dost</span></div>
+<div class="stat"><b>60 Hz</b><span>deterministik Verlet fiziği</span></div>
+<div class="stat"><b>33 dil</b><span>Arapça ve İbranice dahil, sağdan sola destekli</span></div>
+<div class="stat"><b>300</b><span>bölüm · 15 bölge</span></div>
+</div>
+<p class="note">Geliştirici: Ali Emre Büyükkol.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="destek">
+<div class="section-head"><p class="eyebrow">06 · DESTEK</p></div>
+<h2 id="destek">Yardım ve gizlilik</h2>
+<div class="stack">
+<p class="muted">Hesap veya giriş gerekmez; ilerlemen, yıldızların ve albümün yalnızca cihazında saklanır. Oyunun tamamı reklam izlemeden ve ödeme yapmadan oynanabilir. Oynanışı etkileyen güç satılmaz; planlanan satın almalar yalnızca reklamsız sürüm ve kozmetik kavanoz temalarıdır.</p>
+<div class="row">
+<a class="btn ghost" href="tombul-kavanoz/privacy/">Gizlilik politikası</a>
+<a class="btn ghost" href="tombul-kavanoz/support/">Destek</a>
+<a class="btn ghost" href="tombul-kavanoz/terms/">Kullanım koşulları</a>
+</div>
+</div>
+</section>
+</main>
+
+<nav class="pnav wrap" aria-label="Diğer projeler"><a class="pn prev" href="muchineko.html"><span class="pn-k"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Önceki proje</span><span class="pn-n" style="color:#F5A8CB">Muchineko</span></a><a class="pn next" href="uporoops.html"><span class="pn-k">Sonraki proje<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span><span class="pn-n" style="color:#F4B942">Up or Oops</span></a></nav>
+
+<footer class="foot">
+<div class="wrap"><span>© 2026 Ali Emre Büyükkol · Tombul Kavanoz</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="hakkimda.html">Hakkımda</a><a href="index.html#tombul-kavanoz">Ormana dön</a></span></div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="lightbox.js" defer></script>
+<script src="i18n.js" defer></script>
+<script>
+"use strict";
+(function () {
+  const cv = document.getElementById('scene');
+  if (!window.BuyukkolEngine || !cv.getContext) return;
+  const eng = new window.BuyukkolEngine();
+  const game = eng.buildGame(cv, { onZone: function () {} }, eng.buildAudio());
+  game.jump(3);
+  cv.addEventListener('click', (e) => game.tap(e.clientX, e.clientY, cv.getBoundingClientRect(), true));
+  if (window.IntersectionObserver) {
+    new IntersectionObserver((ents) => game.setVisible(ents[0].isIntersecting)).observe(document.getElementById('stage'));
+  }
+  let on = false;
+  const btn = document.getElementById('snd');
+  btn.addEventListener('click', () => {
+    on = !on;
+    const ok = game.setSound(on);
+    if (on && ok === false) { on = false; document.getElementById('snd-lbl').textContent = 'Ses bu tarayıcıda çalışmıyor'; return; }
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('snd-lbl').textContent = on ? 'Sesi kapat' : 'Kavanozu dinle';
+    document.getElementById('snd-w').setAttribute('d', on ? 'M12 6.5a3.5 3.5 0 0 1 0 5M14.5 4a7 7 0 0 1 0 10' : 'M12.5 6.5l4 5M16.5 6.5l-4 5');
+  });
+})();
+</script>
+</body>
+</html>

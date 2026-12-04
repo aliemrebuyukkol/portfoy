@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141A30">
 <title>Ali Emre Büyükkol — Portföy ormanı</title>
-<meta name="description" content="Ali Emre Büyükkol'un portföyü: piksel bir ormanda yürü; Cozy Camp, Muchineko, Up or Oops, Suçüstü, Hoşgeldiniz Efendim ve Pati Kulaç projelerini keşfet.">
+<meta name="description" content="Ali Emre Büyükkol'un portföyü: piksel bir ormanda yürü; Cozy Camp, Muchineko, Tombul Kavanoz, Up or Oops, Suçüstü, Hoşgeldiniz Efendim ve Pati Kulaç projelerini keşfet.">
 <meta property="og:title" content="BÜYÜKKOL — Portföy ormanı">
 <meta property="og:description" content="Fenerini al, ormanda yürü. Her köşede başka bir proje, başka bir hava var.">
 <meta property="og:type" content="website">
@@ -115,7 +115,7 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
 <body>
 <div class="root is-intro" id="root">
 <div class="stage">
-<canvas class="scene" id="scene" tabindex="0" role="img" aria-label="Piksel sanat bir orman: girişte bir kulübe, kamp ateşinin başında bir keşiş, çiçekli ağacın altında kediler, gölette yüzen kediler, dans pistinde hem çöp atıp hem süpüren dansçılar ve en sonda bir posta kutusu. Ok tuşlarıyla ya da kaydırarak yürüyebilirsin."></canvas>
+<canvas class="scene" id="scene" tabindex="0" role="img" aria-label="Piksel sanat bir orman: girişte bir kulübe, kamp ateşinin başında bir keşiş, çiçekli ağacın altında kediler, cam kavanozda kucaklaşan tombul dostlar, gölette yüzen kediler, dans pistinde hem çöp atıp hem süpüren dansçılar ve en sonda bir posta kutusu. Ok tuşlarıyla ya da kaydırarak yürüyebilirsin."></canvas>
 </div>
 <div class="bubble" id="bubble" aria-hidden="true"></div>
 
@@ -128,7 +128,7 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
 <button type="button" class="intro-btn intro-p" id="enter-sound">Sesle gir</button>
 <button type="button" class="intro-btn intro-g" id="enter-quiet">Sessiz gir</button>
 </div>
-<p style="margin:0;font-family:'Pixelify Sans',monospace;font-size:13px;letter-spacing:.08em;color:#B9B3CC"><span class="keys" id="intro-keys">← → İLE YÜRÜ · DOKUN, ORAYA GİT · 1–6 İLE PROJEYE ATLA</span><span class="touch" id="intro-touch">DOKUN, ORAYA GİT · KAYDIR, SONRAKİ PROJE</span></p>
+<p style="margin:0;font-family:'Pixelify Sans',monospace;font-size:13px;letter-spacing:.08em;color:#B9B3CC"><span class="keys" id="intro-keys">← → İLE YÜRÜ · DOKUN, ORAYA GİT · 1–7 İLE PROJEYE ATLA</span><span class="touch" id="intro-touch">DOKUN, ORAYA GİT · KAYDIR, SONRAKİ PROJE</span></p>
 <noscript><p style="color:#FFD28A">Orman JavaScript ile çalışıyor. Lütfen JavaScript'i aç.</p></noscript>
 </section>
 
@@ -170,7 +170,7 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
 <nav class="dock" id="dock" aria-label="Projeler">
 <div class="dock-row">
 <button type="button" class="hud-btn navbtn" id="prev" aria-label="Önceki durak"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
-<div class="chips" id="chips"><button type="button" class="chip" data-zone="1" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="2" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="3" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="4" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="5" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="6" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button></div>
+<div class="chips" id="chips"><button type="button" class="chip" data-zone="1" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="2" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="3" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="4" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="5" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="6" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button><button type="button" class="chip" data-zone="7" aria-pressed="false"><span aria-hidden="true" class="chip-dot"></span><span class="chip-name"></span><span class="seen" aria-label="keşfedildi" hidden>✓</span></button></div>
 <button type="button" class="hud-btn navbtn" id="next" aria-label="Sonraki durak"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
 </div>
 <span class="hint" id="hint"></span>
@@ -185,17 +185,18 @@ const Engine = window.BuyukkolEngine;
 
 (function () {
   const zones = [
-    { type: 'about', name: 'Kulübe', nameEn: 'Cabin', color: '#E9C98A', vibe: 'Ormanın girişindeki kulübe. Burada ben yaşıyorum.', vibeEn: 'The cabin at the edge of the woods. This is where I live.', eyebrow: 'HAKKIMDA', eyebrowEn: 'ABOUT', say: 'Hoş geldin! Ormanda altı proje saklı.', sayEn: 'Welcome! Six projects are hidden in the woods.' },
+    { type: 'about', name: 'Kulübe', nameEn: 'Cabin', color: '#E9C98A', vibe: 'Ormanın girişindeki kulübe. Burada ben yaşıyorum.', vibeEn: 'The cabin at the edge of the woods. This is where I live.', eyebrow: 'HAKKIMDA', eyebrowEn: 'ABOUT', say: 'Hoş geldin! Ormanda yedi proje saklı.', sayEn: 'Welcome! Seven projects are hidden in the woods.' },
     { type: 'project', name: 'Cozy Camp', kind: 'UYGULAMA', kindEn: 'APP', href: 'cozycamp.html', storeHref: 'https://apps.apple.com/app/cozy-camp-journal-focus/id6826295096', desc: 'Günlük ve odak uygulaması: birkaç satır yaz, ateşin canlansın, kampın büyüsün.', descEn: 'A journal and focus app: write a few lines, spark your fire, and grow your camp.', color: '#F6B26B', vibe: 'Kamp ateşi çıtırdıyor, çaydanlık tütüyor, keşiş nefesini sayıyor.', vibeEn: 'The campfire crackles, the kettle steams, and the monk counts his breath.', say: 'Otur, bir çay iç. Acele yok.', sayEn: 'Sit down, have some tea. No rush.' },
     { type: 'project', name: 'Muchineko', kind: 'OYUN', kindEn: 'GAME', href: 'muchineko.html', storeHref: 'https://apps.apple.com/app/muchineko/id6823656419', desc: 'Mürekkeple çizilmiş çatılarda geçen yatay iPhone oyunu. 1.0.1 önizlemesinde 18 harita, 102 rota ve yenilenen Bağ ekranı var.', descEn: 'A landscape iPhone runner across ink-drawn rooftops. Preview 18 maps, 102 routes and the reanimated Bond screen in 1.0.1.', color: '#F5A8CB', vibe: 'Çiçek açmış ağacın altında uyuklayan, kelebek kovalayan kediler.', vibeEn: 'Cats napping and chasing butterflies beneath a blooming tree.', say: 'Miyav. Burada herkes biraz tembel.', sayEn: 'Meow. Everyone is a bit lazy here.' },
+    { type: 'project', name: 'Tombul Kavanoz', nameEn: 'Plump Jar', kind: 'OYUN', kindEn: 'GAME', href: 'tombulkavanoz.html', desc: 'Fizikli düşür-birleştir bulmacası: tombul dostları cam kavanoza bırak, aynı ikisi sarılınca bir sonraki doğsun. 15 bölgede 300 bölüm. Yakında iPhone\'da.', descEn: 'A physics drop-and-merge puzzle: drop chubby friends into a glass jar, and when two match they hug into the next one. 300 levels across 15 regions. Coming soon to iPhone.', color: '#8BD86A', vibe: 'Tahta sehpadaki cam kavanoza tombul dostlar düşüyor; aynı ikisi değince kucaklaşıp büyüyor.', vibeEn: 'Chubby friends tumble into a glass jar on a wooden stand; when two match, they hug and grow.', say: 'İki Cik sarıldı, Fındık doğdu!', sayEn: 'Two chicks hugged, here comes a mouse!' },
     { type: 'project', name: 'Up or Oops', kind: 'OYUN', kindEn: 'GAME', href: 'uporoops.html', desc: 'Deve-Cüce refleks oyunu: UP zıpla, OOPS çömel, FLIP tersini yap, FREEZE kımıldama! 6 biyomda 58 3D hayvan ve 200 bölüm. Şu an TestFlight\'ta.', descEn: 'A cozy 3D reaction game: jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 sculpted animals across 6 biomes and 200 stages. In TestFlight.', color: '#F4B942', vibe: 'Ahşap sahnede hasır şapkalı koyun, horoz, aslan ve fil tabelaya göre zıplayıp çömeliyor.', vibeEn: 'On a wooden barn stage, a straw-hatted sheep, rooster, lion and elephant hop and crouch to the signpost.', say: 'UP zıpla, OOPS çömel—şaşırma!', sayEn: 'Jump on UP, crouch on OOPS—stay sharp!' },
     { type: 'project', name: 'SUÇÜSTÜ!', nameEn: 'CAUGHT!', kind: 'OYUN', kindEn: 'GAME', href: 'sucustu.html', desc: 'Çöp, boya ve korna failini yakala! Oyuncak görünümlü 3D dünyalarda 236 bölüm, 12 kural ve 50 hayvan dostu.', descEn: 'Spot litter, spray & horn culprits! 236 levels in toy-like 3D worlds, 12 level twists, and 50 animal pals.', color: '#C99BFF', vibe: 'Pistte dans edenler çöp atıyor, sonra dans ederek süpürüyor.', vibeEn: 'Dancers on the floor drop litter, then sweep it up in rhythm.', say: 'Attım ama süpürüyorum, söz!', sayEn: 'I dropped it, but I am sweeping it up!' },
     { type: 'project', name: 'Hoşgeldiniz Efendim', kind: 'WEB', kindEn: 'WEB', href: 'hosgeldiniz.html', color: '#F28AB8', desc: 'Türkiye\'nin kült viral videolarını izometrik minyatür adalarda gezdiren yaşayan bir web dünyası.', descEn: 'A living isometric web archipelago where Turkey\'s cult viral videos inhabit miniature islands.', vibe: 'Semaver tütüyor, çaycı tepsiyle dolaşıyor, eski televizyonda kült videolar dönüyor.', vibeEn: 'The samovar steams, the tea server makes the rounds, and cult clips play on an old TV.', say: 'Hoş geldiniz efendim! Çayınız taze.', sayEn: 'Welcome aboard! Fresh tea is ready.' },
     { type: 'project', name: 'Pati Kulaç', kind: 'OYUN', kindEn: 'GAME', href: 'patikulac.html', desc: 'Parmak ritmini pati vuruşuna çeviren, spor yayını havasında bir kedi yüzme yarışı. Şu an iç testte.', descEn: 'A 3D cat swimming race with a sports-broadcast feel that turns finger rhythm into paw strokes. In internal testing.', color: '#7FD0EE', vibe: 'Gölette kulaç atan kediler; cankurtaran kedi nöbette.', vibeEn: 'Cats swimming laps in the pond while the lifeguard cat watches from the chair.', say: 'Koşmak yok, kulaç var!', sayEn: 'No running—just paddling!' },
     { type: 'contact', name: 'Posta kutusu', nameEn: 'Mailbox', color: '#F28A7A', vibe: 'Ormanın sonu. Bir mektup bırakırsan okurum.', vibeEn: 'The end of the woods. Leave a letter and I will read it.', eyebrow: 'İLETİŞİM', eyebrowEn: 'CONTACT', say: 'Mektubunu bekliyorum.', sayEn: 'Waiting for your letter.' }
   ];
-  const IDS = ['kulube', 'cozy-camp', 'muchineko', 'up-or-oops', 'sucustu', 'hosgeldiniz-efendim', 'pati-kulac', 'posta'];
-  const LAST = IDS.length - 1, NPROJ = 6;
+  const IDS = ['kulube', 'cozy-camp', 'muchineko', 'tombul-kavanoz', 'up-or-oops', 'sucustu', 'hosgeldiniz-efendim', 'pati-kulac', 'posta'];
+  const LAST = IDS.length - 1, NPROJ = 7;
   const loadLang = () => {
     try {
       const q = new URLSearchParams(location.search).get('lang');
@@ -206,21 +207,21 @@ const Engine = window.BuyukkolEngine;
     return (navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
   };
   const saveLang = (l) => { try { localStorage.setItem('buyukkol.lang', l); } catch (e) {} };
-  const loadSeen = () => { try { const v = JSON.parse(localStorage.getItem('buyukkol.seen.v2') || '[]'); return Array.isArray(v) ? v.filter((n) => Number.isInteger(n) && n >= 1 && n <= NPROJ) : []; } catch (e) { return []; } };
-  const saveSeen = (v) => { try { localStorage.setItem('buyukkol.seen.v2', JSON.stringify(v)); } catch (e) { /* depolama yoksa sessizce geç */ } };
+  const loadSeen = () => { try { const v = JSON.parse(localStorage.getItem('buyukkol.seen.v3') || '[]'); return Array.isArray(v) ? v.filter((n) => Number.isInteger(n) && n >= 1 && n <= NPROJ) : []; } catch (e) { return []; } };
+  const saveSeen = (v) => { try { localStorage.setItem('buyukkol.seen.v3', JSON.stringify(v)); } catch (e) { /* depolama yoksa sessizce geç */ } };
   const st = { zone: 0, sound: false, intro: true, seen: loadSeen(), lang: loadLang(), copied: false };
   const $ = (id) => document.getElementById(id);
   const chipEls = Array.from(document.querySelectorAll('.chip'));
   const T = {
     tr: {
       title: 'Ali Emre Büyükkol — Portföy ormanı',
-      scene: 'Piksel sanat bir orman: girişte bir kulübe, kamp ateşinin başında bir keşiş, çiçekli ağacın altında kediler, gölette yüzen kediler, dans pistinde hem çöp atıp hem süpüren dansçılar ve en sonda bir posta kutusu. Ok tuşlarıyla ya da kaydırarak yürüyebilirsin.',
+      scene: 'Piksel sanat bir orman: girişte bir kulübe, kamp ateşinin başında bir keşiş, çiçekli ağacın altında kediler, cam kavanozda kucaklaşan tombul dostlar, gölette yüzen kediler, dans pistinde hem çöp atıp hem süpüren dansçılar ve en sonda bir posta kutusu. Ok tuşlarıyla ya da kaydırarak yürüyebilirsin.',
       introAria: 'Başlangıç',
       introEyebrow: 'BİR PORTFÖY ORMANI',
       introDesc: 'Fenerini al, ormanda yürü. Her köşede başka bir proje, başka bir hava var.',
       enterSound: 'Sesle gir',
       enterQuiet: 'Sessiz gir',
-      keys: '← → İLE YÜRÜ · DOKUN, ORAYA GİT · 1–6 İLE PROJEYE ATLA',
+      keys: '← → İLE YÜRÜ · DOKUN, ORAYA GİT · 1–7 İLE PROJEYE ATLA',
       touch: 'DOKUN, ORAYA GİT · KAYDIR, SONRAKİ PROJE',
       tagline: 'Ormanda dolaş, her köşede başka bir proje var.',
       soundOn: 'Sesi kapat',
@@ -251,13 +252,13 @@ const Engine = window.BuyukkolEngine;
     },
     en: {
       title: 'Ali Emre Büyükkol — Portfolio Woods',
-      scene: 'A pixel-art forest: a cabin at the entrance, a monk by the campfire, cats beneath a blooming tree, cats swimming laps in a pond, dancers littering and sweeping on a dance floor, and a mailbox at the end. Walk with arrow keys or swipe.',
+      scene: 'A pixel-art forest: a cabin at the entrance, a monk by the campfire, cats beneath a blooming tree, chubby friends hugging in a glass jar, cats swimming laps in a pond, dancers littering and sweeping on a dance floor, and a mailbox at the end. Walk with arrow keys or swipe.',
       introAria: 'Introduction',
       introEyebrow: 'A PORTFOLIO FOREST',
       introDesc: 'Grab your lantern, walk the woods. Every clearing holds a different project and mood.',
       enterSound: 'Enter with sound',
       enterQuiet: 'Enter quietly',
-      keys: '← → TO WALK · TAP TO MOVE · 1–6 JUMP TO PROJECT',
+      keys: '← → TO WALK · TAP TO MOVE · 1–7 JUMP TO PROJECT',
       touch: 'TAP TO MOVE · SWIPE, NEXT PROJECT',
       tagline: 'Wander the woods, every corner holds a project.',
       soundOn: 'Mute sound',

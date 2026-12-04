@@ -3,8 +3,9 @@
 window.BuyukkolEngine = class {
   /* ================= Ambiyans sesi (Web Audio, sentez) ================= */
   buildAudio() {
-    let ac = null, master = null, timer = 0, B = null, noise = null, mix = [0, 0, 0, 0, 0, 0];
-    let nPop = 0, nChime = 0, nBeat = 0, beatN = 0, nClink = 0, nBarn = 0, barnN = 0;
+    let ac = null, master = null, timer = 0, B = null, noise = null, mix = [0, 0, 0, 0, 0, 0, 0];
+    let nPop = 0, nChime = 0, nBeat = 0, beatN = 0, nClink = 0, nBarn = 0, barnN = 0, nJar = 0, jarN = 0;
+    const JAR_NOTES = [392, 440, 523.25, 587.33, 659.25, 783.99];
     const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
     const BARN_NOTES = [587.33, 440, 659.25, 392, 783.99, 523.25];
     const BASS = [55, 55, 65.41, 49];
@@ -58,6 +59,17 @@ window.BuyukkolEngine = class {
         }
         barnN++; nBarn += 0.45 + (barnN % 2 ? 0.45 : 0.15);
       }
+      if (nJar < now) nJar = now + 0.1;
+      while (nJar < ahead) {
+        if (mix[6] > 0.02) {
+          // Tombul Kavanoz: cama düşen dostun "tok" sesi, ara sıra birleşme (kucaklaşma) çınlaması
+          const f = JAR_NOTES[Math.floor(Math.random() * JAR_NOTES.length)];
+          tone(B.jar, nJar, 'sine', f * 0.5, f * 0.75, 0.3, 0.12);
+          burst(B.jar, nJar, 'bandpass', 2400, 0.05, 0.03);
+          if (jarN % 3 === 2) { tone(B.jar, nJar + 0.16, 'triangle', f, 0, 0.14, 0.2); tone(B.jar, nJar + 0.26, 'sine', f * 1.5, 0, 0.12, 0.34); }
+        }
+        jarN++; nJar += 0.7 + Math.random() * 1.1;
+      }
     };
     const init = () => {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -66,7 +78,7 @@ window.BuyukkolEngine = class {
       master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
       noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
       const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      B = { wind: bed('lowpass', 380), fire: bed('bandpass', 700), water: bed('lowpass', 520), murmur: bed('bandpass', 320), pop: bus(), chime: bus(), beat: bus(), tea: bus(), barn: bus() };
+      B = { wind: bed('lowpass', 380), fire: bed('bandpass', 700), water: bed('lowpass', 520), murmur: bed('bandpass', 320), pop: bus(), chime: bus(), beat: bus(), tea: bus(), barn: bus(), jar: bus() };
       const dl = ac.createDelay(1); dl.delayTime.value = 0.33;
       const fb = ac.createGain(); fb.gain.value = 0.35;
       B.chime.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(master);
@@ -77,7 +89,7 @@ window.BuyukkolEngine = class {
       if (!ac) return;
       const n = ac.currentTime, set = (g, v) => g.gain.setTargetAtTime(v, n, 0.4);
       set(B.wind, 0.035); set(B.fire, mix[0] * 0.05); set(B.pop, mix[0] * 0.35);
-      set(B.chime, mix[1] * 0.3); set(B.water, mix[2] * 0.16); set(B.beat, mix[3] * 0.32); set(B.tea, mix[4] * 0.35); set(B.murmur, mix[4] * 0.05); set(B.barn, (mix[5] || 0) * 0.34);
+      set(B.chime, mix[1] * 0.3); set(B.water, mix[2] * 0.16); set(B.beat, mix[3] * 0.32); set(B.tea, mix[4] * 0.35); set(B.murmur, mix[4] * 0.05); set(B.barn, (mix[5] || 0) * 0.34); set(B.jar, (mix[6] || 0) * 0.32);
     };
     let wantedOn = false;
     return {
@@ -106,7 +118,7 @@ window.BuyukkolEngine = class {
     const wrapOf = () => cv.parentElement || cv;
     const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduce = !!(mq && mq.matches);
-    const TAU = Math.PI * 2, WH = 180, WW = 2060, HZ = 74;
+    const TAU = Math.PI * 2, WH = 180, WW = 2360, HZ = 74;
     let S = 4, VW = 320, VH = 180, OY = 0;
     let t = 0, lastT = 0, raf = 0, alive = true, visible = true, tickAcc = 1, mixAcc = 0;
     let camX = 0, camShift = 0, sky = null, hills = null, bg = null, stars = [];
@@ -136,19 +148,22 @@ window.BuyukkolEngine = class {
     };
 
     // Dünya sabit koordinatlarda çizilir; yürüyüş sırası ise parçaları yeniden dizer:
-    // kulübe+Cozy Camp | Muchineko | Up or Oops | Suçüstü+Hoşgeldiniz+Pati Kulaç | posta kutusu.
+    // kulübe+Cozy Camp | Muchineko | Tombul Kavanoz | Up or Oops | Suçüstü+Hoşgeldiniz+Pati Kulaç | posta kutusu.
     // Her parça dikeyde kaydırılır ki yol eklerde kesintisiz birleşsin.
-    const C1 = 420, C2 = 1300, C3 = 1600, C4 = 1760, SL = C3 - C2, UL = WW - C4;
+    const C1 = 420, C2 = 1300, C3 = 1600, C4 = 1760, C5 = 2060, SL = C3 - C2, UL = C5 - C4, TL = WW - C5;
     const dy1 = pathY(C1) - pathY(C2);
-    const dy2 = pathY(C3) + dy1 - pathY(C4);
-    const dy3 = pathY(WW) + dy2 - pathY(C1);
+    const dyT = pathY(C3) + dy1 - pathY(C5);
+    const dy2 = pathY(WW) + dyT - pathY(C4);
+    const dy3 = pathY(C5) + dy2 - pathY(C1);
     const dy4 = pathY(C2) + dy3 - pathY(C3);
+    const V2 = C1 + SL, V3 = V2 + TL, V4 = V3 + UL, V5 = V4 + (C2 - C1);
     const SEGS = [
       { v0: 0, v1: C1, d: 0, dy: 0 },
-      { v0: C1, v1: C1 + SL, d: C2 - C1, dy: dy1 },
-      { v0: C1 + SL, v1: C1 + SL + UL, d: C4 - (C1 + SL), dy: dy2 },
-      { v0: C1 + SL + UL, v1: C3 + UL, d: -(SL + UL), dy: dy3 },
-      { v0: C3 + UL, v1: WW, d: -UL, dy: dy4 }
+      { v0: C1, v1: V2, d: C2 - C1, dy: dy1 },
+      { v0: V2, v1: V3, d: C5 - V2, dy: dyT },
+      { v0: V3, v1: V4, d: C4 - V3, dy: dy2 },
+      { v0: V4, v1: V5, d: C1 - V4, dy: dy3 },
+      { v0: V5, v1: WW, d: C3 - V5, dy: dy4 }
     ];
     const segAt = (v) => SEGS.find((g) => v < g.v1) || SEGS[SEGS.length - 1];
     const toWorld = (v) => v + segAt(v).d;
@@ -158,6 +173,7 @@ window.BuyukkolEngine = class {
       zoneAt(96, 112, 86, 100),
       zoneAt(246, 216, 226, 121),
       zoneAt(1450, 1420, 1416, 127),
+      zoneAt(2210, 2180, 2210, 82),
       zoneAt(1910, 1882, 1910, 80),
       zoneAt(552, 522, 552, 97),
       zoneAt(860, 838, 852, 116),
@@ -331,6 +347,7 @@ window.BuyukkolEngine = class {
         const y = 90 + Math.round(rand() * 8), sc = 0.62 + rand() * 0.14, r = rand();
         if (x > 462 && x < 642) continue;
         if (x > 1830 && x < 1990) continue;
+        if (x > 2150 && x < 2280) continue;
         trees.push(r < 0.35 ? makePine(x, y, sc, 0.22) : makeLeafy(x, y, sc, r < 0.55 ? 'birch' : 'oak', 0.22));
       }
       trees.push(makePine(305, 118, 0.95, 0));
@@ -347,6 +364,12 @@ window.BuyukkolEngine = class {
       trees.push(makeLeafy(1816, 120, 0.95, 'birch', 0));
       trees.push(makePine(2004, 122, 0.95, 0));
       trees.push(makeLeafy(40, 120, 0.95, 'oak', 0));
+      trees.push(makeLeafy(2112, 118, 1.0, 'blossom', 0));
+      trees.push(makePine(2318, 120, 1.0, 0));
+      trees.push(makeLeafy(2134, 150, 0.95, 'bush', 0));
+      trees.push(makeLeafy(2296, 150, 1.0, 'bush', 0));
+      trees.push(makeLeafy(2100, 198, 1.4, 'oak', 0));
+      trees.push(makePine(2344, 196, 1.25, 0));
       [[150, 146, 1.0], [688, 150, 1.1], [1304, 150, 1.0], [1600, 150, 1.0], [372, 150, 0.9], [1746, 152, 1.0], [1822, 148, 0.95], [1998, 148, 0.95]].forEach((b) => trees.push(makeLeafy(b[0], b[1], b[2], 'bush', 0)));
       trees.push(makeLeafy(410, 198, 1.45, 'oak', 0));
       trees.push(makePine(700, 194, 1.3, 0));
@@ -354,9 +377,9 @@ window.BuyukkolEngine = class {
       trees.push(makePine(20, 194, 1.25, 0));
       trees.push(makeLeafy(1618, 198, 1.4, 'oak', 0));
       // Kesim noktasının üstüne düşen ağaç ikiye bölünmesin: dünyadan çıkar, ek yerini çerçeve ağaçları örter.
-      const cuts = [C1, C2, C3, C4];
+      const cuts = [C1, C2, C3, C4, C5];
       trees = trees.filter((it) => { const w = (it.R || it.Ht * 0.3) + 2; return cuts.every((c) => Math.abs(it.cx - c) > w); });
-      seamTrees = [C1, C1 + SL, C1 + SL + UL, C3 + UL].flatMap((v) => [makeLeafy(v - 4, 150, 1.0, 'bush', 0), makeLeafy(v + 2, 198, 1.45, 'oak', 0)]);
+      seamTrees = [C1, V2, V3, V4, V5].flatMap((v) => [makeLeafy(v - 4, 150, 1.0, 'bush', 0), makeLeafy(v + 2, 198, 1.45, 'oak', 0)]);
       tufts = [];
       for (let i = 0; i < 300; i++) {
         const x = rand() * WW, y = HZ + 12 + rand() * (WH - HZ - 12);
@@ -364,6 +387,7 @@ window.BuyukkolEngine = class {
         if (((x - 1146) / 80) ** 2 + ((y - 122) / 23) ** 2 < 1) continue;
         if (x > 470 && x < 638 && y > 106 && y < 146) continue;
         if (x > 1846 && x < 1974 && y > 106 && y < 146) continue;
+        if (x > 2160 && x < 2264 && y > 104 && y < 148) continue;
         if (((x - 246) / 50) ** 2 + ((y - 136) / 15) ** 2 < 1) continue;
         if (x > 72 && x < 112 && y > 110 && y < 132) continue;
         if (x > 1652 && x < 1716 && y > 126 && y < 150) continue;
@@ -377,6 +401,8 @@ window.BuyukkolEngine = class {
     const POND = { cx: 1146, cy: 122, rx: 72, ry: 18 };
     const FLOOR = { x0: 477, x1: 627, y0: 110, y1: 140, cols: 10, rows: 5 };
     const BARN = { cx: 1910, x0: 1854, x1: 1966, y0: 115, y1: 140 };
+    const JAR = { cx: 2210, x0: 2188, x1: 2232, top: 94, base: 137, line: 103 };
+    const STAND = { x0: 2174, x1: 2246, y0: 137, y1: 142 };
 
     const buildBg = () => {
       const c = mk(WW, WH), g = c.getContext('2d'), img = g.createImageData(WW, WH), d = img.data;
@@ -430,6 +456,23 @@ window.BuyukkolEngine = class {
         else if (y === BARN.y0) put(x, y, wH);
         else if ((y - BARN.y0) % 5 === 0) put(x, y, wC);
         else put(x, y, ((Math.floor((y - BARN.y0) / 5) + Math.floor((x - BARN.x0) / 18)) % 2 === 0) ? wA : wB);
+      }
+      // Tombul Kavanoz: tahta sehpa ve çevresinde çayır çiçekleri
+      const pA = rgb('#B5834F'), pB = rgb('#9C6C3D'), pE = rgb('#4A2E18'), pH = rgb('#D7A56A');
+      for (let y = STAND.y0 - 1; y <= STAND.y1 + 1; y++) for (let x = STAND.x0 - 1; x <= STAND.x1 + 1; x++) {
+        if (y === STAND.y0 - 1 || x === STAND.x0 - 1 || x === STAND.x1 + 1 || y === STAND.y1 + 1) put(x, y, pE);
+        else if (y === STAND.y0) put(x, y, pH);
+        else put(x, y, (Math.floor((x - STAND.x0) / 12) % 2 === 0) ? pA : pB);
+      }
+      for (const lx of [STAND.x0 + 4, STAND.x1 - 5]) for (let y = STAND.y1 + 2; y <= STAND.y1 + 5; y++) { put(lx, y, pE); put(lx + 1, y, pB); }
+      const fls = ['#F7C8D9', '#FFE07A', '#F3ECDD', '#C9B7FF'].map(rgb), stem = rgb('#3F6B33');
+      const frand = rng(2210);
+      for (let i = 0; i < 26; i++) {
+        const fx0 = Math.round(2150 + frand() * 120), fy0 = Math.round(112 + frand() * 34);
+        if (fx0 > STAND.x0 - 3 && fx0 < STAND.x1 + 3 && fy0 > 100) continue;
+        put(fx0, fy0 + 1, stem);
+        put(fx0, fy0, fls[i % fls.length]);
+        if (i % 3 === 0) { put(fx0 - 1, fy0, fls[i % fls.length]); put(fx0 + 1, fy0, fls[i % fls.length]); }
       }
       for (const it of trees) {
         const rx = Math.max(2, it.shadowR), ry = Math.max(1.5, rx * 0.28), ox = Math.round(it.cx - rx * 0.2);
@@ -818,6 +861,169 @@ window.BuyukkolEngine = class {
       }
     };
 
+
+    /* ---------- Tombul Kavanoz: cam kavanozda düşüp kucaklaşan tombul dostlar ---------- */
+    // Zincirin ilk altı dostu: Uğurcuk, Cik, Fındık, Diken, Vırak, Paytak (oyundaki renklerle).
+    const TOMBUL = [
+      { r: 3, c: '#E8423A', d: '#A82A26', k: 'lady' },
+      { r: 4, c: '#FFD23F', d: '#C99A1C', k: 'chick' },
+      { r: 5, c: '#B8B4C8', d: '#858199', k: 'mouse' },
+      { r: 6, c: '#A86E45', d: '#6D4326', k: 'hedge' },
+      { r: 7, c: '#5CC94A', d: '#3A8F2E', k: 'frog' },
+      { r: 8, c: '#34477A', d: '#222F55', k: 'peng' }
+    ];
+    const OUTL = '#2A1A17';
+    const friendSprite = (() => {
+      const cache = {};
+      return (tier, sleepy) => {
+        const key = tier + (sleepy ? 's' : '');
+        if (cache[key]) return cache[key];
+        const T = TOMBUL[tier], r = T.r, pad = 3, n = 2 * (r + pad) + 1, c = mk(n, n), g = c.getContext('2d');
+        const P0 = (x, y, col) => { g.fillStyle = col; g.fillRect(r + pad + x, r + pad + y, 1, 1); };
+        const disc = (cx, cy, rr, col, ol) => {
+          for (let y = -rr - 1; y <= rr + 1; y++) for (let x = -rr - 1; x <= rr + 1; x++) {
+            const d = Math.hypot(x, y);
+            if (d <= rr - 0.4) P0(cx + x, cy + y, col); else if (ol && d <= rr + 0.6) P0(cx + x, cy + y, ol);
+          }
+        };
+        // kulaklar / dikenler gövdenin arkasında
+        if (T.k === 'mouse') { disc(-r + 1, -r + 1, 2, '#9C98AE', OUTL); P0(-r + 1, -r + 1, '#F7A3B6'); disc(r - 1, -r + 1, 2, '#9C98AE', OUTL); P0(r - 1, -r + 1, '#F7A3B6'); }
+        if (T.k === 'hedge') for (let a = -2.6; a <= -0.5; a += 0.42) { P0(Math.round(Math.cos(a) * (r + 1)), Math.round(Math.sin(a) * (r + 1)), '#6D4326'); P0(Math.round(Math.cos(a) * (r + 2)), Math.round(Math.sin(a) * (r + 2)), OUTL); }
+        if (T.k === 'frog') { disc(-3, -r + 1, 2, T.c, OUTL); disc(3, -r + 1, 2, T.c, OUTL); }
+        disc(0, 0, r, T.c, OUTL);
+        // gölge ve parlaklık
+        for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+          const d = Math.hypot(x, y);
+          if (d > r - 0.4) continue;
+          if (x + y > r * 0.9 && d > r - 1.6) P0(x, y, T.d);
+        }
+        P0(-Math.ceil(r * 0.45), -Math.ceil(r * 0.5), '#FFFFFF');
+        if (r > 4) P0(-Math.ceil(r * 0.45) + 1, -Math.ceil(r * 0.5), 'rgba(255,255,255,0.55)');
+        if (T.k === 'lady') { P0(0, -r + 1, OUTL); P0(-1, 1, OUTL); P0(1, -1, OUTL); }
+        if (T.k === 'peng') for (let y = -1; y <= r - 1; y++) for (let x = -3; x <= 3; x++) if (Math.hypot(x, y - 1.5) < 3.6 && Math.hypot(x, y) <= r - 1) P0(x, y, '#FBF8F2');
+        if (T.k === 'hedge') for (let y = -1; y <= r - 1; y++) for (let x = -3; x <= 3; x++) if (Math.hypot(x, y - 1) < 3.2) P0(x, y, '#F6DFB4');
+        // yüz
+        const ey = T.k === 'frog' ? -r + 1 : (r > 4 ? -1 : 0), ex = T.k === 'frog' ? 3 : Math.max(1, Math.round(r * 0.4));
+        if (sleepy) { P0(-ex, ey, OUTL); P0(-ex + 1, ey, OUTL); P0(ex - 1, ey, OUTL); P0(ex, ey, OUTL); }
+        else { P0(-ex, ey, OUTL); P0(ex, ey, OUTL); }
+        if (r > 3) { P0(-ex - 1, ey + 2, '#FF7F93'); P0(ex + 1, ey + 2, '#FF7F93'); }
+        if (T.k === 'chick' || T.k === 'peng') { P0(0, ey + 1, '#F58A1F'); if (r > 6) P0(0, ey + 2, '#F58A1F'); }
+        else if (r > 4) P0(0, ey + 2, T.k === 'frog' ? '#2A6B22' : OUTL);
+        if (T.k === 'peng') { for (let x = -r + 1; x <= r - 1; x++) P0(x, 2, x % 3 === 0 ? '#A82A26' : '#E04848'); }
+        return (cache[key] = { cv: c, half: r + pad });
+      };
+    })();
+    const jar = { balls: [], dropT: 1.4, aim: JAR.cx, next: 0, pulse: 0, warn: 0, clearT: 0, zT: 0, leafT: 0, seed: 7 };
+    const nextTier = () => { const r = fx(); return r < 0.42 ? 0 : r < 0.75 ? 1 : 2; };
+    const addFriend = (x, y, tier, vy) => jar.balls.push({ x: x, y: y, vx: 0, vy: vy || 0, tier: tier, age: 0, sq: 0 });
+    [[2194, 3], [2204, 1], [2214, 4], [2226, 0], [2199, 2], [2222, 1], [2210, 0]].forEach((b, i) => addFriend(b[0], JAR.base - 8 - i * 3, b[1], 0));
+    jar.next = nextTier();
+    const sleepyFrog = { x: 2262, y: 147, tier: 4 };
+    const chick = { x: 2160, y: 148, hopT: 0, next: 1.5, dir: 1 };
+    const stepJar = (dt) => {
+      const sub = 3, h = dt / sub, B = jar.balls;
+      for (let s = 0; s < sub; s++) {
+        for (const b of B) { b.vy += 150 * h; b.x += b.vx * h; b.y += b.vy * h; }
+        for (let it = 0; it < 2; it++) {
+          for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+            const a = B[i], b = B[j], ra = TOMBUL[a.tier].r, rb = TOMBUL[b.tier].r;
+            let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01;
+            const min = ra + rb + 0.3;
+            if (d < min) {
+              const push = (min - d) / 2; dx /= d; dy /= d;
+              a.x -= dx * push; a.y -= dy * push; b.x += dx * push; b.y += dy * push;
+              const rv = (b.vx - a.vx) * dx + (b.vy - a.vy) * dy;
+              if (rv < 0) { const imp = rv * 0.6; a.vx += dx * imp; a.vy += dy * imp; b.vx -= dx * imp; b.vy -= dy * imp; }
+            }
+          }
+          for (const b of B) {
+            const r = TOMBUL[b.tier].r;
+            if (b.x < JAR.x0 + r) { b.x = JAR.x0 + r; b.vx = Math.abs(b.vx) * 0.3; }
+            if (b.x > JAR.x1 - r) { b.x = JAR.x1 - r; b.vx = -Math.abs(b.vx) * 0.3; }
+            if (b.y > JAR.base - r) { if (b.vy > 40) b.sq = 0.18; b.y = JAR.base - r; b.vy = -b.vy * 0.15; b.vx *= 0.86; }
+          }
+        }
+      }
+      for (const b of B) { b.vx *= 0.995; b.age += dt; if (b.sq > 0) b.sq -= dt; }
+      // Aynı iki dost değince kucaklaşır, zincirdeki sonraki dost doğar.
+      for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+        const a = B[i], b = B[j];
+        if (a.tier !== b.tier || a.age < 0.25 || b.age < 0.25) continue;
+        if (Math.hypot(b.x - a.x, b.y - a.y) > TOMBUL[a.tier].r * 2 + 1) continue;
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, T = TOMBUL[a.tier];
+        jar.balls = B.filter((q) => q !== a && q !== b);
+        for (let k = 0; k < 10; k++) parts.push({ k: 'dot', c: k % 2 ? T.c : '#FFF3C4', x: mx, y: my, vx: (fx() - 0.5) * 34, vy: -10 - fx() * 18, g: 40, life: 0.7, max: 0.7 });
+        parts.push({ k: 'ripple', x: mx, y: my, r: T.r, life: 0.5, max: 0.5 });
+        if (a.tier < TOMBUL.length - 1) { addFriend(mx, my, a.tier + 1, -22); jar.balls[jar.balls.length - 1].age = 0.1; }
+        else parts.push({ k: 'heart', x: mx, y: my - 8, vx: 0, vy: -8, life: 1.6, max: 1.6 });
+        jar.pulse = 0.5;
+        return;
+      }
+    };
+    const updateJar = (dt) => {
+      jar.aim = JAR.cx + Math.sin(t * 0.7) * 15 + Math.sin(t * 1.9) * 3;
+      if (jar.pulse > 0) jar.pulse = Math.max(0, jar.pulse - dt);
+      if (jar.clearT > 0) {
+        jar.clearT -= dt;
+        if (jar.clearT <= 0) {
+          for (const b of jar.balls) for (let k = 0; k < 3; k++) parts.push({ k: 'dot', c: TOMBUL[b.tier].c, x: b.x, y: b.y, vx: (fx() - 0.5) * 40, vy: -20 - fx() * 20, g: 50, life: 0.8, max: 0.8 });
+          jar.balls = jar.balls.filter((b) => b.tier >= 3).slice(0, 2);
+          jar.warn = 0;
+        }
+      } else if (!reduce) {
+        jar.dropT -= dt;
+        if (jar.dropT <= 0) { addFriend(jar.aim, JAR.top + 4, jar.next, 10); jar.next = nextTier(); jar.dropT = 1.5 + fx() * 1.2; }
+        const settled = jar.balls.filter((b) => b.age > 1.2);
+        const high = settled.some((b) => b.y - TOMBUL[b.tier].r < JAR.line);
+        jar.warn = high ? jar.warn + dt : 0;
+        if (jar.warn > 1.6 || jar.balls.length > 13) jar.clearT = 0.6;
+      }
+      stepJar(dt);
+      jar.zT -= dt;
+      if (jar.zT < 0) { jar.zT = 1.7; parts.push({ k: 'z', x: sleepyFrog.x - 2, y: sleepyFrog.y - 12, vx: 1.5, vy: -4, life: 2.2, max: 2.2 }); }
+      chick.next -= dt; if (chick.hopT > 0) chick.hopT -= dt;
+      if (chick.next < 0 && !reduce) { chick.hopT = 0.4; chick.next = 1.8 + fx() * 2.2; chick.dir = chick.x > 2166 ? -1 : chick.x < 2154 ? 1 : chick.dir; chick.x += chick.dir * 3; }
+      jar.leafT -= dt;
+      if (jar.leafT < 0 && !reduce) { jar.leafT = 0.9 + fx() * 0.8; parts.push({ k: 'petal', x: 2150 + fx() * 20, y: 84 + fx() * 12, vx: 14 + fx() * 6, vy: 3 + fx() * 3, gy: 146 + fx() * 6, ph: fx() * TAU, c: fx() < 0.5 ? '#7FBF5A' : '#A9D36E', big: fx() < 0.3, life: 7, max: 7 }); }
+    };
+    const drawFriend = (b) => {
+      const sp = friendSprite(b.tier, false), sq = b.sq > 0 ? 1 : 0;
+      if (sq) ctx.drawImage(sp.cv, Math.round(b.x - sp.half - 1), Math.round(b.y - sp.half + 1), sp.cv.width + 2, sp.cv.height - 1);
+      else ctx.drawImage(sp.cv, Math.round(b.x - sp.half), Math.round(b.y - sp.half));
+    };
+    const drawJar = () => {
+      const x0 = JAR.x0 - 2, x1 = JAR.x1 + 2, top = JAR.top, base = JAR.base;
+      // Cam: arkadaki hafif mavi ton
+      ctx.fillStyle = 'rgba(170,220,245,0.16)'; ctx.fillRect(x0, top, x1 - x0 + 1, base - top + 1);
+      // Tehlike çizgisi (taşma uyarısında kırmızı yanıp söner)
+      const hot = jar.warn > 0 && Math.floor(t * 8) % 2 === 0;
+      for (let x = x0 + 2; x < x1 - 1; x += 4) R(x, JAR.line, 2, 1, hot ? '#FF5A4E' : 'rgba(232,66,58,0.55)');
+      for (const b of jar.balls) drawFriend(b);
+      // Bırakıcı: dal üstündeki sıradaki dost
+      if (jar.clearT <= 0) {
+        const sp = friendSprite(jar.next, false), ax = Math.round(jar.aim);
+        for (let y = top + 2; y < JAR.line - 1; y += 3) R(ax, y, 1, 1, 'rgba(243,236,221,0.45)');
+        ctx.drawImage(sp.cv, ax - sp.half, top - 12 - sp.half);
+      }
+      // Cam kenarları, ağız halkası ve parlaklık
+      R(x0 - 1, top, 1, base - top + 1, '#E6F4FB'); R(x1 + 1, top, 1, base - top + 1, '#E6F4FB');
+      R(x0, top, 1, base - top + 1, 'rgba(120,170,200,0.65)'); R(x1, top, 1, base - top + 1, 'rgba(120,170,200,0.65)');
+      R(x0 - 1, base + 1, x1 - x0 + 3, 1, '#9FC6DA');
+      R(x0 - 3, top - 2, x1 - x0 + 7, 2, '#F3ECDD'); R(x0 - 3, top, x1 - x0 + 7, 1, '#B9C9D2');
+      R(x0 + 3, top + 5, 1, base - top - 14, 'rgba(255,255,255,0.45)'); R(x0 + 5, top + 8, 1, 10, 'rgba(255,255,255,0.3)');
+    };
+    const drawChick = () => {
+      const jp = chick.hopT > 0 ? Math.round(4 * Math.sin(Math.PI * (1 - chick.hopT / 0.4))) : 0;
+      R(chick.x - 2, chick.y + 1, 5, 1, 'rgba(20,14,10,0.3)');
+      const sp = friendSprite(1, false);
+      ctx.drawImage(sp.cv, Math.round(chick.x - sp.half), Math.round(chick.y - 4 - jp - sp.half));
+    };
+    const drawSleepyFrog = () => {
+      const sp = friendSprite(4, true), br = Math.sin(t * TAU / 3.4) > 0 ? 0 : 1;
+      R(sleepyFrog.x - 8, sleepyFrog.y, 17, 2, '#9C3D64'); R(sleepyFrog.x - 8, sleepyFrog.y + 1, 17, 1, '#6E2848');
+      ctx.drawImage(sp.cv, sleepyFrog.x - sp.half, sleepyFrog.y - 6 - sp.half + br);
+    };
+
     /* ---------- Pati Kulaç ---------- */
     const swim = [
       { ph: 0, sp: 0.28, rx: 50, ry: 10, pal: CATS.orange, rip: 0 },
@@ -1189,6 +1395,9 @@ window.BuyukkolEngine = class {
         if (a.bang > 0) a.bang = Math.max(0, a.bang - dt);
       }
 
+      // tombul kavanoz
+      updateJar(dt);
+
       // pati kulaç
       for (const s of swim) {
         s.rip -= dt;
@@ -1339,6 +1548,9 @@ window.BuyukkolEngine = class {
       add(128, 1498, 10, drawLantern);
       add(115, BARN.cx, 70, drawBarnBackdrop);
       barn.animals.forEach((a) => add(a.y, a.x, 14, () => drawBarnAnimal(a)));
+      add(JAR.base, JAR.cx, 50, drawJar);
+      add(chick.y, chick.x, 10, drawChick);
+      add(sleepyFrog.y + 1, sleepyFrog.x, 12, drawSleepyFrog);
       swim.forEach((s) => { const p = swimPos(s); add(p.y, p.x, 10, () => drawSwimmer(s)); });
       add(guard.y, guard.x, 10, drawGuard);
       add(122, 1212, 30, drawDock);
@@ -1386,6 +1598,11 @@ window.BuyukkolEngine = class {
         glow(BARN.cx, 96, 36 + (barn.pulse > 0 ? 8 : 0), barn.cmd === 'up' ? '244,185,66' : '43,179,177', 0.26);
         glow(BARN.cx, 128, 72, '244,185,66', 0.11);
       }
+      if (visX(JAR.cx, 120)) {
+        glow(JAR.cx, 118, 46 + (jar.pulse > 0 ? 8 : 0), '255,226,150', 0.16 + (jar.pulse > 0 ? 0.08 : 0));
+        glow(Math.round(jar.aim), JAR.top - 12, 10, '255,240,190', 0.2);
+        if (jar.warn > 0) glow(JAR.cx, JAR.line, 30, '255,90,78', 0.16);
+      }
       glow(1146, 122, 84, '80,170,230', 0.1);
       if (visX(850, 120)) {
         glow(852, 118, 64, '255,180,100', 0.17);
@@ -1418,7 +1635,7 @@ window.BuyukkolEngine = class {
       mixAcc += dt;
       if (mixAcc > 0.25) {
         mixAcc = 0;
-        audio.setMix([ZONES[1], ZONES[2], ZONES[6], ZONES[4], ZONES[5], ZONES[3]].map((z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); }));
+        audio.setMix([ZONES[1], ZONES[2], ZONES[7], ZONES[5], ZONES[6], ZONES[4], ZONES[3]].map((z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); }));
       }
       oddFrame = !oddFrame;
       if (!coarse || oddFrame) draw();
@@ -1508,6 +1725,8 @@ window.BuyukkolEngine = class {
         }
         if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 });
         if (wx > BARN.x0 - 4 && wx < BARN.x1 + 4 && wy > 80 && wy < BARN.y1 + 6) flipBarnCmd(true);
+        if (wx > JAR.x0 - 4 && wx < JAR.x1 + 4 && wy > JAR.top - 20 && wy < JAR.base + 2 && jar.clearT <= 0 && jar.balls.length < 13) { addFriend(clamp(wx, JAR.x0 + 4, JAR.x1 - 4), JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
+        for (const f of [chick, sleepyFrog]) if (Math.hypot(wx - f.x, wy - (f.y - 6)) < 9) parts.push({ k: 'heart', x: f.x, y: f.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         for (const a of barn.animals) if (Math.hypot(wx - a.x, wy - (a.y - 6)) < 9) parts.push({ k: 'heart', x: a.x, y: a.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         if (windOn) extraG.push({ t0: t, x0: wx - 40, v: 75, k: 0.9, w: 45 });
         start();
