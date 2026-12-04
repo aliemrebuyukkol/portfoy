@@ -3,8 +3,9 @@
 window.BuyukkolEngine = class {
   /* ================= Ambiyans sesi (Web Audio, sentez) ================= */
   buildAudio() {
-    let ac = null, master = null, timer = 0, B = null, noise = null, mix = [0, 0, 0, 0, 0, 0, 0];
-    let nPop = 0, nChime = 0, nBeat = 0, beatN = 0, nClink = 0, nBarn = 0, barnN = 0, nJar = 0, jarN = 0;
+    let ac = null, master = null, timer = 0, B = null, noise = null, mix = [0, 0, 0, 0, 0, 0, 0, 0];
+    let nPop = 0, nChime = 0, nBeat = 0, beatN = 0, nClink = 0, nBarn = 0, barnN = 0, nJar = 0, jarN = 0, nNeko = 0, nekoN = 0;
+    const NEKO_NOTES = [523.25, 659.25, 783.99, 987.77, 1174.66];
     const JAR_NOTES = [392, 440, 523.25, 587.33, 659.25, 783.99];
     const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
     const BARN_NOTES = [587.33, 440, 659.25, 392, 783.99, 523.25];
@@ -70,6 +71,19 @@ window.BuyukkolEngine = class {
         }
         jarN++; nJar += 0.7 + Math.random() * 1.1;
       }
+      if (nNeko < now) nNeko = now + 0.12;
+      while (nNeko < ahead) {
+        if (mix[7] > 0.02) {
+          // NekoStretch: kedi kaydırma marimbası ve ara sıra çıngırak çınlaması
+          const f = NEKO_NOTES[nekoN % NEKO_NOTES.length];
+          tone(B.neko, nNeko, 'triangle', f * 0.65, f * 0.9, 0.16, 0.13);
+          if (nekoN % 4 === 3) {
+            tone(B.neko, nNeko + 0.12, 'sine', f, 0, 0.11, 0.24);
+            tone(B.neko, nNeko + 0.2, 'sine', f * 1.5, 0, 0.09, 0.28);
+          }
+        }
+        nekoN++; nNeko += 0.62 + Math.random() * 0.75;
+      }
     };
     const init = () => {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -78,7 +92,7 @@ window.BuyukkolEngine = class {
       master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
       noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
       const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      B = { wind: bed('lowpass', 380), fire: bed('bandpass', 700), water: bed('lowpass', 520), murmur: bed('bandpass', 320), pop: bus(), chime: bus(), beat: bus(), tea: bus(), barn: bus(), jar: bus() };
+      B = { wind: bed('lowpass', 380), fire: bed('bandpass', 700), water: bed('lowpass', 520), murmur: bed('bandpass', 320), pop: bus(), chime: bus(), beat: bus(), tea: bus(), barn: bus(), jar: bus(), neko: bus() };
       const dl = ac.createDelay(1); dl.delayTime.value = 0.33;
       const fb = ac.createGain(); fb.gain.value = 0.35;
       B.chime.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(master);
@@ -89,7 +103,7 @@ window.BuyukkolEngine = class {
       if (!ac) return;
       const n = ac.currentTime, set = (g, v) => g.gain.setTargetAtTime(v, n, 0.4);
       set(B.wind, 0.035); set(B.fire, mix[0] * 0.05); set(B.pop, mix[0] * 0.35);
-      set(B.chime, mix[1] * 0.3); set(B.water, mix[2] * 0.16); set(B.beat, mix[3] * 0.32); set(B.tea, mix[4] * 0.35); set(B.murmur, mix[4] * 0.05); set(B.barn, (mix[5] || 0) * 0.34); set(B.jar, (mix[6] || 0) * 0.32);
+      set(B.chime, mix[1] * 0.3); set(B.water, mix[2] * 0.16); set(B.beat, mix[3] * 0.32); set(B.tea, mix[4] * 0.35); set(B.murmur, mix[4] * 0.05); set(B.barn, (mix[5] || 0) * 0.34); set(B.jar, (mix[6] || 0) * 0.32); set(B.neko, (mix[7] || 0) * 0.3);
     };
     let wantedOn = false;
     return {
@@ -118,7 +132,7 @@ window.BuyukkolEngine = class {
     const wrapOf = () => cv.parentElement || cv;
     const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduce = !!(mq && mq.matches);
-    const TAU = Math.PI * 2, WH = 180, WW = 2360, HZ = 74;
+    const TAU = Math.PI * 2, WH = 180, WW = 2660, HZ = 74;
     let S = 4, VW = 320, VH = 180, OY = 0;
     let t = 0, lastT = 0, raf = 0, alive = true, visible = true, tickAcc = 1, mixAcc = 0;
     let camX = 0, camShift = 0, sky = null, hills = null, bg = null, stars = [];
@@ -174,6 +188,7 @@ window.BuyukkolEngine = class {
       zoneAt(246, 216, 226, 121),
       zoneAt(1450, 1420, 1416, 127),
       zoneAt(2210, 2180, 2210, 82),
+      zoneAt(2510, 2472, 2510, 82),
       zoneAt(1910, 1882, 1910, 80),
       zoneAt(552, 522, 552, 97),
       zoneAt(860, 838, 852, 116),
@@ -348,6 +363,7 @@ window.BuyukkolEngine = class {
         if (x > 462 && x < 642) continue;
         if (x > 1830 && x < 1990) continue;
         if (x > 2150 && x < 2280) continue;
+        if (x > 2430 && x < 2590) continue;
         trees.push(r < 0.35 ? makePine(x, y, sc, 0.22) : makeLeafy(x, y, sc, r < 0.55 ? 'birch' : 'oak', 0.22));
       }
       trees.push(makePine(305, 118, 0.95, 0));
@@ -370,6 +386,11 @@ window.BuyukkolEngine = class {
       trees.push(makeLeafy(2296, 150, 1.0, 'bush', 0));
       trees.push(makeLeafy(2100, 198, 1.4, 'oak', 0));
       trees.push(makePine(2344, 196, 1.25, 0));
+      trees.push(makeLeafy(2416, 118, 0.95, 'birch', 0));
+      trees.push(makePine(2608, 120, 1.0, 0));
+      trees.push(makeLeafy(2432, 150, 0.95, 'bush', 0));
+      trees.push(makeLeafy(2588, 150, 0.95, 'bush', 0));
+      trees.push(makeLeafy(2642, 198, 1.35, 'oak', 0));
       [[150, 146, 1.0], [688, 150, 1.1], [1304, 150, 1.0], [1600, 150, 1.0], [372, 150, 0.9], [1746, 152, 1.0], [1822, 148, 0.95], [1998, 148, 0.95]].forEach((b) => trees.push(makeLeafy(b[0], b[1], b[2], 'bush', 0)));
       trees.push(makeLeafy(410, 198, 1.45, 'oak', 0));
       trees.push(makePine(700, 194, 1.3, 0));
@@ -388,6 +409,7 @@ window.BuyukkolEngine = class {
         if (x > 470 && x < 638 && y > 106 && y < 146) continue;
         if (x > 1846 && x < 1974 && y > 106 && y < 146) continue;
         if (x > 2160 && x < 2264 && y > 104 && y < 148) continue;
+        if (x > 2450 && x < 2570 && y > 96 && y < 148) continue;
         if (((x - 246) / 50) ** 2 + ((y - 136) / 15) ** 2 < 1) continue;
         if (x > 72 && x < 112 && y > 110 && y < 132) continue;
         if (x > 1652 && x < 1716 && y > 126 && y < 150) continue;
@@ -403,6 +425,7 @@ window.BuyukkolEngine = class {
     const BARN = { cx: 1910, x0: 1854, x1: 1966, y0: 115, y1: 140 };
     const JAR = { cx: 2210, x0: 2188, x1: 2232, top: 94, base: 137, line: 103 };
     const STAND = { x0: 2174, x1: 2246, y0: 137, y1: 142 };
+    const NEKO_BOARD = { cx: 2510, x0: 2480, y0: 95, cell: 8, cols: 5, rows: 5 };
 
     const buildBg = () => {
       const c = mk(WW, WH), g = c.getContext('2d'), img = g.createImageData(WW, WH), d = img.data;
@@ -1024,6 +1047,104 @@ window.BuyukkolEngine = class {
       ctx.drawImage(sp.cv, sleepyFrog.x - sp.half, sleepyFrog.y - 6 - sp.half + br);
     };
 
+    /* ---------- NekoStretch (oyulmuş şeftali avluda uzayan sarı kedi) ---------- */
+    // Bölüm 1'in gerçek 19 karelik 6-hamlelik çözüm rotası:
+    // ..... / .##.. / .##.. / ..... / ##S..
+    const NEKO_PATH = [
+      [2, 4], [3, 4], [4, 4],
+      [4, 3], [4, 2], [4, 1], [4, 0],
+      [3, 0], [2, 0], [1, 0], [0, 0],
+      [0, 1], [0, 2], [0, 3],
+      [1, 3], [2, 3], [3, 3],
+      [3, 2], [3, 1]
+    ];
+    const NEKO_STOPS = [1, 3, 7, 11, 14, 17, 19];
+    const nekoBoard = { step: 1, shown: 1, wait: 0.9, pulse: 0, wonT: 0 };
+    const advanceNekoBoard = (burstConfetti) => {
+      if (nekoBoard.wonT > 0) {
+        nekoBoard.step = 1; nekoBoard.shown = 1; nekoBoard.wonT = 0; nekoBoard.wait = 0.7;
+        return;
+      }
+      nekoBoard.step = Math.min(NEKO_STOPS.length - 1, nekoBoard.step + 1);
+      nekoBoard.wait = 0.85;
+      nekoBoard.pulse = 0.35;
+      if (burstConfetti) {
+        const targetLen = NEKO_STOPS[nekoBoard.step];
+        const pt = NEKO_PATH[Math.min(targetLen - 1, NEKO_PATH.length - 1)];
+        const px = NEKO_BOARD.x0 + pt[0] * NEKO_BOARD.cell + 4;
+        const py = NEKO_BOARD.y0 + pt[1] * NEKO_BOARD.cell + 4;
+        for (let i = 0; i < 6; i++) parts.push({ k: 'dot', c: i % 2 ? '#FFFFFF' : '#1D74E8', x: px, y: py, vx: fx() * 24 - 12, vy: -14 - fx() * 14, g: 40, life: 0.7, max: 0.7 });
+      }
+    };
+    const updateNekoStretch = (dt) => {
+      if (nekoBoard.pulse > 0) nekoBoard.pulse = Math.max(0, nekoBoard.pulse - dt);
+      const target = NEKO_STOPS[nekoBoard.step];
+      if (nekoBoard.shown < target) {
+        nekoBoard.shown = Math.min(target, nekoBoard.shown + dt * 14);
+        if (nekoBoard.shown >= NEKO_PATH.length && nekoBoard.wonT <= 0) {
+          nekoBoard.wonT = 2.4;
+          nekoBoard.pulse = 0.7;
+          const cols = ['#FFFFFF', '#1D74E8', '#FFE226', '#E2E7EE'];
+          for (let i = 0; i < 18; i++) parts.push({ k: 'dot', c: cols[i % 4], x: NEKO_BOARD.cx + fx() * 44 - 22, y: NEKO_BOARD.y0 - 4 + fx() * 16, vx: fx() * 34 - 17, vy: -18 - fx() * 20, g: 36, life: 1.3, max: 1.3 });
+        }
+      } else if (nekoBoard.wonT > 0) {
+        nekoBoard.wonT -= dt;
+        if (nekoBoard.wonT <= 0) { nekoBoard.step = 1; nekoBoard.shown = 1; nekoBoard.wait = 0.85; }
+      } else {
+        nekoBoard.wait -= dt;
+        if (nekoBoard.wait <= 0) advanceNekoBoard(false);
+      }
+    };
+    const drawNekoStretch = () => {
+      const x0 = NEKO_BOARD.x0, y0 = NEKO_BOARD.y0, cs = NEKO_BOARD.cell;
+      const bw = cs * 5, bh = cs * 5;
+      // Ahşap/taş altlık ve şeftali plato
+      R(x0 - 8, y0 - 6, bw + 16, bh + 12, '#A94529');
+      R(x0 - 7, y0 - 7, bw + 14, bh + 12, '#FFC59B');
+      // Keskin beyaz basamaklı dış çerçeve
+      R(x0 - 3, y0 - 3, bw + 6, cs * 4 + 6, '#FFFFFF');
+      R(x0 + cs * 2 - 3, y0 + cs * 4 - 3, cs * 3 + 6, cs + 6, '#FFFFFF');
+      // İnce şeftali pah boşluğu
+      R(x0 - 1, y0 - 1, bw + 2, cs * 4 + 2, '#FFC59B');
+      R(x0 + cs * 2 - 1, y0 + cs * 4 - 1, cs * 3 + 2, cs + 2, '#FFC59B');
+      // Oyulmuş sıcak pişmiş toprak zemin
+      R(x0, y0, bw, cs * 4, '#EB8C67');
+      R(x0 + cs * 2, y0 + cs * 4, cs * 3, cs, '#EB8C67');
+      // Üst & sağ kenar 45° gölgeler
+      R(x0, y0, bw, 3, '#C75E3E');
+      R(x0 + bw - 3, y0, 3, bh, '#C75E3E');
+      // Ortadaki yükseltilmiş 2x2 şeftali ada bloğu + aşağı-sola gölgesi
+      R(x0 + cs - 3, y0 + cs + 3, cs * 2, cs * 2, '#C75E3E');
+      R(x0 + cs, y0 + cs, cs * 2, cs * 2, '#FFC59B');
+      // Uzayan sarı kedi gövdesi
+      const count = Math.max(1, Math.floor(nekoBoard.shown));
+      for (let i = 0; i < count; i++) {
+        const pt = NEKO_PATH[i], px = x0 + pt[0] * cs, py = y0 + pt[1] * cs;
+        R(px, py, cs, cs, '#FFE226');
+        if (i < count - 1) {
+          R(px, py, cs, 1, '#FFF692');
+          R(px, py + cs - 1, 2, 1, '#F5A41C');
+          R(px + 4, py + cs - 1, 2, 1, '#F5A41C');
+        }
+      }
+      // Başlangıç karesinde minik kuyruk ucu
+      if (count >= 2) {
+        const t0 = NEKO_PATH[0];
+        R(x0 + t0[0] * cs + 3, y0 + t0[1] * cs + 2, 2, 3, '#F5A41C');
+      }
+      // İkonik piksel sarı kedi kafası (en uç karede)
+      const head = NEKO_PATH[Math.min(count - 1, NEKO_PATH.length - 1)];
+      const hx = x0 + head[0] * cs, hy = y0 + head[1] * cs - (nekoBoard.wonT > 0 && Math.floor(t * 8) % 2 === 0 ? 1 : 0);
+      R(hx, hy, cs, 4, '#FFE226');
+      R(hx, hy + 4, cs, 4, '#FFFFFF');
+      R(hx + 3, hy + 4, 2, 1, '#FFE226');
+      R(hx + 1, hy + 1, 2, 2, '#F5A41C');
+      R(hx + 5, hy + 1, 2, 2, '#F5A41C');
+      R(hx + 1, hy + 5, 1, 2, '#1E2330');
+      R(hx + 6, hy + 5, 1, 2, '#1E2330');
+      R(hx + 3, hy + 5, 2, 1, '#FF9BC2');
+    };
+
     /* ---------- Pati Kulaç ---------- */
     const swim = [
       { ph: 0, sp: 0.28, rx: 50, ry: 10, pal: CATS.orange, rip: 0 },
@@ -1397,6 +1518,8 @@ window.BuyukkolEngine = class {
 
       // tombul kavanoz
       updateJar(dt);
+      // nekostretch
+      updateNekoStretch(dt);
 
       // pati kulaç
       for (const s of swim) {
@@ -1549,6 +1672,7 @@ window.BuyukkolEngine = class {
       add(115, BARN.cx, 70, drawBarnBackdrop);
       barn.animals.forEach((a) => add(a.y, a.x, 14, () => drawBarnAnimal(a)));
       add(JAR.base, JAR.cx, 50, drawJar);
+      add(NEKO_BOARD.y0 + NEKO_BOARD.cell * 5, NEKO_BOARD.cx, 54, drawNekoStretch);
       add(chick.y, chick.x, 10, drawChick);
       add(sleepyFrog.y + 1, sleepyFrog.x, 12, drawSleepyFrog);
       swim.forEach((s) => { const p = swimPos(s); add(p.y, p.x, 10, () => drawSwimmer(s)); });
@@ -1603,6 +1727,9 @@ window.BuyukkolEngine = class {
         glow(Math.round(jar.aim), JAR.top - 12, 10, '255,240,190', 0.2);
         if (jar.warn > 0) glow(JAR.cx, JAR.line, 30, '255,90,78', 0.16);
       }
+      if (visX(NEKO_BOARD.cx, 120)) {
+        glow(NEKO_BOARD.cx, 116, 48 + (nekoBoard.pulse > 0 ? 10 : 0), '255,226,110', 0.18 + (nekoBoard.pulse > 0 ? 0.1 : 0));
+      }
       glow(1146, 122, 84, '80,170,230', 0.1);
       if (visX(850, 120)) {
         glow(852, 118, 64, '255,180,100', 0.17);
@@ -1635,7 +1762,7 @@ window.BuyukkolEngine = class {
       mixAcc += dt;
       if (mixAcc > 0.25) {
         mixAcc = 0;
-        audio.setMix([ZONES[1], ZONES[2], ZONES[7], ZONES[5], ZONES[6], ZONES[4], ZONES[3]].map((z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); }));
+        audio.setMix([ZONES[1], ZONES[2], ZONES[8], ZONES[6], ZONES[7], ZONES[5], ZONES[3], ZONES[4]].map((z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); }));
       }
       oddFrame = !oddFrame;
       if (!coarse || oddFrame) draw();
@@ -1726,6 +1853,7 @@ window.BuyukkolEngine = class {
         if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 });
         if (wx > BARN.x0 - 4 && wx < BARN.x1 + 4 && wy > 80 && wy < BARN.y1 + 6) flipBarnCmd(true);
         if (wx > JAR.x0 - 4 && wx < JAR.x1 + 4 && wy > JAR.top - 20 && wy < JAR.base + 2 && jar.clearT <= 0 && jar.balls.length < 13) { addFriend(clamp(wx, JAR.x0 + 4, JAR.x1 - 4), JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
+        if (wx > NEKO_BOARD.x0 - 8 && wx < NEKO_BOARD.x0 + NEKO_BOARD.cell * 5 + 8 && wy > NEKO_BOARD.y0 - 8 && wy < NEKO_BOARD.y0 + NEKO_BOARD.cell * 5 + 8) { advanceNekoBoard(true); }
         for (const f of [chick, sleepyFrog]) if (Math.hypot(wx - f.x, wy - (f.y - 6)) < 9) parts.push({ k: 'heart', x: f.x, y: f.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         for (const a of barn.animals) if (Math.hypot(wx - a.x, wy - (a.y - 6)) < 9) parts.push({ k: 'heart', x: a.x, y: a.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         if (windOn) extraG.push({ t0: t, x0: wx - 40, v: 75, k: 0.9, w: 45 });

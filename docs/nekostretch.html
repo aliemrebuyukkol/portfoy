@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141A30">
+<title>NekoStretch — Ali Emre Büyükkol</title>
+<meta name="description" content="NekoStretch: oyulmuş avluları tek hamlede dolduran uzayan kedi bulmacası. 10 dünyada 300 çözücü doğrulamalı bölüm, 4 özgün mekanik, 8 kedi cinsi, Günlük Avlu ve Sonsuz mod.">
+<meta property="og:title" content="NekoStretch">
+<meta property="og:description" content="Kaydır, uzat, doldur! 10 dünyada 300 bölüm, 8 kedi cinsi, Günlük Avlu ve Sonsuz mod.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://buyukkol.com/nekostretch.html">
+<link rel="alternate" hreflang="tr" href="https://buyukkol.com/nekostretch.html">
+<link rel="alternate" hreflang="en" href="https://buyukkol.com/en/nekostretch.html">
+<link rel="alternate" hreflang="x-default" href="https://buyukkol.com/nekostretch.html">
+<meta property="og:url" content="https://buyukkol.com/nekostretch.html">
+<meta property="og:site_name" content="Büyükkol">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://buyukkol.com/img/og-nekostretch.png">
+<meta property="og:image:secure_url" content="https://buyukkol.com/img/og-nekostretch.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Şeftali renkli oyulmuş avluda kıvrılarak uzayan piksel sarı kedi ve NekoStretch oyun ekranları.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NekoStretch">
+<meta name="twitter:description" content="Kaydır, uzat, doldur! 10 dünyada 300 bölüm, 8 kedi cinsi, Günlük Avlu ve Sonsuz mod.">
+<meta name="twitter:image" content="https://buyukkol.com/img/og-nekostretch.png">
+<meta name="twitter:image:alt" content="Şeftali renkli oyulmuş avluda kıvrılarak uzayan piksel sarı kedi ve NekoStretch oyun ekranları.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23FFC59B'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%23FFFFFF'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23EB8C67'/%3E%3Crect x='3' y='3' width='5' height='5' fill='%23FFE226'/%3E%3Crect x='3' y='6' width='5' height='2' fill='%23FFFFFF'/%3E%3Crect x='4' y='6' width='1' height='2' fill='%231E2330'/%3E%3Crect x='7' y='6' width='1' height='2' fill='%231E2330'/%3E%3Crect x='5' y='6' width='2' height='1' fill='%23FF9BC2'/%3E%3Crect x='3' y='8' width='10' height='5' fill='%23FFE226'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--accent:#FFE226}
+.stage{position:relative;height:clamp(300px,64vh,600px);overflow:hidden;overflow:clip;background:#141A30}
+.scene{position:absolute;left:0;bottom:0;image-rendering:pixelated;cursor:pointer;touch-action:pan-y}
+.stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(20,26,48,0),#141A30);pointer-events:none}
+.stage-ui{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:20px;z-index:2;display:flex;gap:8px;align-items:center}
+.pill{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:rgba(14,16,30,.84);color:var(--text);font-family:var(--body);font-weight:500;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:rgba(14,16,30,.96)}
+.hint{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:30px;z-index:2;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:#E4DDEC;text-shadow:0 1px 0 rgba(14,16,30,.9)}
+@media (max-width:420px){.hint{display:none}}
+.intro{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:64px;height:64px;flex:0 0 64px;border-radius:22%;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
+.mark img{width:100%;height:100%;display:block}
+h1{color:var(--accent)}
+.sub{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,24px);color:var(--text);margin-top:4px}
+.status{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-left:0;border-radius:4px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.status b{color:var(--text);font-weight:600}
+.status .led{flex:0 0 10px;height:10px;margin-top:7px;background:#FFE226;box-shadow:0 0 0 3px rgba(255,226,38,.22)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.feat .card{padding:18px}
+.feat h3{font-size:16px;font-family:var(--pixel);font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}
+.rule div{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.rule b{display:block;font-family:var(--pixel);font-size:15px;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+.rule p{font-size:14px;color:var(--muted);line-height:1.45}
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.chain li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+.chain .dot{flex:0 0 14px;height:14px;margin-top:4px;border-radius:4px;box-shadow:0 0 0 2px #2A1A17}
+.chain b{display:block;font-size:15px;color:var(--text);font-weight:600}
+.chain span.d{font-size:14px;color:var(--muted);line-height:1.4}
+.chain small{font-family:var(--pixel);font-size:12px;color:var(--soft);margin-left:6px;font-weight:400}
+.bays{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.bays li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;font-size:15px}
+.bays span{font-family:var(--pixel);font-size:13px;color:var(--soft);flex:0 0 66px;white-space:nowrap}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 14px;margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
+.shot{flex:0 0 clamp(190px,46vw,240px);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.shot img{width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 6px #0E1222,0 0 0 7px var(--line2);background:#FFC59B}
+.shot figcaption{font-size:14px;color:var(--muted);text-align:center}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="wrap">
+<a class="back" href="index.html#nekostretch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Ormana dön</a>
+<a class="brand" href="index.html#nekostretch" aria-label="Büyükkol ana sayfa">BÜYÜKKOL</a>
+</div>
+</header>
+
+<div class="stage" id="stage">
+<canvas class="scene" id="scene" role="img" aria-label="Piksel sanat orman açıklığında şeftali renkli oyulmuş avlu; içinde kıvrılarak tüm kareleri dolduran sarı bir kedi ve bölüm bitince uçuşan konfetiler var."></canvas>
+<span class="hint" aria-hidden="true">AVLUYA DOKUN, KEDİYİ UZAT</span>
+<div class="stage-ui"><button type="button" class="pill" id="snd" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 7v4h3l4 3.5v-11l-4 3.5h-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path id="snd-w" d="M12.5 6.5l4 5M16.5 6.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="snd-lbl">Avluyu dinle</span></button></div>
+</div>
+
+<main class="wrap">
+<section class="intro" aria-labelledby="baslik">
+<div class="title-row">
+<div class="mark" aria-hidden="true"><img src="img/nekostretch-ikon.webp" width="96" height="96" alt=""></div>
+<div><p class="eyebrow">OYUN · iPHONE · BULMACA</p><h1 id="baslik">NekoStretch</h1><p class="sub">Kaydır, uzat, doldur—oyulmuş avlulara sığan uzun kedi</p></div>
+</div>
+<p class="lead">Parmağını dört yönden birine kaydır; sarı kedi duvara, kendi gövdesine ya da bir pati yastığına değene kadar kesintisiz uzasın. Amaç oyulmuş labirentteki tek bir boş kare bile bırakmadan tüm avluyu doldurmak. Sıkışırsan tek dokunuşla geri al, en kısa hamlede çözersen Altın Pati yıldızını kap.</p>
+<div class="status" role="note"><span class="led" aria-hidden="true"></span><p><b>TestFlight'ta aktif.</b> 10 dünyada 300 BFS çözücü doğrulamalı bölüm, 8 kedi cinsi, Günlük Avlu ve Sonsuz mod iPhone'da son testlerde. App Store bağlantısı yayında burada olacak.</p></div>
+<div class="facts" aria-label="Oyun bilgileri"><span class="chip">300 bölüm · 10 dünya</span><span class="chip">4 özgün mekanik</span><span class="chip">8 kedi cinsi</span><span class="chip">Çevrimdışı · Altın Pati ★</span></div>
+</section>
+
+<section class="section" aria-labelledby="nasil">
+<div class="section-head"><p class="eyebrow">01 · NASIL OYNANIR</p></div>
+<h2 id="nasil">Tek parmak, kesintisiz esneme</h2>
+<div class="stack">
+<p class="muted">Tam ekran, dikey veya yatay ekranda tek elle oynanır. Kedi kaydırdığın yönde sonuna kadar uzar; kendi kuyruğuyla yolunu kapatmadan tüm kareleri örtmen gerekir.</p>
+<div class="rule">
+<div><b>KAYDIR &amp; UZAT</b><p>Yukarı, aşağı, sola ya da sağa kaydır (klavyede ok tuşları / WASD). Kedi engel görene kadar kayar.</p></div>
+<div><b>GERİ AL &amp; SIFIRLA</b><p>Çıkmaz sokağa girersen tek dokunuşla (Z) son hamleni geri sar ya da (R) avluyu sıfırla.</p></div>
+<div><b>ALTIN PATİ (★)</b><p>Her bölümün BFS çözücüyle hesaplanan en kısa hamle hedefi vardır. Hedefte bitir, ★ kazan.</p></div>
+<div><b>CANLI İPUCU</b><p>İpucu (H) bulunduğun anlık konumdan çözücü çalıştırır; çıkmazdaysan geri almanı söyler.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="mekanikler">
+<div class="section-head"><p class="eyebrow">02 · 4 ÖZGÜN MEKANİK VE 10 DÜNYA</p></div>
+<h2 id="mekanikler">300 bölüm, her dünyada yeni bir bükülme</h2>
+<div class="stack">
+<p class="muted mech-lead">300 bölümün tamamı BigInt bitmask tabanlı BFS çözücüyle tek tek doğrulanmıştır; çözülemez tahta yoktur. Her mekanik önce kendi dünyasında öğretilir, sonra Büyük Kedi Sarayı'nda birleşir.</p>
+<div class="rule mech">
+<div><b>PATİ YASTIĞI</b><p>Yumuşak yastık karesi kediyi koridor ortasında durdurur; duvarsız yerlerde yön değiştirmeni sağlar.</p></div>
+<div><b>YÖN OKLARI</b><p>Zemine oyulu çift oklar kediyi tek hamlede 90° ok yönüne çevirir; köşeleri akıcı kombolarla dönersin.</p></div>
+<div><b>KEDİ TÜNELLERİ</b><p>Eşleşen A ve B tünelleri kediyi bir odadan diğerine kesintisiz ışınlar; kopuk odaları birleştirir.</p></div>
+<div><b>PİSİ ZİLİ &amp; KAPI</b><p>Önce altın çıngırağa dokun! Zil çalınca kilitli parmaklık kapı açılır ve doldurulabilir zemine dönüşür.</p></div>
+</div>
+<ul class="bays">
+<li><span>001–030</span>Şeftali Avlusu</li>
+<li><span>031–060</span>Nane Köşkü</li>
+<li><span>061–090</span>Kehribar Rüzgarı</li>
+<li><span>091–120</span>Gökyüzü Terası</li>
+<li><span>121–150</span>Altın Çıngırak</li>
+<li><span>151–180</span>Lavanta Bahçesi</li>
+<li><span>181–210</span>Mercan Limanı</li>
+<li><span>211–240</span>Zümrüt Kütüphane</li>
+<li><span>241–270</span>Gece Terası</li>
+<li><span>271–300</span>Büyük Kedi Sarayı</li>
+</ul>
+<div class="feat">
+<div class="card"><h3>GÜNLÜK AVLU</h3><p>Her gün herkese aynı tohumlu bulmaca. Seri cezası yok; çözünce ücretsiz ipucu kazanırsın.</p></div>
+<div class="card"><h3>SONSUZ MOD</h3><p>İstediğin an yeni, çözücü doğrulamalı rastgele labirentler üretir; bitmeyen bulmaca akışı.</p></div>
+<div class="card"><h3>ADİL OYUN &amp; HİJYEN</h3><p>Sıfır şans kutusu, sıfır dinamik zorluk manipülasyonu; isteğe bağlı Sakin Gri Mod ve mola hatırlatıcıları.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="kediler">
+<div class="section-head"><p class="eyebrow">03 · KEDİ DOLABI (8 CİNS)</p></div>
+<h2 id="kediler">Oynadıkça açılan 8 kedi</h2>
+<div class="stack">
+<p class="muted chain-lead">Tüm kedi kostümleri oynanış kilometre taşlarıyla ücretsiz açılır; yalnızca görünümü değiştirir, hiçbir oynanış avantajı vermez.</p>
+<ol class="chain">
+<li><span class="dot" style="background:#FFE226" aria-hidden="true"></span><div><b>Sarı Tekir<small>000</small></b><span class="d">Klasik güneş sarısı uzun kedi. Başlangıçtan açık.</span></div></li>
+<li><span class="dot" style="background:#2B3142" aria-hidden="true"></span><div><b>Smokin<small>010</small></b><span class="d">Papyon şıklığında gece siyahı kadife kürk.</span></div></li>
+<li><span class="dot" style="background:#FFF5E1" aria-hidden="true"></span><div><b>Üç Renkli<small>030</small></b><span class="d">Krem, tarçın ve kakao benekli neşeli tekir.</span></div></li>
+<li><span class="dot" style="background:#F5E6D0" aria-hidden="true"></span><div><b>Siyam<small>060</small></b><span class="d">Buz mavisi gözler ve kakao rengi kulaklar.</span></div></li>
+<li><span class="dot" style="background:#8B98AD" aria-hidden="true"></span><div><b>Gri Britanya<small>100</small></b><span class="d">Yumuşak duman grisi ve kehribar gözler.</span></div></li>
+<li><span class="dot" style="background:#FFB7D1" aria-hidden="true"></span><div><b>Sakura Kedi<small>145</small></b><span class="d">Bahar pembesi ve kiraz çiçeği çentikleri.</span></div></li>
+<li><span class="dot" style="background:#363278" aria-hidden="true"></span><div><b>Gece Yıldızı<small>195</small></b><span class="d">Yıldızlı lacivert kürk ve altın tekir çizgileri.</span></div></li>
+<li><span class="dot" style="background:#FFD038" aria-hidden="true"></span><div><b>Altın Kral<small>250</small></b><span class="d">300 avlu fatihi minik piksel taçlı kedi.</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ekranlar">
+<div class="section-head"><p class="eyebrow">04 · EKRANLAR</p></div>
+<h2 id="ekranlar">Oyundan kareler</h2>
+<div class="shots" tabindex="0" aria-label="Ekran görüntüleri, yatay kaydırılabilir">
+<figure class="shot"><img src="img/nekostretch-01-classic.webp" width="600" height="1298" loading="lazy" alt="Şeftali Avlusu Bölüm 1: ortadaki yükseltilmiş bloğun etrafında kıvrılan sarı uzun kedi ve 45 derece oyuk gölgeleri."><figcaption>Şeftali Avlusu · Bölüm 1</figcaption></figure>
+<figure class="shot"><img src="img/nekostretch-02-arrows.webp" width="600" height="1298" loading="lazy" alt="Kehribar Rüzgarı Bölüm 61: kediyi tek hamlede aşağı döndüren kabartma yön oku karesi."><figcaption>Yön okları · Bölüm 61</figcaption></figure>
+<figure class="shot"><img src="img/nekostretch-03-bell.webp" width="600" height="1298" loading="lazy" alt="Altın Çıngırak Bölüm 121: altın kedi zili ve açılmayı bekleyen kilitli kapı karosu."><figcaption>Pisi zili ve kapı · Bölüm 121</figcaption></figure>
+<figure class="shot"><img src="img/nekostretch-04-palace.webp" width="600" height="1298" loading="lazy" alt="Büyük Kedi Sarayı Bölüm 300: pati yastığı, yön oku, çift tünel ve zil-kapı bir arada."><figcaption>Büyük Kedi Sarayı · Bölüm 300</figcaption></figure>
+<figure class="shot"><img src="img/nekostretch-05-wardrobe.webp" width="600" height="1298" loading="lazy" alt="Kedi Dolabı ekranı: Sarı Tekir, Smokin, Üç Renkli, Siyam, Gri Britanya, Sakura, Gece Yıldızı ve Altın Kral kostümleri."><figcaption>Kedi Dolabı · 8 cins</figcaption></figure>
+</div>
+</section>
+
+<section class="section" aria-labelledby="yapim">
+<div class="section-head"><p class="eyebrow">05 · YAPIM NOTLARI</p></div>
+<h2 id="yapim">Nasıl yapıldı?</h2>
+<div class="stack">
+<p class="muted">TypeScript, Vite ve özel bir HiDPI Canvas 2D motoruyla yazıldı; Capacitor 8 ve Swift Package Manager ile iPhone'a paketlendi. Dış beyaz çerçeve şeritleri, 45° ekstrüde oyuk gölgeleri ve köşelerde kesişmeyen tekir kürk dikişleri tamamen prosedürel çizilir. Tüm sesler Web Audio API ile anında sentezlenir; 300 bölümün tamamı otomatik testlerde BigInt bitmask BFS çözücüyle doğrulanır.</p>
+<div class="build">
+<div class="stat"><b>300</b><span>BFS doğrulamalı bölüm</span></div>
+<div class="stat"><b>10</b><span>özel renkli dünya</span></div>
+<div class="stat"><b>8</b><span>ücretsiz açılan kedi cinsi</span></div>
+<div class="stat"><b>%0 RNG</b><span>adil kurallar · çevrimdışı</span></div>
+</div>
+<p class="note">Geliştirici: Ali Emre Büyükkol.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="destek">
+<div class="section-head"><p class="eyebrow">06 · DESTEK</p></div>
+<h2 id="destek">Yardım ve gizlilik</h2>
+<div class="stack">
+<p class="muted">Hesap veya giriş gerekmez; 300 bölüm ilerlemen, Altın Pati yıldızların, Kedi Dolabın ve dijital hijyen tercihlerin yalnızca cihazında saklanır. Oyunun tamamı çevrimdışı ve ödeme yapmadan oynanabilir.</p>
+<div class="row">
+<a class="btn ghost" href="nekostretch/privacy/">Gizlilik politikası</a>
+<a class="btn ghost" href="nekostretch/support/">Destek</a>
+<a class="btn ghost" href="nekostretch/terms/">Kullanım koşulları</a>
+</div>
+</div>
+</section>
+</main>
+
+<nav class="pnav wrap" aria-label="Diğer projeler"><a class="pn prev" href="tombulkavanoz.html"><span class="pn-k"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Önceki proje</span><span class="pn-n" style="color:#8BD86A">Tombul Kavanoz</span></a><a class="pn next" href="uporoops.html"><span class="pn-k">Sonraki proje<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span><span class="pn-n" style="color:#F4B942">Up or Oops</span></a></nav>
+
+<footer class="foot">
+<div class="wrap"><span>© 2026 Ali Emre Büyükkol · NekoStretch</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="hakkimda.html">Hakkımda</a><a href="index.html#nekostretch">Ormana dön</a></span></div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="lightbox.js" defer></script>
+<script src="i18n.js" defer></script>
+<script>
+"use strict";
+(function () {
+  const cv = document.getElementById('scene');
+  if (!window.BuyukkolEngine || !cv.getContext) return;
+  const eng = new window.BuyukkolEngine();
+  const game = eng.buildGame(cv, { onZone: function () {} }, eng.buildAudio());
+  game.jump(4);
+  cv.addEventListener('click', (e) => game.tap(e.clientX, e.clientY, cv.getBoundingClientRect(), true));
+  if (window.IntersectionObserver) {
+    new IntersectionObserver((ents) => game.setVisible(ents[0].isIntersecting)).observe(document.getElementById('stage'));
+  }
+  let on = false;
+  const btn = document.getElementById('snd');
+  btn.addEventListener('click', () => {
+    on = !on;
+    const ok = game.setSound(on);
+    if (on && ok === false) { on = false; document.getElementById('snd-lbl').textContent = 'Ses bu tarayıcıda çalışmıyor'; return; }
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('snd-lbl').textContent = on ? 'Sesi kapat' : 'Avluyu dinle';
+    document.getElementById('snd-w').setAttribute('d', on ? 'M12 6.5a3.5 3.5 0 0 1 0 5M14.5 4a7 7 0 0 1 0 10' : 'M12.5 6.5l4 5M16.5 6.5l-4 5');
+  });
+})();
+</script>
+</body>
+</html>

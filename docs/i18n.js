@@ -73,12 +73,13 @@
           'And we love everyone. Whoever you are, welcome to the woods.'
         ],
         'main > .section .eyebrow': ['01 · IN THE WOODS', '02 · TOOLS', '03 · CONTACT'],
-        '.list .work-name': [undefined, undefined, 'Plump Jar'],
-        '.list .tag': [undefined, undefined, 'COMING SOON'],
+        '.list .work-name': [undefined, undefined, 'Plump Jar', 'NekoStretch'],
+        '.list .tag': [undefined, undefined, 'COMING SOON', 'TESTFLIGHT'],
         '.work-meta': [
           'A journal and focus app: write a few lines, spark your fire, and grow your camp.',
           'A landscape iPhone game on ink-drawn rooftops. See the 1.0.1 preview with 18 maps, 102 routes and a reanimated Bond screen.',
           'A physics drop-and-merge puzzle: drop chubby friends into a glass jar, and when two match they hug into the next one. 11 friends, 300 levels across 15 regions, 33 languages. TypeScript, Canvas, Capacitor.',
+          'A tactile sliding-cat courtyard puzzle: stretch across every tile in 300 solver-verified levels across 10 worlds, 4 mechanics, and 8 cat breeds. TypeScript, Canvas 2D, Capacitor.',
           'A cozy 3D reaction game: jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 sculpted animals across 6 biomes and 200 stages in 10 chapters. Three.js, React, Capacitor.',
           'Spot litter, spray & horn culprits! 236 levels across toy-like 3D worlds, 12 twists, and 50 animal pals. RealityKit, SwiftUI.',
           "A living web world placing Turkey's cult viral videos onto isometric miniature islands. React, PixiJS.",
@@ -490,6 +491,86 @@
         'Album screen: cleared levels, merges and best combo stats with unlocked and locked friend cards.'
       ]
     },
+    nekostretch: {
+      title: 'NekoStretch — Ali Emre Büyükkol',
+      desc: 'NekoStretch: a tactile sliding-cat courtyard puzzle. Stretch a blocky yellow cat to fill every tile across 300 solver-verified levels in 10 worlds, 4 mechanics, and 8 unlockable cat breeds.',
+      soundOff: 'Hear the courtyard',
+      text: {
+        '.stage .hint': 'TAP THE COURTYARD TO STRETCH',
+        '.intro .eyebrow': 'GAME · iPHONE · PUZZLE',
+        '#baslik': 'NekoStretch',
+        '.intro .sub': 'Swipe, stretch, fill every tile—a long cat in carved courtyards',
+        '.intro .lead': 'Swipe in any of the four directions and watch your yellow cat stretch continuously until it hits a wall, its own body, or a Paw Cushion. Fill every single recessed floor tile without boxing yourself in. Undo with one tap if you get stuck, and solve within Par moves for a Gold Paw star.',
+        '#nasil': 'One finger, one clean stretch',
+        '#mekanikler': '300 levels, a fresh twist in every world',
+        '.mech-lead': 'All 300 levels are individually verified with a BigInt bitmask BFS solver—zero unsolvable boards. Each mechanic is introduced in its own world before combining inside the Grand Cat Palace.',
+        '#kediler': '8 cat breeds unlocked as you play',
+        '.chain-lead': 'Every cat skin unlocks for free through level milestones—purely cosmetic, with zero gameplay advantage.',
+        '#ekranlar': 'From the game',
+        '#yapim': 'How was it built?',
+        '#destek': 'Help & privacy'
+      },
+      html: {
+        '.status p': '<b>Live in TestFlight.</b> 300 solver-verified levels across 10 worlds, 8 cat breeds, Daily Courtyard and Endless mode are in final iPhone testing. The App Store link will appear here at launch.'
+      },
+      lists: {
+        '.facts .chip': ['300 levels · 10 worlds', '4 original mechanics', '8 cat breeds', 'Offline · Gold Paw ★'],
+        'main > .section .eyebrow': ['01 · HOW TO PLAY', '02 · 4 MECHANICS & 10 WORLDS', '03 · CAT WARDROBE (8 BREEDS)', '04 · SCREENS', '05 · BUILD NOTES', '06 · SUPPORT'],
+        'section[aria-labelledby="nasil"] .muted': [
+          'Full-screen portrait or landscape one-handed play. Your cat stretches until blocked—plan every corner so your tail never seals off the last empty tile.'
+        ],
+        '.rule div b': ['SWIPE & STRETCH', 'UNDO & RESTART', 'GOLD PAW (★)', 'LIVE HINT', 'PAW CUSHION', 'ONE-WAY ARROWS', 'CAT TUNNELS', 'CAT BELL & GATE'],
+        '.rule div p': [
+          'Swipe up, down, left, or right (or arrow keys / WASD). Your cat slides smoothly until blocked.',
+          'Hit a dead end? Tap Undo (Z) to retract your last move or Restart (R) for a fresh courtyard.',
+          'Every level carries its exact BFS-computed optimal Par count. Finish within Par for a Gold Paw ★.',
+          'Hint (H) runs a live solver from your exact current board state and warns you before spending a hint in a dead end.',
+          'A plush pillow tile stops your slide mid-corridor so you can pivot where no wall exists.',
+          'Embossed double chevrons deflect your cat 90° mid-slide for crisp single-swipe corner combos.',
+          'Paired A and B tunnels teleport your stretch seamlessly across disconnected chambers.',
+          'Ring the golden cat bell first—the barred gate drops open into playable floor immediately.'
+        ],
+        '.feat .card h3': ['DAILY COURTYARD', 'ENDLESS MODE', 'FAIR PLAY & HYGIENE'],
+        '.feat .card p': [
+          'One seeded courtyard shared by everyone each day, with zero streak penalties and a free hint reward.',
+          'Generates guaranteed solver-verified fresh mazes on demand whenever you want one more puzzle.',
+          'Zero loot boxes, zero hidden DDA manipulation, plus optional Calm Grayscale Mode and gentle break reminders.'
+        ],
+        '.chain span.d': [
+          'The classic sunny-yellow long cat. Unlocked from the start.',
+          'Velvet midnight black with crisp tuxedo cheeks.',
+          'Cream coat dotted with warm cinnamon and cocoa patches.',
+          'Ice-blue eyes with toasted cocoa ears.',
+          'Soft smoky British blue coat with amber eyes.',
+          'Spring cherry-blossom pink fur with petal tabby ticks.',
+          'Starry midnight indigo coat with golden notches.',
+          'Conqueror of 300 courtyards with a tiny pixel crown.'
+        ],
+        '.shot figcaption': ['Peach Courtyard · Level 1', 'One-Way Arrows · Level 61', 'Cat Bell & Gate · Level 121', 'Grand Cat Palace · Level 300', 'Cat Wardrobe · 8 breeds'],
+        'section[aria-labelledby="yapim"] .muted': ['Built with TypeScript, Vite, and a custom HiDPI Canvas 2D renderer, packaged for iPhone via Capacitor 8 and Swift Package Manager. Crisp stepped white borders, 45° extruded recess shadows, and seamless tabby corner seams are all rendered procedurally, sound effects are synthesized live via Web Audio, and all 300 levels are proven solvable by an automated BigInt BFS solver.'],
+        '.build .stat b': ['300', '10', '8', '0% RNG'],
+        '.build .stat span': ['BFS-verified levels', 'distinct color worlds', 'free milestone cat breeds', 'fair rules · offline'],
+        'section[aria-labelledby="yapim"] .note': ['Developer: Ali Emre Büyükkol.'],
+        'section[aria-labelledby="destek"] .muted': ['No account or sign-in needed; your 300-level progress, Gold Paw stars, Cat Wardrobe, and Digital Hygiene settings stay on your device. Every level is playable offline without paying.'],
+        'section[aria-labelledby="destek"] .btn': ['Privacy policy', 'Support', 'Terms of use']
+      },
+      ownLists: {
+        '.chain b': ['Sunny Tabby', 'Tuxedo', 'Calico', 'Siamese', 'British Blue', 'Sakura Cat', 'Cosmic Night', 'Golden King'],
+        '.bays li': ['Peach Courtyard', 'Mint Pavilion', 'Amber Wind', 'Sky Terrace', 'Golden Bell', 'Lavender Garden', 'Coral Harbor', 'Emerald Library', 'Starlight Terrace', 'Grand Cat Palace']
+      },
+      attrs: {
+        '#scene': ['aria-label', 'Pixel-art forest clearing with a carved peach courtyard where a blocky yellow cat stretches around corners to fill every tile before confetti bursts.'],
+        '.facts': ['aria-label', 'Game details'],
+        '.shots': ['aria-label', 'Screenshots, horizontally scrollable']
+      },
+      imgAlts: [
+        'Peach Courtyard Level 1: a blocky yellow cat wrapping around the raised central block with crisp 45-degree recessed shadows.',
+        'Amber Wind Level 61: warm amber courtyard featuring an embossed downward one-way arrow tile.',
+        'Golden Bell Level 121: rose-berry courtyard with a golden cat-collar bell and a locked barred gate.',
+        'Grand Cat Palace Level 300: master board combining Paw Cushion, One-Way Arrow, paired A/B Tunnels, and Bell & Gate.',
+        'Cat Wardrobe screen displaying all 8 unlockable pixel-block cat breeds.'
+      ]
+    },
     uporoops: {
       title: 'Up or Oops — Ali Emre Büyükkol',
       desc: 'Up or Oops: a cozy 3D reaction game inspired by classic stand-up/sit-down play. Jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 animals across 6 biomes and 200 stages in 10 chapters.',
@@ -607,6 +688,7 @@
     if (t.indexOf('Muchineko') >= 0) return 'muchineko';
     if (t.indexOf('Up or Oops') >= 0) return 'uporoops';
     if (t.indexOf('Tombul') >= 0 || t.indexOf('Plump Jar') >= 0) return 'tombulkavanoz';
+    if (t.indexOf('NekoStretch') >= 0) return 'nekostretch';
     return 'hakkimda';
   };
 
