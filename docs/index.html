@@ -62,8 +62,12 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
 .card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .card-meta-l{display:flex;align-items:center;gap:8px;min-width:0}
 .card-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-fold{display:none;min-width:34px;min-height:34px;padding:0;border:1px solid rgba(243,236,221,.18);border-radius:4px;background:rgba(243,236,221,.06);color:#F3ECDD;cursor:pointer;align-items:center;justify-content:center;font-size:14px}
+.card.folded .card-vibe,.card.folded .card-desc,.card.folded .links{display:none !important}
+.card.folded{gap:6px}
 .badge{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:rgba(243,236,221,.1);color:#F3ECDD;border:1px solid rgba(243,236,221,.18);white-space:nowrap}
-.badge-live{background:rgba(127,211,154,.16);color:#9BEAB5;border-color:rgba(127,211,154,.35)}
+.badge-live{background:rgba(127,211,154,.18);color:#A2F2BC;border-color:rgba(127,211,154,.42);display:inline-flex;align-items:center;gap:5px}
+.badge-live:before{content:"";width:6px;height:6px;border-radius:999px;background:#7FD39A}
 .badge-beta{background:rgba(246,178,107,.16);color:#FFD28A;border-color:rgba(246,178,107,.35)}
 .badge-soon{background:rgba(201,195,217,.12);color:#D5CFE6;border-color:rgba(201,195,217,.25)}
 .badge-scale{font-family:'Pixelify Sans',monospace;font-size:12px;color:#C9C3D9;background:transparent;border-color:rgba(243,236,221,.14)}
@@ -88,7 +92,7 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
 /* Bottom Mini-Map Dock */
 .dock{position:absolute;left:0;right:0;bottom:0;padding:10px calc(clamp(12px,3vw,28px) + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(clamp(12px,3vw,28px) + env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,rgba(14,16,30,0) 0%,rgba(14,16,30,.72) 32%,rgba(14,16,30,.92) 100%);z-index:4}
 .dock-row{display:flex;gap:6px;align-items:center;min-width:0;flex:1 1 auto}
-.minimap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;flex:1 1 auto;min-width:0;max-width:740px}
+.minimap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;flex:1 1 auto;min-width:0;max-width:780px}
 .mm-node{min-height:40px;padding:0 6px;border-radius:4px;border:1px solid rgba(243,236,221,.16);background:rgba(14,16,30,.82);color:#D9D2C2;font-family:'Pixelify Sans',monospace;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;transition:border-color .15s,background .15s,opacity .15s}
 .mm-node:hover{border-color:rgba(243,236,221,.48);color:#FFFFFF}
 .mm-node.on{background:#F3ECDD;color:#141A30;border-color:#F3ECDD;font-weight:600}
@@ -148,11 +152,22 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
   .hint{display:none}
 }
 @media (max-aspect-ratio: 1/1){
-  .card{top:calc(64px + env(safe-area-inset-top));bottom:auto;left:12px;right:12px;width:auto;padding:14px 16px;gap:7px}
-  .card h2{font-size:24px}
+  .top{padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left))}
+  .card{top:auto;bottom:calc(var(--dock) + 10px);left:10px;right:10px;width:auto;padding:13px 14px;gap:7px;border-radius:10px;background:rgba(14,16,30,.92)}
+  .card-fold{display:inline-flex}
+  .card h2{font-size:22px}
   .card-vibe{display:none}
-  .card-desc{font-size:13.5px}
-  .logo{font-size:21px}
+  .card-desc{font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card-actions{gap:6px}
+  .cta{min-height:42px;padding:0 13px;font-size:13px;flex:1 1 auto;justify-content:center}
+  .logo{font-size:20px}
+  .mm-node{min-height:42px;padding:0 2px}
+  .toast{top:calc(58px + env(safe-area-inset-top));font-size:13px;padding:7px 13px}
+  .atlas-backdrop{padding:0;align-items:flex-end}
+  .atlas-panel{border-radius:14px 14px 0 0;max-height:88dvh;border-bottom:0}
+  .atlas-head{padding:14px 16px}
+  .atlas-bar{padding:10px 16px}
+  .atlas-grid{padding:14px 16px calc(20px + env(safe-area-inset-bottom));grid-template-columns:1fr}
 }
 @media (max-height: 520px){
   .top{padding-top:calc(6px + env(safe-area-inset-top))}
@@ -217,6 +232,7 @@ a{color:#F3ECDD}a:hover{color:#FFD28A}
 <div class="card-badges">
 <span class="badge" id="c-status" hidden></span>
 <span class="badge badge-scale" id="c-scale" hidden></span>
+<button type="button" class="card-fold" id="card-fold" aria-expanded="true" aria-label="Kartı daralt">▾</button>
 </div>
 </div>
 <h2 id="c-name"></h2>
@@ -321,9 +337,10 @@ const Engine = window.BuyukkolEngine;
       fb: 'Kamp ateşi harlandı! Kıvılcımlar yükseldi ★', fbEn: 'The campfire sparked up! ★'
     },
     {
-      type: 'project', cat: 'app', status: 'Yeni · iOS', statusEn: 'New · iOS', statusKind: 'live',
-      scale: 'iPhone & Watch · 366 Kart', scaleEn: 'iPhone & Watch · 366 Cards', short: '02',
+      type: 'project', cat: 'app', status: 'App Store', statusEn: 'App Store', statusKind: 'live',
+      scale: 'iPhone & Watch · v1.1', scaleEn: 'iPhone & Watch · v1.1', short: '02',
       name: 'Canım Kendim', kind: 'UYGULAMA', kindEn: 'APP', href: 'canim-kendim/',
+      storeHref: 'https://apps.apple.com/app/id6843746251',
       desc: 'Her sabah ve akşam iPhone Widget ve Apple Watch\'ta beliren el çizimi retro kendini övme kartları. 366 kart, 12 stil, 16 pastel palet.',
       descEn: 'Hand-drawn retro self-praise pop-ups twice a day on your iPhone Widget and Apple Watch. 366 unique cards, 12 styles, 16 pastel palettes.',
       color: '#FF9EB5',
@@ -348,7 +365,7 @@ const Engine = window.BuyukkolEngine;
     },
     {
       type: 'project', cat: 'game', status: 'App Store', statusEn: 'App Store', statusKind: 'live',
-      scale: 'iPhone · 18 Harita', scaleEn: 'iPhone · 18 Maps', short: '04',
+      scale: 'iPhone · v1.1 · 18 Harita', scaleEn: 'iPhone · v1.1 · 18 Maps', short: '04',
       name: 'Muchineko', kind: 'OYUN', kindEn: 'GAME', href: 'muchineko.html',
       storeHref: 'https://apps.apple.com/app/muchineko/id6823656419',
       desc: 'Mürekkeple çizilmiş çatılarda geçen yatay iPhone oyunu. 18 harita, 102 rota ve yenilenen Bağ ekranı.',
@@ -374,9 +391,10 @@ const Engine = window.BuyukkolEngine;
       fb: 'Kavanoza yeni bir tombul dost bırakıldı! ★', fbEn: 'Dropped a chubby friend into the jar! ★'
     },
     {
-      type: 'project', cat: 'game', status: 'TestFlight', statusEn: 'TestFlight', statusKind: 'beta',
+      type: 'project', cat: 'game', status: 'App Store', statusEn: 'App Store', statusKind: 'live',
       scale: 'iPhone · 500 Bölüm', scaleEn: 'iPhone · 500 Levels', short: '06',
       name: 'NekoStretch', kind: 'OYUN', kindEn: 'GAME', href: 'nekostretch.html',
+      storeHref: 'https://apps.apple.com/app/nekostretch/id6843177800',
       desc: 'Oyulmuş avluları tek hamlede dolduran uzayan kedi bulmacası: 15 dünyada 500 bölüm, 4 özgün mekanik ve 8 kedi cinsi.',
       descEn: 'A tactile sliding-cat courtyard puzzle: stretch across every tile in 500 solver-verified levels, 15 worlds, 4 mechanics, and 8 cat breeds.',
       color: '#FFE226',
@@ -387,9 +405,10 @@ const Engine = window.BuyukkolEngine;
       fb: 'Sarı kedi köşeyi döndü, avlu doluyor! ★', fbEn: 'Yellow cat stretched another step! ★'
     },
     {
-      type: 'project', cat: 'game', status: 'TestFlight', statusEn: 'TestFlight', statusKind: 'beta',
-      scale: 'iPhone · 200 Bölüm', scaleEn: 'iPhone · 200 Stages', short: '07',
+      type: 'project', cat: 'game', status: 'App Store', statusEn: 'App Store', statusKind: 'live',
+      scale: 'iPhone · v3.0 · 200 Bölüm', scaleEn: 'iPhone · v3.0 · 200 Stages', short: '07',
       name: 'Up or Oops', kind: 'OYUN', kindEn: 'GAME', href: 'uporoops.html',
+      storeHref: 'https://apps.apple.com/app/up-or-oops/id6840209694',
       desc: 'Deve-Cüce refleks oyunu: UP zıpla, OOPS çömel, FLIP tersini yap, FREEZE kımıldama! 6 biyomda 58 3D hayvan ve 200 bölüm.',
       descEn: 'A cozy 3D reaction game: jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 sculpted animals across 6 biomes and 200 stages.',
       color: '#F4B942',
@@ -400,7 +419,7 @@ const Engine = window.BuyukkolEngine;
       fb: 'Komut değişti! Hayvanlar tepki verdi ★', fbEn: 'Command flipped! The barn reacted ★'
     },
     {
-      type: 'project', cat: 'game', status: 'Geliştirmede', statusEn: 'In Dev', statusKind: 'soon',
+      type: 'project', cat: 'game', status: 'TestFlight', statusEn: 'TestFlight', statusKind: 'beta',
       scale: 'iPhone · 236 Bölüm', scaleEn: 'iPhone · 236 Levels', short: '08',
       name: 'SUÇÜSTÜ!', nameEn: 'CAUGHT!', kind: 'OYUN', kindEn: 'GAME', href: 'sucustu.html',
       desc: 'Çöp, boya ve korna failini yakala! Oyuncak görünümlü 3D dünyalarda 236 bölüm, 12 kural ve 50 hayvan dostu.',
@@ -837,6 +856,11 @@ const Engine = window.BuyukkolEngine;
   $('c-act').addEventListener('click', () => game.interact(st.zone));
   $('about-act').addEventListener('click', () => game.interact(0));
   $('contact-act').addEventListener('click', () => game.interact(LAST));
+  $('card-fold').addEventListener('click', () => {
+    const folded = $('card').classList.toggle('folded');
+    $('card-fold').textContent = folded ? '▴' : '▾';
+    $('card-fold').setAttribute('aria-expanded', folded ? 'false' : 'true');
+  });
   mmNodes.forEach((b) => b.addEventListener('click', () => go(+b.dataset.zone)));
 
   const toggleLang = () => { st.lang = st.lang === 'en' ? 'tr' : 'en'; saveLang(st.lang); render(); };

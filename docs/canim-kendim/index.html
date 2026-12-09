@@ -1,95 +1,248 @@
 <!DOCTYPE html>
-<html lang="tr" data-title-en="Canım Kendim · Daily Self-Praise for iPhone &amp; Apple Watch" data-desc-en="Hand-drawn retro self-praise pop-ups twice a day on your iPhone Widget and Apple Watch. 366 unique cards, 12 retro styles, 16 pastel palettes.">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFD6E0">
-<title>Canım Kendim · Günlük Kendini Övme, Widget &amp; Apple Watch</title>
-<meta name="description" content="Canım Kendim: her sabah ve akşam iPhone Widget ve Apple Watch'ta beliren el çizimi retro kendini övme pencereleri. 366 özgün kart, 12 stil, 16 pastel palet.">
+<meta name="theme-color" content="#141A30">
+<title>Canım Kendim — Günlük Övgü, Widget &amp; Apple Watch · Büyükkol</title>
+<meta name="description" content="Canım Kendim: her sabah ve akşam iPhone Widget ve Apple Watch'ta beliren el çizimi retro kendini övme pencereleri. 366 özgün kart, 12 stil, 16 pastel palet. App Store'da yayında.">
 <link rel="canonical" href="https://buyukkol.com/canim-kendim/">
-<meta property="og:title" content="Canım Kendim · Günlük Övgü">
-<meta property="og:description" content="Her sabah ve akşam iPhone Widget ve Apple Watch'ta el çizimi retro kendini övme pencereleri.">
+<link rel="alternate" hreflang="tr" href="https://buyukkol.com/canim-kendim/">
+<link rel="alternate" hreflang="en" href="https://buyukkol.com/en/canim-kendim.html">
+<link rel="alternate" hreflang="x-default" href="https://buyukkol.com/canim-kendim/">
+<meta property="og:title" content="Canım Kendim — Günlük Övgü · App Store'da">
+<meta property="og:description" content="Her sabah ve akşam iPhone Widget ve Apple Watch'ta el çizimi retro kendini övme pencereleri. 366 kart, 12 stil, 16 pastel palet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://buyukkol.com/canim-kendim/">
 <meta property="og:site_name" content="Büyükkol">
-<meta property="og:image" content="https://buyukkol.com/canim-kendim/icon.png">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://buyukkol.com/img/og-canim-kendim.png">
+<meta property="og:image:secure_url" content="https://buyukkol.com/img/og-canim-kendim.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Canım Kendim — iPhone Widget ve Apple Watch için el çizimi retro kendini övme pencereleri, App Store'da yayında.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Canım Kendim — Günlük Övgü · App Store'da">
+<meta name="twitter:description" content="Her sabah ve akşam iPhone Widget ve Apple Watch'ta el çizimi retro kendini övme pencereleri.">
+<meta name="twitter:image" content="https://buyukkol.com/img/og-canim-kendim.png">
+<meta name="twitter:image:alt" content="Canım Kendim — iPhone Widget ve Apple Watch için el çizimi retro kendini övme pencereleri.">
+<meta name="apple-itunes-app" content="app-id=6843746251">
+<link rel="icon" href="/canim-kendim/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/canim-kendim/legal.css">
+<style>
+:root{--accent:#FF9EB5}
+.stage{position:relative;height:clamp(220px,42vh,380px);overflow:hidden;border-bottom:1px solid var(--line);background:#141A30}
+.stage .scene{position:absolute;left:0;bottom:0;display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.stage-ui{position:absolute;right:calc(clamp(12px,3vw,28px) + env(safe-area-inset-right));bottom:14px;display:flex;gap:8px;z-index:2}
+.pill{min-height:40px;padding:0 14px;border:0;border-radius:4px;background:rgba(14,16,30,.85);color:#F3ECDD;font-family:var(--body);font-weight:500;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:rgba(14,16,30,.96);color:#fff}
+.hint{position:absolute;left:calc(clamp(12px,3vw,28px) + env(safe-area-inset-left));bottom:14px;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:#FFE2EC;background:rgba(14,16,30,.72);padding:7px 11px;border-radius:4px;pointer-events:none}
+.intro{padding-top:clamp(32px,6vw,56px);display:flex;flex-direction:column;gap:18px}
+.title-row{display:flex;align-items:center;gap:18px}
+.mark{width:80px;height:80px;flex:0 0 80px;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 1px var(--line2)}
+.mark img{width:100%;height:100%;object-fit:cover}
+.sub{color:var(--muted);font-size:17px;margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.feat .card{padding:18px}
+.feat h3{font-size:16px;font-family:var(--pixel);font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+</style>
 </head>
 <body>
-<a class="skip" href="#icerik" data-en="Skip to content">İçeriğe geç</a>
 <header class="bar">
 <div class="wrap">
-<a class="back" href="/"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg><span data-en="All apps">Tüm uygulamalar</span></a>
-<div class="bar-right"><a class="brand" href="/" aria-label="Büyükkol ana sayfa">BÜYÜKKOL</a><button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button></div>
+<a class="back" href="/index.html#canim-kendim"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg><span data-en="Back to woods">Ormana dön</span></a>
+<div class="bar-right">
+<a class="brand" href="/index.html#canim-kendim" aria-label="Büyükkol ana sayfa">BÜYÜKKOL</a>
+<a class="bar-store" href="https://apps.apple.com/app/id6843746251" target="_blank" rel="noopener"><svg width="13" height="16" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg>App Store</a>
+<button class="lang-btn" id="lang-btn" type="button" aria-label="Switch to English">EN</button>
+</div>
 </div>
 </header>
 
-<main class="wrap" id="icerik">
-<div class="hero">
-<img src="/canim-kendim/icon.png" alt="Canım Kendim" width="84" height="84" style="border-radius:20px;margin-bottom:14px;display:block;">
-<p class="eyebrow">CANIM KENDİM · iOS &amp; APPLE WATCH</p>
-<p class="hero-title">Canım Kendim</p>
-<p class="lead" data-en="Hand-drawn retro self-praise pop-ups twice a day—morning and evening—on your iPhone Widget and Apple Watch.">Her sabah ve akşam bileğinde ya da ana ekranında beliren el çizimi retro pencerelerle kendine bir aferin de.</p>
-<div class="meta">
-<span class="chip">iPhone · WidgetKit · Apple Watch</span>
-<div class="seg" role="group" aria-label="Dil · Language"><button type="button" data-lang="tr" aria-pressed="true">Türkçe</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
-</div>
+<div class="stage" id="stage">
+<canvas class="scene" id="scene" role="img" aria-label="Piksel sanat orman açıklığında ahşap şövale üstünde pastel retro Canım Kendim kartı ve parıldayan kalpler."></canvas>
+<span class="hint" id="stage-hint" aria-hidden="true">KARTA DOKUN, YENİ ÖVGÜ AÇ</span>
+<div class="stage-ui"><button type="button" class="pill" id="snd" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 7v4h3l4 3.5v-11l-4 3.5h-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path id="snd-w" d="M12.5 6.5l4 5M16.5 6.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="snd-lbl">Sesi aç</span></button></div>
 </div>
 
-<article class="doc" id="tr" lang="tr" data-src-h1="Canım Kendim">
-<h1 class="doc-title">Kendine nazik bir hatırlatma</h1>
-<div class="intro"><p>Canım Kendim, gün içinde sıcak bir tebessüm yakalaman için tasarlanmış sade bir kendini övme uygulamasıdır. Her sabah ve akşam seçtiğin saatlerde hem bildirim hem de iPhone Widget ve Apple Watch kartlarında yeni bir el çizimi retro pencere belirir.</p></div>
-
-<section class="clause" id="tr-01">
-<div class="section-head"><p class="eyebrow">01</p></div>
-<h2>Öne çıkan özellikler</h2>
-<div class="clause-body">
-<p><strong>Günde 2 Doz (Sabah ve Akşam):</strong> 366 özgün övgü mesajı sayesinde 183 gün boyunca tek bir tekrar olmadan yeni bir kartla karşılaşırsın.</p>
-<p><strong>12 El Çizimi Retro Pencere &amp; 16 Pastel Palet:</strong> Uyarı Penceresi, Onay Kutusu, Bantlı Not, Övgü Fişi, Aferin Pulu, Retro Kaset, Takvim Yaprağı ve daha fazlası.</p>
-<p><strong>Apple Watch &amp; İnteraktif Widget'lar:</strong> Bağımsız Apple Watch uygulaması, Digital Crown desteği, Smart Stack widget'ı, saat kadranı komplikasyonları ve uygulamayı açmadan yeni kart çekebileceğin iOS Ana Ekran / Kilit Ekranı widget'ları.</p>
-<p><strong>Kendi Övgünü Yaz &amp; Sabitle:</strong> Kendi kişisel notlarını tasarlayıp Widget'a ve Apple Watch'a sabitle, sticker olarak paylaş.</p>
+<main class="wrap">
+<section class="intro" aria-labelledby="baslik">
+<div class="title-row">
+<div class="mark"><img src="/canim-kendim/icon.png" width="80" height="80" alt="Canım Kendim"></div>
+<div>
+<p class="eyebrow" id="t-eyebrow">UYGULAMA · APP STORE'DA</p>
+<h1 id="baslik">Canım Kendim</h1>
+<p class="sub" id="t-sub">Her sabah ve akşam kendine sıcak bir aferin.</p>
 </div>
-</section>
-
-<section class="clause" id="tr-02">
-<div class="section-head"><p class="eyebrow">02</p></div>
-<h2>Bağlantılar</h2>
-<div class="clause-body">
-<p><a href="/canim-kendim/privacy/">Gizlilik Politikası</a> &nbsp;·&nbsp; <a href="/canim-kendim/support/">Destek ve SSS</a> &nbsp;·&nbsp; <a href="/canim-kendim/terms/">Kullanım Koşulları (EULA)</a></p>
 </div>
-</section>
-</article>
-
-<article class="doc" id="en" lang="en" data-src-h1="Canım Kendim">
-<h1 class="doc-title">A gentle daily reminder to smile</h1>
-<div class="intro"><p>Canım Kendim is a charming, minimalist self-praise app built around hand-drawn retro dialog windows. Twice a day—morning and evening—a fresh card appears via local notification, interactive iPhone Widgets, and Apple Watch.</p></div>
-
-<section class="clause" id="en-01">
-<div class="section-head"><p class="eyebrow">01</p></div>
-<h2>Highlights</h2>
-<div class="clause-body">
-<p><strong>2 Daily Doses (Morning &amp; Evening):</strong> 366 curated praise messages deliver 183 days of non-repeating warmth.</p>
-<p><strong>12 Hand-Drawn Retro Window Styles &amp; 16 Pastel Palettes:</strong> Retro Warning Dialog, Confirmation Box, Taped Note, Praise Receipt, Postage Stamp, Cassette, Calendar Page, and more.</p>
-<p><strong>Built for Apple Watch &amp; Interactive Widgets:</strong> Standalone watchOS app with Digital Crown browsing, tactile haptics, Watch face complications, Smart Stack widgets, and interactive iOS Home &amp; Lock Screen widgets.</p>
-<p><strong>Write, Remix &amp; Pin:</strong> Customize styles and palettes live, compose your own personal praise notes, pin your favorite to Widgets &amp; Watch, and share as crisp stickers.</p>
+<p class="lead" id="t-lead">Canım Kendim, gün içinde sıcak bir tebessüm yakalaman için tasarlanmış sade bir kendini övme uygulamasıdır. Her sabah ve akşam seçtiğin saatlerde hem bildirim hem de iPhone Widget ve Apple Watch kartlarında el çizimi retro bir pencere belirir.</p>
+<div class="store-wrap">
+<a class="store" href="https://apps.apple.com/app/id6843746251" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg><span><small id="t-store-sm">App Store'dan indir</small>App Store</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+<span class="store-meta" id="t-store-meta">iPhone · WidgetKit · Apple Watch · v1.1</span>
+</div>
+<div class="facts">
+<span class="chip" id="f1">366 özgün kart</span>
+<span class="chip" id="f2">12 retro pencere stili</span>
+<span class="chip" id="f3">16 pastel palet</span>
+<span class="chip" id="f4">iPhone &amp; Apple Watch</span>
 </div>
 </section>
 
-<section class="clause" id="en-02">
-<div class="section-head"><p class="eyebrow">02</p></div>
-<h2>Links</h2>
-<div class="clause-body">
-<p><a href="/canim-kendim/privacy/">Privacy Policy</a> &nbsp;·&nbsp; <a href="/canim-kendim/support/">Support &amp; FAQ</a> &nbsp;·&nbsp; <a href="/canim-kendim/terms/">Terms of Use (EULA)</a></p>
+<section class="section" aria-labelledby="ozellikler">
+<div class="section-head"><p class="eyebrow" id="t-s1-eye">01 · ÖNE ÇIKANLAR</p></div>
+<h2 id="ozellikler">Günlük nazik bir hatırlatma</h2>
+<div class="feat">
+<div class="card"><h3 id="c1-h">366 ÖZGÜN KART</h3><p id="c1-p">Yılın her günü için hazırlanmış samimi, abartısız ve gülümseten kendini övme mesajları.</p></div>
+<div class="card"><h3 id="c2-h">EL ÇİZİMİ RETRO STİL</h3><p id="c2-p">12 farklı el çizimi pencere tasarımı ve 16 sıcak pastel renk paletiyle ana ekranın canlansın.</p></div>
+<div class="card"><h3 id="c3-h">WIDGET &amp; APPLE WATCH</h3><p id="c3-p">Uygulamayı açmadan ana ekranında ya da bileğinde sabah ve akşam yeni kartını gör.</p></div>
+<div class="card"><h3 id="c4-h">TAMAMEN CİHAZINDA</h3><p id="c4-p">Hesap gerekmez, takip yok. Favori kartların ve tercihlerin yalnızca kendi cihazında saklanır.</p></div>
 </div>
 </section>
-</article>
 
-<footer class="foot"><p>© 2026 Ali Emre Büyükkol · <a href="/canim-kendim/privacy/" data-en="Privacy">Gizlilik</a> · <a href="/canim-kendim/support/" data-en="Support">Destek</a> · <a href="/canim-kendim/terms/" data-en="Terms">Koşullar</a></p></footer>
+<section class="section" aria-labelledby="bilgi">
+<div class="section-head"><p class="eyebrow" id="t-s2-eye">02 · ÖZET</p></div>
+<h2 id="bilgi">Kısaca Canım Kendim</h2>
+<div class="build">
+<div class="stat"><b>366</b><span id="st1">günlük övgü kartı</span></div>
+<div class="stat"><b>12 · 16</b><span id="st2">retro stil · pastel palet</span></div>
+<div class="stat"><b>v1.1</b><span id="st3">App Store'da yayında</span></div>
+</div>
+<div class="dl-banner">
+<div>
+<h3 id="t-dl-h">Canım Kendim App Store'da</h3>
+<p id="t-dl-p">iPhone ana ekranına ve Apple Watch'una her gün sıcak bir aferin ekle.</p>
+</div>
+<a class="store" href="https://apps.apple.com/app/id6843746251" target="_blank" rel="noopener">App Store'dan indir ↗</a>
+</div>
+<div class="legal-links">
+<a class="btn ghost" href="/canim-kendim/support/" id="l-sup">Destek</a>
+<a class="btn ghost" href="/canim-kendim/privacy/" id="l-priv">Gizlilik Politikası</a>
+<a class="btn ghost" href="/canim-kendim/terms/" id="l-terms">Kullanım Koşulları</a>
+</div>
+</section>
+
+<nav class="pnav" aria-label="Diğer projeler">
+<a class="pn prev" href="/cozycamp.html"><span class="pn-k">← <span id="t-prev">ÖNCEKİ PROJE</span></span><span class="pn-n" style="color:#F6B26B">Cozy Camp</span></a>
+<a class="pn next" href="/hush/"><span class="pn-k"><span id="t-next">SONRAKİ PROJE</span> →</span><span class="pn-n" style="color:#D4B07A">Hush.</span></a>
+</nav>
 </main>
-<script src="/canim-kendim/legal.js"></script>
+
+<footer class="foot">
+<div class="wrap"><span>© 2026 Ali Emre Büyükkol · buyukkol.com</span><a href="/index.html#canim-kendim" id="t-back">Ormana dön</a></div>
+</footer>
+
+<script src="/engine.js"></script>
+<script>
+"use strict";
+(function () {
+  const Engine = window.BuyukkolEngine;
+  const cv = document.getElementById('scene');
+  const eng = new Engine();
+  const game = eng.buildGame(cv, { onZone: function () {} }, eng.buildAudio());
+  game.jump(2);
+  let sound = false;
+  const snd = document.getElementById('snd');
+  const sndW = document.getElementById('snd-w');
+  const sndL = document.getElementById('snd-lbl');
+  let lang = 'tr';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'tr') { lang = q; localStorage.setItem('buyukkol.lang', q); }
+    else if (localStorage.getItem('buyukkol.lang') === 'en') lang = 'en';
+  } catch (e) {}
+
+  const COPY = {
+    tr: {
+      back: 'Ormana dön', hint: 'KARTA DOKUN, YENİ ÖVGÜ AÇ', sndOn: 'Sesi kapat', sndOff: 'Sesi aç',
+      eyebrow: "UYGULAMA · APP STORE'DA", sub: 'Her sabah ve akşam kendine sıcak bir aferin.',
+      lead: "Canım Kendim, gün içinde sıcak bir tebessüm yakalaman için tasarlanmış sade bir kendini övme uygulamasıdır. Her sabah ve akşam seçtiğin saatlerde hem bildirim hem de iPhone Widget ve Apple Watch kartlarında el çizimi retro bir pencere belirir.",
+      storeSm: "App Store'dan indir", storeMeta: 'iPhone · WidgetKit · Apple Watch · v1.1',
+      f1: '366 özgün kart', f2: '12 retro pencere stili', f3: '16 pastel palet', f4: 'iPhone & Apple Watch',
+      s1: '01 · ÖNE ÇIKANLAR', h1: 'Günlük nazik bir hatırlatma',
+      c1h: '366 ÖZGÜN KART', c1p: 'Yılın her günü için hazırlanmış samimi, abartısız ve gülümseten kendini övme mesajları.',
+      c2h: 'EL ÇİZİMİ RETRO STİL', c2p: '12 farklı el çizimi pencere tasarımı ve 16 sıcak pastel renk paletiyle ana ekranın canlansın.',
+      c3h: 'WIDGET & APPLE WATCH', c3p: 'Uygulamayı açmadan ana ekranında ya da bileğinde sabah ve akşam yeni kartını gör.',
+      c4h: 'TAMAMEN CİHAZINDA', c4p: 'Hesap gerekmez, takip yok. Favori kartların ve tercihlerin yalnızca kendi cihazında saklanır.',
+      s2: '02 · ÖZET', h2: 'Kısaca Canım Kendim', st1: 'günlük övgü kartı', st2: 'retro stil · pastel palet', st3: "App Store'da yayında",
+      dlH: "Canım Kendim App Store'da", dlP: "iPhone ana ekranına ve Apple Watch'una her gün sıcak bir aferin ekle.",
+      sup: 'Destek', priv: 'Gizlilik Politikası', terms: 'Kullanım Koşulları',
+      prev: 'ÖNCEKİ PROJE', next: 'SONRAKİ PROJE', btn: 'EN'
+    },
+    en: {
+      back: 'Back to woods', hint: 'TAP CARD TO FLIP PRAISE', sndOn: 'Mute', sndOff: 'Sound',
+      eyebrow: 'APP · ON THE APP STORE', sub: 'Hand-drawn retro self-praise every morning and evening.',
+      lead: 'Canım Kendim is a gentle daily self-praise app. Twice a day—morning and evening—a hand-drawn retro pop-up appears on your iPhone Widget, Apple Watch, and notifications.',
+      storeSm: 'Download on the', storeMeta: 'iPhone · WidgetKit · Apple Watch · v1.1',
+      f1: '366 unique cards', f2: '12 retro window styles', f3: '16 pastel palettes', f4: 'iPhone & Apple Watch',
+      s1: '01 · HIGHLIGHTS', h1: 'A kind daily reminder',
+      c1h: '366 UNIQUE CARDS', c1p: 'Warm, grounded self-praise notes crafted for every single day of the year.',
+      c2h: 'HAND-DRAWN RETRO', c2p: '12 hand-drawn pop-up window styles paired with 16 soft pastel color palettes.',
+      c3h: 'WIDGET & APPLE WATCH', c3p: 'See your morning and evening card right on your Home Screen or wrist.',
+      c4h: 'PRIVATE BY DESIGN', c4p: 'No account, no tracking. Favorites and preferences stay privately on your device.',
+      s2: '02 · OVERVIEW', h2: 'At a glance', st1: 'daily praise cards', st2: 'retro styles · pastel palettes', st3: 'live on App Store',
+      dlH: 'Canım Kendim on the App Store', dlP: 'Add a warm daily cheer to your iPhone Home Screen and Apple Watch.',
+      sup: 'Support', priv: 'Privacy Policy', terms: 'Terms of Use',
+      prev: 'PREVIOUS PROJECT', next: 'NEXT PROJECT', btn: 'TR'
+    }
+  };
+
+  const applyLang = () => {
+    const c = COPY[lang];
+    document.documentElement.lang = lang;
+    document.querySelector('.back span').textContent = c.back;
+    document.getElementById('stage-hint').textContent = c.hint;
+    sndL.textContent = sound ? c.sndOn : c.sndOff;
+    document.getElementById('t-eyebrow').textContent = c.eyebrow;
+    document.getElementById('t-sub').textContent = c.sub;
+    document.getElementById('t-lead').textContent = c.lead;
+    document.getElementById('t-store-sm').textContent = c.storeSm;
+    document.getElementById('t-store-meta').textContent = c.storeMeta;
+    document.getElementById('f1').textContent = c.f1;
+    document.getElementById('f2').textContent = c.f2;
+    document.getElementById('f3').textContent = c.f3;
+    document.getElementById('f4').textContent = c.f4;
+    document.getElementById('t-s1-eye').textContent = c.s1;
+    document.getElementById('ozellikler').textContent = c.h1;
+    document.getElementById('c1-h').textContent = c.c1h; document.getElementById('c1-p').textContent = c.c1p;
+    document.getElementById('c2-h').textContent = c.c2h; document.getElementById('c2-p').textContent = c.c2p;
+    document.getElementById('c3-h').textContent = c.c3h; document.getElementById('c3-p').textContent = c.c3p;
+    document.getElementById('c4-h').textContent = c.c4h; document.getElementById('c4-p').textContent = c.c4p;
+    document.getElementById('t-s2-eye').textContent = c.s2;
+    document.getElementById('bilgi').textContent = c.h2;
+    document.getElementById('st1').textContent = c.st1; document.getElementById('st2').textContent = c.st2; document.getElementById('st3').textContent = c.st3;
+    document.getElementById('t-dl-h').textContent = c.dlH; document.getElementById('t-dl-p').textContent = c.dlP;
+    document.getElementById('l-sup').textContent = c.sup; document.getElementById('l-priv').textContent = c.priv; document.getElementById('l-terms').textContent = c.terms;
+    document.getElementById('t-prev').textContent = c.prev; document.getElementById('t-next').textContent = c.next;
+    document.getElementById('t-back').textContent = c.back;
+    document.getElementById('lang-btn').textContent = c.btn;
+  };
+
+  snd.addEventListener('click', () => {
+    sound = !sound;
+    snd.setAttribute('aria-pressed', sound ? 'true' : 'false');
+    sndW.setAttribute('d', sound ? 'M12 6.5a3.5 3.5 0 0 1 0 5M14.5 4a7 7 0 0 1 0 10' : 'M12.5 6.5l4 5M16.5 6.5l-4 5');
+    game.setSound(sound);
+    applyLang();
+  });
+  cv.addEventListener('click', () => game.interact(2));
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'tr' : 'en';
+    try { localStorage.setItem('buyukkol.lang', lang); } catch (e) {}
+    applyLang();
+  });
+  applyLang();
+})();
+</script>
 </body>
 </html>

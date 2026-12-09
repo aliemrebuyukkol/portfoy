@@ -1456,46 +1456,6 @@ window.BuyukkolEngine = class {
       R(cx + 22, 111, 2, 2, '#FFF7D6');
     };
 
-    /* ---------- Fablefield: antik taş masa ve d20 kader zarı ---------- */
-    const FABLE = { cx: 3110, x0: 3082, x1: 3138, y0: 96, y1: 140 };
-    const fable = { val: 20, spin: 0, pulse: 0, rolls: 0 };
-    const rollFableDie = (user) => {
-      fable.rolls++;
-      fable.spin = 1;
-      fable.pulse = 1;
-      fable.val = (fable.rolls % 3 === 0) ? 20 : (1 + Math.floor(fx() * 20));
-      const n = user ? 16 : 5;
-      for (let i = 0; i < n; i++) {
-        parts.push({ k: 'spark', x: FABLE.cx + (fx() - 0.5) * 20, y: 108 + (fx() - 0.5) * 10, vx: (fx() - 0.5) * 24, vy: -14 - fx() * 18, g: 24, life: 1.1, max: 1.1 });
-      }
-      return fable.val;
-    };
-    const drawFable = () => {
-      const cx = FABLE.cx;
-      ctx.fillStyle = 'rgba(8,14,18,0.38)'; ctx.fillRect(cx - 28, 139, 56, 4);
-      // Yosunlu taş masa
-      R(cx - 22, 126, 6, 14, '#44534B'); R(cx + 16, 126, 6, 14, '#44534B');
-      R(cx - 26, 120, 52, 8, '#586A5E'); R(cx - 25, 120, 50, 2, '#7E9481');
-      // Açık parşömen harita
-      R(cx - 18, 118, 22, 5, '#E9D9B8'); R(cx - 15, 119, 14, 1, '#7D6445'); R(cx - 12, 121, 9, 1, '#9E5346');
-      // Fener mumu
-      R(cx + 14, 113, 4, 7, '#F3ECDD');
-      const fl = Math.round(Math.sin(t * 11) * 1);
-      R(cx + 15, 109 + fl, 2, 4 - fl, '#FFE38A');
-      // Havada süzülen altın d20 zarı
-      const bob = Math.round(Math.sin(t * 2.8) * 2 + Math.sin(fable.pulse * Math.PI) * 8);
-      const dy = 104 - bob;
-      const col = fable.val === 20 ? '#FFE694' : '#EAC78B';
-      R(cx - 4, dy - 7, 8, 2, col);
-      R(cx - 7, dy - 5, 14, 4, col);
-      R(cx - 8, dy - 1, 16, 4, '#D1A661');
-      R(cx - 6, dy + 3, 12, 3, '#B58946');
-      R(cx - 3, dy + 6, 6, 2, '#8F6A32');
-      // İç parıltı çizgisi
-      R(cx - 3, dy - 3, 6, 2, '#FFF6D6');
-      R(cx - 1, dy - 1, 2, 3, '#211C13');
-    };
-
     /* ---------- parçacıklar ---------- */
     const drawParts = () => {
       for (const q of parts) {
@@ -1583,7 +1543,7 @@ window.BuyukkolEngine = class {
       } else { player.v = 0; player.moving = false; }
       let best = 0, bd = 1e9;
       ZONES.forEach((z, i) => { const d = Math.abs(z.cx - player.x); if (d < bd) { bd = d; best = i; } });
-      if (best !== zoneNow) { zoneNow = best; hooks.onZone(best); }
+      if (best !== zoneNow) { zoneNow = best; if (hooks.onZone) hooks.onZone(best); }
       // Kamera: yürürken gezgini izler, durunca yavaşça gruba döner.
       player.fk += ((player.moving || player.hold ? 0 : 1) - player.fk) * Math.min(1, dt * 1.2);
       let focus = player.x + player.dir * Math.min(24, player.v * 0.25);
@@ -1744,8 +1704,6 @@ window.BuyukkolEngine = class {
       if (hush.pulse > 0) hush.pulse = Math.max(0, hush.pulse - dt * 1.4);
       hush.timer -= dt;
       if (hush.timer <= 0) flipHush(false);
-      if (fable.pulse > 0) fable.pulse = Math.max(0, fable.pulse - dt * 1.3);
-      if (fable.spin > 0) fable.spin = Math.max(0, fable.spin - dt * 1.8);
       stepParts(dt);
     };
 
@@ -1841,7 +1799,6 @@ window.BuyukkolEngine = class {
       add(NEKO_BOARD.y0 + NEKO_BOARD.cell * 5, NEKO_BOARD.cx, 54, drawNekoStretch);
       add(PRAISE.y1, PRAISE.cx, 56, drawPraise);
       add(HUSH.y1, HUSH.cx, 56, drawHush);
-      add(FABLE.y1, FABLE.cx, 60, drawFable);
       add(chick.y, chick.x, 10, drawChick);
       add(sleepyFrog.y + 1, sleepyFrog.x, 12, drawSleepyFrog);
       swim.forEach((s) => { const p = swimPos(s); add(p.y, p.x, 10, () => drawSwimmer(s)); });
@@ -1905,10 +1862,6 @@ window.BuyukkolEngine = class {
       if (visX(HUSH.cx, 120)) {
         glow(HUSH.cx + 22, 110, 20, '244,185,66', 0.34);
         glow(HUSH.cx, 114, 50 + (hush.pulse > 0 ? 12 : 0), '216,183,122', 0.2 + (hush.pulse > 0 ? 0.12 : 0));
-      }
-      if (visX(FABLE.cx, 120)) {
-        glow(FABLE.cx + 16, 112, 24, '255,220,130', 0.3);
-        glow(FABLE.cx, 106, 48 + (fable.pulse > 0 ? 14 : 0), '234,199,139', 0.2 + (fable.pulse > 0 ? 0.14 : 0));
       }
       glow(1146, 122, 84, '80,170,230', 0.1);
       if (visX(850, 120)) {

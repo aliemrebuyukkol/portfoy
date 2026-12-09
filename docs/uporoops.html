@@ -83,7 +83,10 @@ h1{color:var(--accent)}
 <header class="bar">
 <div class="wrap">
 <a class="back" href="index.html#up-or-oops"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>Ormana dön</a>
+<div class="bar-right">
 <a class="brand" href="index.html#up-or-oops" aria-label="Büyükkol ana sayfa">BÜYÜKKOL</a>
+<a class="bar-store" href="https://apps.apple.com/app/up-or-oops/id6840209694" target="_blank" rel="noopener"><svg width="13" height="16" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg>App Store</a>
+</div>
 </div>
 </header>
 
@@ -97,10 +100,13 @@ h1{color:var(--accent)}
 <section class="intro" aria-labelledby="baslik">
 <div class="title-row">
 <div class="mark app-icon" aria-hidden="true"><img src="img/uporoops-ikon.webp" width="96" height="96" alt=""></div>
-<div><p class="eyebrow">OYUN · iPHONE · 3D</p><h1 id="baslik">Up or Oops</h1><p class="sub">Zıpla, çömel, şaşırma—klasik Deve-Cüce'nin 3D hâli</p></div>
+<div><p class="eyebrow">OYUN · iPHONE · APP STORE'DA</p><h1 id="baslik">Up or Oops</h1><p class="sub">Zıpla, çömel, şaşırma—klasik Deve-Cüce'nin 3D hâli</p></div>
 </div>
 <p class="lead">Tabeladaki komuta anında tepki ver: UP görünce zıpla, OOPS görünce çömel. İşler hızlandıkça FLIP komutu her şeyi tersine çevirir, DOUBLE peş peşe iki hamle ister, FREEZE tek bir dokunuşu bile affetmez. Arka plandaki hayvanlar bilerek yanlış yapıp kafanı karıştırır; sen yalnızca tabelaya güven.</p>
-<div class="status" role="note"><span class="led" aria-hidden="true"></span><p><b>Sürüm 3.0 TestFlight'ta.</b> 58 hayvan, 6 biyom, 6 dil ve doğal anatomik çömelme fiziğiyle test ediliyor. App Store bağlantısı yayında burada olacak.</p></div>
+<div class="store-wrap">
+<a class="store" href="https://apps.apple.com/app/up-or-oops/id6840209694" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg><span><small>App Store'dan ücretsiz indir</small>App Store</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+<span class="store-meta">iPhone · v3.0.0 · App Store'da Yayında</span>
+</div>
 <div class="facts" aria-label="Oyun bilgileri"><span class="chip">58 3D hayvan · 6 biyom</span><span class="chip">200 bölüm · 10 bölge</span><span class="chip">5 refleks mekaniği</span><span class="chip">6 dil · Çevrimdışı</span></div>
 </section>
 
@@ -217,7 +223,7 @@ h1{color:var(--accent)}
   if (!window.BuyukkolEngine || !cv.getContext) return;
   const eng = new window.BuyukkolEngine();
   const game = eng.buildGame(cv, { onZone: function () {} }, eng.buildAudio());
-  game.jump(5);
+  game.jump(7);
   cv.addEventListener('click', (e) => game.tap(e.clientX, e.clientY, cv.getBoundingClientRect(), true));
   if (window.IntersectionObserver) {
     new IntersectionObserver((ents) => game.setVisible(ents[0].isIntersecting)).observe(document.getElementById('stage'));

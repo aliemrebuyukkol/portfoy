@@ -344,14 +344,14 @@
     },
     muchineko: {
       title: 'Muchineko — Ali Emre Büyükkol',
-      desc: 'Muchineko is on the App Store for iPhone. Preview 18 maps, 102 routes and the reanimated Bond screen in 1.0.1.',
+      desc: 'Muchineko is on the App Store for iPhone. 18 maps, 102 routes, 21 cats and the reanimated Bond screen in v1.1.0.',
       soundOff: 'Enable sound',
       text: {
         '.stage .hint': 'TAP THE CATS',
         '.intro .eyebrow': 'GAME · iPHONE · ON THE APP STORE',
-        '#store-download': 'Download free on the App Store',
+        '#store-download': 'Download free on the',
         '.store-note': 'Offers in-app purchases.',
-        '#release-title': '1.0 on the App Store · 1.0.1 submitted for review',
+        '#release-title': 'v1.1.0 Live on the App Store',
         '#release-note': 'The maps, Collection and new Bond animations below are from the 1.0.1 update.',
         '.intro .sub': 'むちねこ · A little rooftop adventure',
         '.intro .lead': 'Across rooftops sketched in cream paper and ink, your cat runs on its own—you just time the jump. The catch is how full you are: kibble and catnip change which lines you can cross and how high you bounce off awnings.',
@@ -511,7 +511,8 @@
         '#destek': 'Help & privacy'
       },
       html: {
-        '.status p': '<b>Live in TestFlight.</b> 500 solver-verified levels across 15 worlds, 8 cat breeds, Daily Courtyard and Endless mode are in final iPhone testing. The App Store link will appear here at launch.'
+        '.store small': 'Download free on the',
+        '.store-meta': 'iPhone · v1.0 · Live on the App Store'
       },
       lists: {
         '.facts .chip': ['500 levels · 15 worlds', '4 original mechanics', '8 cat breeds', 'Offline · Gold Paw ★'],
@@ -589,7 +590,8 @@
         '#destek': 'Help & privacy'
       },
       html: {
-        '.status p': '<b>Version 3.0 is in TestFlight.</b> Testing 58 animals, 6 biomes, 6 languages, and natural anatomical crouch physics. The App Store link will appear here on launch.'
+        '.store small': 'Download free on the',
+        '.store-meta': 'iPhone · v3.0.0 · Live on the App Store'
       },
       lists: {
         '.facts .chip': ['58 3D animals · 6 biomes', '200 stages · 10 chapters', '5 reflex mechanics', '6 languages · Offline'],
