@@ -157,7 +157,7 @@ window.BuyukkolEngine = class {
     const wrapOf = () => cv.parentElement || cv;
     const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduce = !!(mq && mq.matches);
-    const TAU = Math.PI * 2, WH = 180, WW = 2960, HZ = 74;
+    const TAU = Math.PI * 2, WH = 180, WW = 3560, HZ = 74;
     let S = 4, VW = 320, VH = 180, OY = 0;
     let t = 0, lastT = 0, raf = 0, alive = true, visible = true, tickAcc = 1, mixAcc = 0;
     let camX = 0, camShift = 0, sky = null, hills = null, bg = null, stars = [];
@@ -187,11 +187,12 @@ window.BuyukkolEngine = class {
     };
 
     // Dünya sabit koordinatlarda çizilir; yürüyüş sırası ise parçaları yeniden dizer:
-    // Kulübe+Cozy Camp | Canım Kendim | Muchineko | Tombul Kavanoz+NekoStretch | Up or Oops | Suçüstü | Posta Kutusu.
+    // Kulübe+Cozy Camp | Canım Kendim | Hush. | Muchineko | Tombul Kavanoz+NekoStretch | Up or Oops | Suçüstü | Posta Kutusu.
     // Her parça dikeyde kaydırılır ki yol eklerde kesintisiz birleşsin.
     const RAW_SEGS = [
       [0, 420],
       [2660, 2960],
+      [3260, 3560],
       [1300, 1600],
       [2060, 2660],
       [1760, 2060],
@@ -216,6 +217,7 @@ window.BuyukkolEngine = class {
       zoneAt(96, 112, 86, 100),
       zoneAt(246, 216, 226, 121),
       zoneAt(2810, 2776, 2810, 86),
+      zoneAt(3410, 3376, 3410, 86),
       zoneAt(1450, 1420, 1416, 127),
       zoneAt(2210, 2180, 2210, 82),
       zoneAt(2510, 2472, 2510, 82),
@@ -1417,6 +1419,43 @@ window.BuyukkolEngine = class {
       R(cx + 30, 129, 4, 2, '#FFF');
     };
 
+    /* ---------- Hush.: zümrüt kadife masa, mum ve altın varaklı iki kart ---------- */
+    const HUSH = { cx: 3410, x0: 3382, x1: 3438, y0: 96, y1: 140 };
+    const hush = { pulse: 0, card: 0, timer: 5.2 };
+    const flipHush = (user) => {
+      hush.card = (hush.card + 1) % 3;
+      hush.pulse = 1;
+      hush.timer = 6.0;
+      const n = user ? 12 : 4;
+      for (let i = 0; i < n; i++) {
+        parts.push({ k: i % 3 === 0 ? 'heart' : 'spark', x: HUSH.cx + (fx() - 0.5) * 32, y: 108 + (fx() - 0.5) * 12, vx: (fx() - 0.5) * 14, vy: -10 - fx() * 14, life: 1.4, max: 1.4 });
+      }
+    };
+    const drawHush = () => {
+      const cx = HUSH.cx;
+      const lift = Math.round(Math.sin(hush.pulse * Math.PI) * 5 + Math.sin(t * 2.0) * 1);
+      ctx.fillStyle = 'rgba(8,12,10,0.4)'; ctx.fillRect(cx - 26, 139, 52, 4);
+      // Koyu ahşap ayaklar ve zümrüt kadife masa
+      R(cx - 20, 128, 4, 12, '#3B281B'); R(cx + 16, 128, 4, 12, '#3B281B');
+      R(cx - 24, 121, 48, 8, '#172820');
+      R(cx - 23, 121, 46, 2, '#284536');
+      R(cx - 24, 128, 48, 1, '#D8B77A');
+      // Sol ve sağ kapalı/açık altın çerçeveli kartlar
+      const cy = 102 - lift;
+      R(cx - 19, cy + 2, 16, 21, '#D8B77A');
+      R(cx - 18, cy + 3, 14, 19, '#121815');
+      R(cx - 13, cy + 10, 4, 5, '#D8B77A');
+      R(cx + 1, cy - 1, 16, 21, '#D8B77A');
+      R(cx + 2, cy, 14, 19, hush.card === 1 ? '#26382F' : '#18241E');
+      R(cx + 6, cy + 7, 6, 2, '#E9E0CB');
+      R(cx + 7, cy + 11, 4, 2, '#D8B77A');
+      // Sağda titreyen mum
+      const flk = Math.sin(t * 9) > 0 ? 1 : 0;
+      R(cx + 21, 113, 4, 8, '#E9E0CB');
+      R(cx + 22, 110 - flk, 2, 3 + flk, '#F4B942');
+      R(cx + 22, 111, 2, 2, '#FFF7D6');
+    };
+
     /* ---------- Fablefield: antik taş masa ve d20 kader zarı ---------- */
     const FABLE = { cx: 3110, x0: 3082, x1: 3138, y0: 96, y1: 140 };
     const fable = { val: 20, spin: 0, pulse: 0, rolls: 0 };
@@ -1702,6 +1741,9 @@ window.BuyukkolEngine = class {
       if (praise.pulse > 0) praise.pulse = Math.max(0, praise.pulse - dt * 1.4);
       praise.timer -= dt;
       if (praise.timer <= 0) flipPraise(false);
+      if (hush.pulse > 0) hush.pulse = Math.max(0, hush.pulse - dt * 1.4);
+      hush.timer -= dt;
+      if (hush.timer <= 0) flipHush(false);
       if (fable.pulse > 0) fable.pulse = Math.max(0, fable.pulse - dt * 1.3);
       if (fable.spin > 0) fable.spin = Math.max(0, fable.spin - dt * 1.8);
       stepParts(dt);
@@ -1798,6 +1840,7 @@ window.BuyukkolEngine = class {
       add(JAR.base, JAR.cx, 50, drawJar);
       add(NEKO_BOARD.y0 + NEKO_BOARD.cell * 5, NEKO_BOARD.cx, 54, drawNekoStretch);
       add(PRAISE.y1, PRAISE.cx, 56, drawPraise);
+      add(HUSH.y1, HUSH.cx, 56, drawHush);
       add(FABLE.y1, FABLE.cx, 60, drawFable);
       add(chick.y, chick.x, 10, drawChick);
       add(sleepyFrog.y + 1, sleepyFrog.x, 12, drawSleepyFrog);
@@ -1859,6 +1902,10 @@ window.BuyukkolEngine = class {
       if (visX(PRAISE.cx, 120)) {
         glow(PRAISE.cx, 114, 52 + (praise.pulse > 0 ? 12 : 0), '255,158,181', 0.22 + (praise.pulse > 0 ? 0.12 : 0));
       }
+      if (visX(HUSH.cx, 120)) {
+        glow(HUSH.cx + 22, 110, 20, '244,185,66', 0.34);
+        glow(HUSH.cx, 114, 50 + (hush.pulse > 0 ? 12 : 0), '216,183,122', 0.2 + (hush.pulse > 0 ? 0.12 : 0));
+      }
       if (visX(FABLE.cx, 120)) {
         glow(FABLE.cx + 16, 112, 24, '255,220,130', 0.3);
         glow(FABLE.cx, 106, 48 + (fable.pulse > 0 ? 14 : 0), '234,199,139', 0.2 + (fable.pulse > 0 ? 0.14 : 0));
@@ -1898,13 +1945,13 @@ window.BuyukkolEngine = class {
         const near = (z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); };
         audio.setMix([
           near(ZONES[1]),
-          Math.max(near(ZONES[3]), near(ZONES[2]) * 0.6),
+          Math.max(near(ZONES[4]), near(ZONES[2]) * 0.6, near(ZONES[3]) * 0.5),
+          0,
+          near(ZONES[8]),
           0,
           near(ZONES[7]),
-          0,
-          near(ZONES[6]),
-          near(ZONES[4]),
-          near(ZONES[5])
+          near(ZONES[5]),
+          near(ZONES[6])
         ]);
       }
       oddFrame = !oddFrame;
@@ -1978,18 +2025,20 @@ window.BuyukkolEngine = class {
       } else if (z === 2) {
         flipPraise(true);
       } else if (z === 3) {
-        neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten]).forEach((c) => parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: (fx() - 0.5) * 6, vy: -7, life: 1.4, max: 1.4 }));
+        flipHush(true);
       } else if (z === 4) {
+        neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten]).forEach((c) => parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: (fx() - 0.5) * 6, vy: -7, life: 1.4, max: 1.4 }));
+      } else if (z === 5) {
         if (jar.clearT <= 0 && jar.balls.length < 13) { addFriend(JAR.cx + (fx() - 0.5) * 16, JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
         for (let i = 0; i < 8; i++) parts.push({ k: 'spark', x: JAR.cx + (fx() - 0.5) * 20, y: JAR.top + 10, vx: (fx() - 0.5) * 18, vy: -12 - fx() * 10, life: 1.0, max: 1.0 });
-      } else if (z === 5) {
-        advanceNekoBoard(true);
       } else if (z === 6) {
+        advanceNekoBoard(true);
+      } else if (z === 7) {
         flipBarnCmd(true);
         detail = barn.cmd === 'up' ? 'UP' : 'OOPS';
-      } else if (z === 7) {
-        for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: 552 + (fx() - 0.5) * 40, y: 120, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 });
       } else if (z === 8) {
+        for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: 552 + (fx() - 0.5) * 40, y: 120, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 });
+      } else if (z === 9) {
         for (let i = 0; i < 4; i++) parts.push({ k: 'letter', x: 1694 + i * 3, y: 126, vx: fx() * 10 - 5, vy: -12 - fx() * 8, life: 1.6, max: 1.6 });
       }
       if (audio && audio.playSfx) audio.playSfx(z);
@@ -2015,16 +2064,17 @@ window.BuyukkolEngine = class {
         const wx = vx + tg.d, wy = (cy0 - rect.top) / S - OY - tg.dy;
         begun = true; if (!stay) walkTo(vx);
         let hitZone = -1, hitDetail = null;
-        if (wx > 1686 && wx < 1704 && wy > 124 && wy < 146) { hitZone = 8; for (let i = 0; i < 3; i++) parts.push({ k: 'letter', x: 1694 + i * 3, y: 126, vx: fx() * 10 - 5, vy: -12 - fx() * 8, life: 1.6, max: 1.6 }); }
+        if (wx > 1686 && wx < 1704 && wy > 124 && wy < 146) { hitZone = 9; for (let i = 0; i < 3; i++) parts.push({ k: 'letter', x: 1694 + i * 3, y: 126, vx: fx() * 10 - 5, vy: -12 - fx() * 8, life: 1.6, max: 1.6 }); }
         if (wx > 80 && wx < 106 && wy > 104 && wy < 128) { hitZone = 0; parts.push({ k: 'heart', x: 92, y: 98, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
         if (Math.hypot(wx - camp.fx, wy - camp.fy) < 14) { hitZone = 1; for (let i = 0; i < 24; i++) parts.push({ k: 'spark', x: camp.fx, y: camp.fy - 6, vx: fx() * 30 - 15, vy: -20 - fx() * 25, g: 30, life: 1.2, max: 1.2 }); }
         if (wx > PRAISE.x0 - 6 && wx < PRAISE.x1 + 16 && wy > PRAISE.y0 - 8 && wy < PRAISE.y1 + 6) { hitZone = 2; flipPraise(true); }
+        if (wx > HUSH.x0 - 6 && wx < HUSH.x1 + 8 && wy > HUSH.y0 - 8 && wy < HUSH.y1 + 6) { hitZone = 3; flipHush(true); }
         const cats = neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten, fox, rabbit, { x: owl.x, y: owl.y - 4 }]);
-        for (const c of cats) if (Math.hypot(wx - c.x, wy - (c.y - 5)) < 9) { if (hitZone < 0) hitZone = 3; parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
-        if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) { hitZone = 7; for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 }); }
-        if (wx > BARN.x0 - 4 && wx < BARN.x1 + 4 && wy > 80 && wy < BARN.y1 + 6) { hitZone = 6; flipBarnCmd(true); hitDetail = barn.cmd === 'up' ? 'UP' : 'OOPS'; }
-        if (wx > JAR.x0 - 4 && wx < JAR.x1 + 4 && wy > JAR.top - 20 && wy < JAR.base + 2 && jar.clearT <= 0 && jar.balls.length < 13) { hitZone = 4; addFriend(clamp(wx, JAR.x0 + 4, JAR.x1 - 4), JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
-        if (wx > NEKO_BOARD.x0 - 8 && wx < NEKO_BOARD.x0 + NEKO_BOARD.cell * 5 + 8 && wy > NEKO_BOARD.y0 - 8 && wy < NEKO_BOARD.y0 + NEKO_BOARD.cell * 5 + 8) { hitZone = 5; advanceNekoBoard(true); }
+        for (const c of cats) if (Math.hypot(wx - c.x, wy - (c.y - 5)) < 9) { if (hitZone < 0) hitZone = 4; parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
+        if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) { hitZone = 8; for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 }); }
+        if (wx > BARN.x0 - 4 && wx < BARN.x1 + 4 && wy > 80 && wy < BARN.y1 + 6) { hitZone = 7; flipBarnCmd(true); hitDetail = barn.cmd === 'up' ? 'UP' : 'OOPS'; }
+        if (wx > JAR.x0 - 4 && wx < JAR.x1 + 4 && wy > JAR.top - 20 && wy < JAR.base + 2 && jar.clearT <= 0 && jar.balls.length < 13) { hitZone = 5; addFriend(clamp(wx, JAR.x0 + 4, JAR.x1 - 4), JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
+        if (wx > NEKO_BOARD.x0 - 8 && wx < NEKO_BOARD.x0 + NEKO_BOARD.cell * 5 + 8 && wy > NEKO_BOARD.y0 - 8 && wy < NEKO_BOARD.y0 + NEKO_BOARD.cell * 5 + 8) { hitZone = 6; advanceNekoBoard(true); }
         for (const f of [chick, sleepyFrog]) if (Math.hypot(wx - f.x, wy - (f.y - 6)) < 9) parts.push({ k: 'heart', x: f.x, y: f.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         for (const a of barn.animals) if (Math.hypot(wx - a.x, wy - (a.y - 6)) < 9) parts.push({ k: 'heart', x: a.x, y: a.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         if (hitZone >= 0) {
