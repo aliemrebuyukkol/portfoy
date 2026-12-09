@@ -122,6 +122,31 @@ window.BuyukkolEngine = class {
         else if (!s && wantedOn && ac.state === 'suspended') ac.resume().catch(() => {});
       },
       setMix: (m) => { mix = m; apply(); },
+      playSfx: (z) => {
+        if (!ac || !wantedOn) return;
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        const now = ac.currentTime;
+        if (z === 1) {
+          for (let i = 0; i < 4; i++) burst(B.pop, now + i * 0.04, 'highpass', 1800 + i * 400, 0.35, 0.04);
+          tone(master, now, 'triangle', 440, 660, 0.14, 0.22);
+        } else if (z === 2) {
+          tone(master, now, 'sine', 587.33, 0, 0.16, 0.18);
+          tone(master, now + 0.08, 'sine', 880, 0, 0.16, 0.26);
+        } else if (z === 4) {
+          tone(master, now, 'sine', 330, 523.25, 0.2, 0.16);
+          tone(master, now + 0.1, 'triangle', 659.25, 0, 0.14, 0.22);
+        } else if (z === 5) {
+          tone(master, now, 'triangle', 523.25, 783.99, 0.18, 0.16);
+          tone(master, now + 0.09, 'sine', 1046.5, 0, 0.12, 0.24);
+        } else if (z === 6) {
+          tone(master, now, 'triangle', 440, 659.25, 0.2, 0.14);
+        } else if (z === 7) {
+          tone(master, now, 'sine', 160, 55, 0.35, 0.2);
+          tone(master, now + 0.08, 'triangle', 659.25, 880, 0.15, 0.18);
+        } else {
+          tone(master, now, 'sine', 523.25, 659.25, 0.14, 0.2);
+        }
+      },
       stop: () => { wantedOn = false; clearInterval(timer); if (ac && ac.state !== 'closed') ac.close().catch(() => {}); ac = null; }
     };
   }
@@ -132,7 +157,7 @@ window.BuyukkolEngine = class {
     const wrapOf = () => cv.parentElement || cv;
     const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduce = !!(mq && mq.matches);
-    const TAU = Math.PI * 2, WH = 180, WW = 2660, HZ = 74;
+    const TAU = Math.PI * 2, WH = 180, WW = 2960, HZ = 74;
     let S = 4, VW = 320, VH = 180, OY = 0;
     let t = 0, lastT = 0, raf = 0, alive = true, visible = true, tickAcc = 1, mixAcc = 0;
     let camX = 0, camShift = 0, sky = null, hills = null, bg = null, stars = [];
@@ -162,23 +187,27 @@ window.BuyukkolEngine = class {
     };
 
     // Dünya sabit koordinatlarda çizilir; yürüyüş sırası ise parçaları yeniden dizer:
-    // kulübe+Cozy Camp | Muchineko | Tombul Kavanoz | Up or Oops | Suçüstü+Hoşgeldiniz+Pati Kulaç | posta kutusu.
+    // Kulübe+Cozy Camp | Canım Kendim | Muchineko | Tombul Kavanoz+NekoStretch | Up or Oops | Suçüstü | Posta Kutusu.
     // Her parça dikeyde kaydırılır ki yol eklerde kesintisiz birleşsin.
-    const C1 = 420, C2 = 1300, C3 = 1600, C4 = 1760, C5 = 2060, SL = C3 - C2, UL = C5 - C4, TL = WW - C5;
-    const dy1 = pathY(C1) - pathY(C2);
-    const dyT = pathY(C3) + dy1 - pathY(C5);
-    const dy2 = pathY(WW) + dyT - pathY(C4);
-    const dy3 = pathY(C5) + dy2 - pathY(C1);
-    const dy4 = pathY(C2) + dy3 - pathY(C3);
-    const V2 = C1 + SL, V3 = V2 + TL, V4 = V3 + UL, V5 = V4 + (C2 - C1);
-    const SEGS = [
-      { v0: 0, v1: C1, d: 0, dy: 0 },
-      { v0: C1, v1: V2, d: C2 - C1, dy: dy1 },
-      { v0: V2, v1: V3, d: C5 - V2, dy: dyT },
-      { v0: V3, v1: V4, d: C4 - V3, dy: dy2 },
-      { v0: V4, v1: V5, d: C1 - V4, dy: dy3 },
-      { v0: V5, v1: WW, d: C3 - V5, dy: dy4 }
+    const RAW_SEGS = [
+      [0, 420],
+      [2660, 2960],
+      [1300, 1600],
+      [2060, 2660],
+      [1760, 2060],
+      [420, 710],
+      [1600, 1760]
     ];
+    const SEGS = [];
+    let _vPos = 0, _prevEndY = pathY(0);
+    for (let si = 0; si < RAW_SEGS.length; si++) {
+      const w0 = RAW_SEGS[si][0], w1 = RAW_SEGS[si][1];
+      const dy = si === 0 ? 0 : (_prevEndY - pathY(w0));
+      SEGS.push({ v0: _vPos, v1: _vPos + (w1 - w0), d: w0 - _vPos, dy: dy });
+      _prevEndY = pathY(w1) + dy;
+      _vPos += (w1 - w0);
+    }
+    const VIS_W = _vPos;
     const segAt = (v) => SEGS.find((g) => v < g.v1) || SEGS[SEGS.length - 1];
     const toWorld = (v) => v + segAt(v).d;
     const toVis = (w) => { const g = SEGS.find((q) => w >= q.v0 + q.d && w < q.v1 + q.d) || SEGS[0]; return { x: w - g.d, dy: g.dy }; };
@@ -186,13 +215,12 @@ window.BuyukkolEngine = class {
     const ZONES = [
       zoneAt(96, 112, 86, 100),
       zoneAt(246, 216, 226, 121),
+      zoneAt(2810, 2776, 2810, 86),
       zoneAt(1450, 1420, 1416, 127),
       zoneAt(2210, 2180, 2210, 82),
       zoneAt(2510, 2472, 2510, 82),
       zoneAt(1910, 1882, 1910, 80),
       zoneAt(552, 522, 552, 97),
-      zoneAt(860, 838, 852, 116),
-      zoneAt(1146, 1116, 1084, 74),
       zoneAt(1695, 1676, 1695, 119)
     ];
     let begun = false, stillT = 0, oddFrame = false;
@@ -364,6 +392,8 @@ window.BuyukkolEngine = class {
         if (x > 1830 && x < 1990) continue;
         if (x > 2150 && x < 2280) continue;
         if (x > 2430 && x < 2590) continue;
+        if (x > 2730 && x < 2890) continue;
+        if (x > 3030 && x < 3190) continue;
         trees.push(r < 0.35 ? makePine(x, y, sc, 0.22) : makeLeafy(x, y, sc, r < 0.55 ? 'birch' : 'oak', 0.22));
       }
       trees.push(makePine(305, 118, 0.95, 0));
@@ -391,6 +421,10 @@ window.BuyukkolEngine = class {
       trees.push(makeLeafy(2432, 150, 0.95, 'bush', 0));
       trees.push(makeLeafy(2588, 150, 0.95, 'bush', 0));
       trees.push(makeLeafy(2642, 198, 1.35, 'oak', 0));
+      trees.push(makeLeafy(2718, 120, 1.0, 'blossom', 0));
+      trees.push(makeLeafy(2902, 120, 0.95, 'birch', 0));
+      trees.push(makeLeafy(2734, 150, 0.95, 'bush', 0));
+      trees.push(makeLeafy(2888, 150, 0.95, 'bush', 0));
       [[150, 146, 1.0], [688, 150, 1.1], [1304, 150, 1.0], [1600, 150, 1.0], [372, 150, 0.9], [1746, 152, 1.0], [1822, 148, 0.95], [1998, 148, 0.95]].forEach((b) => trees.push(makeLeafy(b[0], b[1], b[2], 'bush', 0)));
       trees.push(makeLeafy(410, 198, 1.45, 'oak', 0));
       trees.push(makePine(700, 194, 1.3, 0));
@@ -398,11 +432,11 @@ window.BuyukkolEngine = class {
       trees.push(makePine(20, 194, 1.25, 0));
       trees.push(makeLeafy(1618, 198, 1.4, 'oak', 0));
       // Kesim noktasının üstüne düşen ağaç ikiye bölünmesin: dünyadan çıkar, ek yerini çerçeve ağaçları örter.
-      const cuts = [C1, C2, C3, C4, C5];
+      const cuts = [420, 710, 1300, 1600, 1760, 2060, 2660];
       trees = trees.filter((it) => { const w = (it.R || it.Ht * 0.3) + 2; return cuts.every((c) => Math.abs(it.cx - c) > w); });
-      seamTrees = [C1, V2, V3, V4, V5].flatMap((v) => [makeLeafy(v - 4, 150, 1.0, 'bush', 0), makeLeafy(v + 2, 198, 1.45, 'oak', 0)]);
+      seamTrees = SEGS.slice(1).flatMap((g) => [makeLeafy(g.v0 - 4, 150, 1.0, 'bush', 0), makeLeafy(g.v0 + 2, 198, 1.45, 'oak', 0)]);
       tufts = [];
-      for (let i = 0; i < 300; i++) {
+      for (let i = 0; i < 360; i++) {
         const x = rand() * WW, y = HZ + 12 + rand() * (WH - HZ - 12);
         if (Math.abs(y - pathY(x)) < 7) continue;
         if (((x - 1146) / 80) ** 2 + ((y - 122) / 23) ** 2 < 1) continue;
@@ -410,6 +444,8 @@ window.BuyukkolEngine = class {
         if (x > 1846 && x < 1974 && y > 106 && y < 146) continue;
         if (x > 2160 && x < 2264 && y > 104 && y < 148) continue;
         if (x > 2450 && x < 2570 && y > 96 && y < 148) continue;
+        if (x > 2760 && x < 2860 && y > 100 && y < 148) continue;
+        if (x > 3060 && x < 3160 && y > 100 && y < 148) continue;
         if (((x - 246) / 50) ** 2 + ((y - 136) / 15) ** 2 < 1) continue;
         if (x > 72 && x < 112 && y > 110 && y < 132) continue;
         if (x > 1652 && x < 1716 && y > 126 && y < 150) continue;
@@ -549,7 +585,7 @@ window.BuyukkolEngine = class {
 
     /* ---------- oyuncu ---------- */
     const player = { x: 44, dir: 1, target: 44, hold: 0, walkT: 0, moving: false, v: 0, trip: 0, fk: 1 };
-    const walkTo = (x) => { player.hold = 0; player.target = clamp(x, 16, WW - 16); player.trip = Math.abs(player.target - player.x); };
+    const walkTo = (x) => { player.hold = 0; player.target = clamp(x, 16, VIS_W - 16); player.trip = Math.abs(player.target - player.x); };
 
     /* ---------- Kulübe (Hakkımda) ve posta kutusu (İletişim) ---------- */
     const home = { smokeT: 0 };
@@ -1338,6 +1374,89 @@ window.BuyukkolEngine = class {
     };
     const pickTarget = (p) => ({ x: clamp(p.x + (fx() < 0.5 ? -1 : 1) * (10 + fx() * 24), 468, 638), y: clamp(p.y + (fx() - 0.5) * 22, 112, 160) });
 
+    /* ---------- Canım Kendim: pastel retro kendini övme penceresi ---------- */
+    const PRAISE = { cx: 2810, x0: 2786, x1: 2834, y0: 96, y1: 138 };
+    const PRAISE_PAL = [
+      { bg: '#FFF4E8', bar: '#FF9EB5', acc: '#F6B26B' },
+      { bg: '#F2FAFF', bar: '#7FD0EE', acc: '#FFB7CE' },
+      { bg: '#FFFBEB', bar: '#F4B942', acc: '#8BD86A' },
+      { bg: '#F3FFF2', bar: '#8BD86A', acc: '#FF9EB5' }
+    ];
+    const praise = { idx: 0, pulse: 0, timer: 4.5 };
+    const flipPraise = (user) => {
+      praise.idx = (praise.idx + 1) % PRAISE_PAL.length;
+      praise.pulse = 1;
+      praise.timer = 5.5;
+      const n = user ? 10 : 3;
+      for (let i = 0; i < n; i++) {
+        parts.push({ k: i % 2 ? 'heart' : 'spark', x: PRAISE.cx + (fx() - 0.5) * 34, y: 108 + (fx() - 0.5) * 14, vx: (fx() - 0.5) * 16, vy: -12 - fx() * 14, life: 1.3, max: 1.3 });
+      }
+    };
+    const drawPraise = () => {
+      const cx = PRAISE.cx, pal = PRAISE_PAL[praise.idx];
+      const lift = Math.round(Math.sin(praise.pulse * Math.PI) * 5 + Math.sin(t * 2.2) * 1);
+      // Ahşap ayaklar ve gölge
+      ctx.fillStyle = 'rgba(10,14,26,0.34)'; ctx.fillRect(cx - 24, 138, 48, 4);
+      R(cx - 16, 128, 3, 12, '#6A4730'); R(cx + 13, 128, 3, 12, '#6A4730');
+      R(cx - 18, 132, 36, 2, '#4E3220');
+      // Retro pencere kartı
+      const wy = 98 - lift;
+      R(cx - 22, wy, 44, 30, '#2C2233');
+      R(cx - 21, wy + 1, 42, 28, pal.bg);
+      R(cx - 21, wy + 1, 42, 6, pal.bar);
+      R(cx - 18, wy + 3, 2, 2, '#FFFFFF'); R(cx - 14, wy + 3, 2, 2, '#FFFFFF');
+      R(cx + 14, wy + 3, 4, 2, '#2C2233');
+      // Kart içi el çizimi satırlar ve kalp
+      R(cx - 14, wy + 12, 28, 2, '#3B2B3F');
+      R(cx - 10, wy + 16, 20, 2, pal.bar);
+      R(cx - 12, wy + 20, 24, 2, '#6E5B74');
+      R(cx - 2, wy + 24, 4, 2, pal.acc);
+      // Yanındaki küçük saat/widget taşı
+      R(cx + 26, 124, 12, 14, '#242A3D');
+      R(cx + 28, 126, 8, 10, pal.bar);
+      R(cx + 30, 129, 4, 2, '#FFF');
+    };
+
+    /* ---------- Fablefield: antik taş masa ve d20 kader zarı ---------- */
+    const FABLE = { cx: 3110, x0: 3082, x1: 3138, y0: 96, y1: 140 };
+    const fable = { val: 20, spin: 0, pulse: 0, rolls: 0 };
+    const rollFableDie = (user) => {
+      fable.rolls++;
+      fable.spin = 1;
+      fable.pulse = 1;
+      fable.val = (fable.rolls % 3 === 0) ? 20 : (1 + Math.floor(fx() * 20));
+      const n = user ? 16 : 5;
+      for (let i = 0; i < n; i++) {
+        parts.push({ k: 'spark', x: FABLE.cx + (fx() - 0.5) * 20, y: 108 + (fx() - 0.5) * 10, vx: (fx() - 0.5) * 24, vy: -14 - fx() * 18, g: 24, life: 1.1, max: 1.1 });
+      }
+      return fable.val;
+    };
+    const drawFable = () => {
+      const cx = FABLE.cx;
+      ctx.fillStyle = 'rgba(8,14,18,0.38)'; ctx.fillRect(cx - 28, 139, 56, 4);
+      // Yosunlu taş masa
+      R(cx - 22, 126, 6, 14, '#44534B'); R(cx + 16, 126, 6, 14, '#44534B');
+      R(cx - 26, 120, 52, 8, '#586A5E'); R(cx - 25, 120, 50, 2, '#7E9481');
+      // Açık parşömen harita
+      R(cx - 18, 118, 22, 5, '#E9D9B8'); R(cx - 15, 119, 14, 1, '#7D6445'); R(cx - 12, 121, 9, 1, '#9E5346');
+      // Fener mumu
+      R(cx + 14, 113, 4, 7, '#F3ECDD');
+      const fl = Math.round(Math.sin(t * 11) * 1);
+      R(cx + 15, 109 + fl, 2, 4 - fl, '#FFE38A');
+      // Havada süzülen altın d20 zarı
+      const bob = Math.round(Math.sin(t * 2.8) * 2 + Math.sin(fable.pulse * Math.PI) * 8);
+      const dy = 104 - bob;
+      const col = fable.val === 20 ? '#FFE694' : '#EAC78B';
+      R(cx - 4, dy - 7, 8, 2, col);
+      R(cx - 7, dy - 5, 14, 4, col);
+      R(cx - 8, dy - 1, 16, 4, '#D1A661');
+      R(cx - 6, dy + 3, 12, 3, '#B58946');
+      R(cx - 3, dy + 6, 6, 2, '#8F6A32');
+      // İç parıltı çizgisi
+      R(cx - 3, dy - 3, 6, 2, '#FFF6D6');
+      R(cx - 1, dy - 1, 2, 3, '#211C13');
+    };
+
     /* ---------- parçacıklar ---------- */
     const drawParts = () => {
       for (const q of parts) {
@@ -1412,7 +1531,7 @@ window.BuyukkolEngine = class {
       }
       // oyuncu
       // Yürüyüş: ivmelenerek hızlanır, hedefe yaklaşınca yumuşakça yavaşlar. Işınlanma yok.
-      if (player.hold) { player.target = clamp(player.x + player.hold * 40, 16, WW - 16); player.trip = 0; }
+      if (player.hold) { player.target = clamp(player.x + player.hold * 40, 16, VIS_W - 16); player.trip = 0; }
       const dx = player.target - player.x, dist = Math.abs(dx);
       if (dist > 0.5) {
         const dirNow = dx > 0 ? 1 : -1;
@@ -1435,7 +1554,7 @@ window.BuyukkolEngine = class {
       const side = cardEl && cardEl.offsetWidth && cardEl.offsetTop > chr * 0.3 && cardEl.offsetWidth < cwr * 0.55;
       const shT = side ? (cardEl.offsetLeft + cardEl.offsetWidth) / (2 * S) : 0;
       camShift += (shT - camShift) * Math.min(1, dt * 3);
-      const camT = clamp(focus - VW * 0.5 - camShift, -camShift, Math.max(0, WW - VW));
+      const camT = clamp(focus - VW * 0.5 - camShift, -camShift, Math.max(0, VIS_W - VW));
       camX += (camT - camX) * Math.min(1, dt * 2.6);
 
       // kulübe bacası
@@ -1460,7 +1579,7 @@ window.BuyukkolEngine = class {
       owl.look = Math.sin(t * 0.35) > 0 ? 1 : 0;
       if (celebT > 0) {
         celebT -= dt;
-        if (fx() < dt * 8) parts.push({ k: 'shoot', x: toWorld(clamp(camX + VW * (0.35 + fx() * 0.75), 0, WW - 1)), y: 2 + fx() * 30, vx: -60 - fx() * 40, vy: 22 + fx() * 12, life: 1.1, max: 1.1 });
+        if (fx() < dt * 8) parts.push({ k: 'shoot', x: toWorld(clamp(camX + VW * (0.35 + fx() * 0.75), 0, VIS_W - 1)), y: 2 + fx() * 30, vx: -60 - fx() * 40, vy: 22 + fx() * 12, life: 1.1, max: 1.1 });
       }
       if (cayci.mode === 'go') {
         const ddx = cayci.target - cayci.x;
@@ -1580,6 +1699,11 @@ window.BuyukkolEngine = class {
         }
       }
       extraG = extraG.filter((q) => q.x0 + (t - q.t0) * q.v < WW + 200);
+      if (praise.pulse > 0) praise.pulse = Math.max(0, praise.pulse - dt * 1.4);
+      praise.timer -= dt;
+      if (praise.timer <= 0) flipPraise(false);
+      if (fable.pulse > 0) fable.pulse = Math.max(0, fable.pulse - dt * 1.3);
+      if (fable.spin > 0) fable.spin = Math.max(0, fable.spin - dt * 1.8);
       stepParts(dt);
     };
 
@@ -1673,6 +1797,8 @@ window.BuyukkolEngine = class {
       barn.animals.forEach((a) => add(a.y, a.x, 14, () => drawBarnAnimal(a)));
       add(JAR.base, JAR.cx, 50, drawJar);
       add(NEKO_BOARD.y0 + NEKO_BOARD.cell * 5, NEKO_BOARD.cx, 54, drawNekoStretch);
+      add(PRAISE.y1, PRAISE.cx, 56, drawPraise);
+      add(FABLE.y1, FABLE.cx, 60, drawFable);
       add(chick.y, chick.x, 10, drawChick);
       add(sleepyFrog.y + 1, sleepyFrog.x, 12, drawSleepyFrog);
       swim.forEach((s) => { const p = swimPos(s); add(p.y, p.x, 10, () => drawSwimmer(s)); });
@@ -1730,6 +1856,13 @@ window.BuyukkolEngine = class {
       if (visX(NEKO_BOARD.cx, 120)) {
         glow(NEKO_BOARD.cx, 116, 48 + (nekoBoard.pulse > 0 ? 10 : 0), '255,226,110', 0.18 + (nekoBoard.pulse > 0 ? 0.1 : 0));
       }
+      if (visX(PRAISE.cx, 120)) {
+        glow(PRAISE.cx, 114, 52 + (praise.pulse > 0 ? 12 : 0), '255,158,181', 0.22 + (praise.pulse > 0 ? 0.12 : 0));
+      }
+      if (visX(FABLE.cx, 120)) {
+        glow(FABLE.cx + 16, 112, 24, '255,220,130', 0.3);
+        glow(FABLE.cx, 106, 48 + (fable.pulse > 0 ? 14 : 0), '234,199,139', 0.2 + (fable.pulse > 0 ? 0.14 : 0));
+      }
       glow(1146, 122, 84, '80,170,230', 0.1);
       if (visX(850, 120)) {
         glow(852, 118, 64, '255,180,100', 0.17);
@@ -1762,7 +1895,17 @@ window.BuyukkolEngine = class {
       mixAcc += dt;
       if (mixAcc > 0.25) {
         mixAcc = 0;
-        audio.setMix([ZONES[1], ZONES[2], ZONES[8], ZONES[6], ZONES[7], ZONES[5], ZONES[3], ZONES[4]].map((z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); }));
+        const near = (z) => { const m = clamp(1 - Math.abs(player.x - z.cx) / 210, 0, 1); return m * m * (3 - 2 * m); };
+        audio.setMix([
+          near(ZONES[1]),
+          Math.max(near(ZONES[3]), near(ZONES[2]) * 0.6),
+          0,
+          near(ZONES[7]),
+          0,
+          near(ZONES[6]),
+          near(ZONES[4]),
+          near(ZONES[5])
+        ]);
       }
       oddFrame = !oddFrame;
       if (!coarse || oddFrame) draw();
@@ -1804,7 +1947,7 @@ window.BuyukkolEngine = class {
       cv.style.width = (VW * S) + 'px'; cv.style.height = (VH * S) + 'px';
       ctx.imageSmoothingEnabled = false;
       sky = buildSky(); hills = buildHills();
-      camX = clamp(player.x - VW * 0.5, 0, Math.max(0, WW - VW));
+      camX = clamp(player.x - VW * 0.5, 0, Math.max(0, VIS_W - VW));
       if (!raf) { updatePoses(); draw(); }
       start();
     };
@@ -1824,38 +1967,70 @@ window.BuyukkolEngine = class {
     document.addEventListener('visibilitychange', onVis);
     layout();
 
+    const triggerZoneInteract = (zi) => {
+      const z = clamp(typeof zi === 'number' ? zi : zoneNow, 0, ZONES.length - 1);
+      begun = true;
+      let detail = null;
+      if (z === 0) {
+        for (let i = 0; i < 4; i++) parts.push({ k: 'heart', x: 92 + (fx() - 0.5) * 14, y: 98, vx: (fx() - 0.5) * 8, vy: -8 - fx() * 6, life: 1.4, max: 1.4 });
+      } else if (z === 1) {
+        for (let i = 0; i < 24; i++) parts.push({ k: 'spark', x: camp.fx, y: camp.fy - 6, vx: fx() * 30 - 15, vy: -20 - fx() * 25, g: 30, life: 1.2, max: 1.2 });
+      } else if (z === 2) {
+        flipPraise(true);
+      } else if (z === 3) {
+        neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten]).forEach((c) => parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: (fx() - 0.5) * 6, vy: -7, life: 1.4, max: 1.4 }));
+      } else if (z === 4) {
+        if (jar.clearT <= 0 && jar.balls.length < 13) { addFriend(JAR.cx + (fx() - 0.5) * 16, JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
+        for (let i = 0; i < 8; i++) parts.push({ k: 'spark', x: JAR.cx + (fx() - 0.5) * 20, y: JAR.top + 10, vx: (fx() - 0.5) * 18, vy: -12 - fx() * 10, life: 1.0, max: 1.0 });
+      } else if (z === 5) {
+        advanceNekoBoard(true);
+      } else if (z === 6) {
+        flipBarnCmd(true);
+        detail = barn.cmd === 'up' ? 'UP' : 'OOPS';
+      } else if (z === 7) {
+        for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: 552 + (fx() - 0.5) * 40, y: 120, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 });
+      } else if (z === 8) {
+        for (let i = 0; i < 4; i++) parts.push({ k: 'letter', x: 1694 + i * 3, y: 126, vx: fx() * 10 - 5, vy: -12 - fx() * 8, life: 1.6, max: 1.6 });
+      }
+      if (audio && audio.playSfx) audio.playSfx(z);
+      if (windOn) extraG.push({ t0: t, x0: toWorld(ZONES[z].cx) - 40, v: 75, k: 0.9, w: 45 });
+      if (hooks.onInteract) hooks.onInteract(z, detail);
+      start();
+      return detail;
+    };
+
     return {
       begin: () => { begun = true; walkTo(ZONES[0].stop); start(); },
       jump: (i) => {
         const z = ZONES[clamp(i, 0, ZONES.length - 1)];
         begun = true; player.x = z.stop; player.target = z.stop; player.v = 0; player.fk = 1; player.dir = 1;
-        camX = clamp(z.stop + (z.cx - z.stop) * clamp(0.75 - VW / 1200, 0.3, 0.7) - VW * 0.5, 0, Math.max(0, WW - VW));
+        camX = clamp(z.stop + (z.cx - z.stop) * clamp(0.75 - VW / 1200, 0.3, 0.7) - VW * 0.5, 0, Math.max(0, VIS_W - VW));
         start();
       },
       go: (i) => { begun = true; walkTo(ZONES[clamp(i, 0, ZONES.length - 1)].stop); start(); },
+      interact: (i) => triggerZoneInteract(i),
       hold: (d) => { if (d) begun = true; player.hold = d; if (!d) player.target = player.x; },
       tap: (cx0, cy0, rect, stay) => {
         const vx = camX + (cx0 - rect.left) / S, tg = segAt(vx);
         const wx = vx + tg.d, wy = (cy0 - rect.top) / S - OY - tg.dy;
         begun = true; if (!stay) walkTo(vx);
-        if (wx > 1686 && wx < 1704 && wy > 124 && wy < 146) for (let i = 0; i < 3; i++) parts.push({ k: 'letter', x: 1694 + i * 3, y: 126, vx: fx() * 10 - 5, vy: -12 - fx() * 8, life: 1.6, max: 1.6 });
-        if (wx > 80 && wx < 106 && wy > 104 && wy < 128) parts.push({ k: 'heart', x: 92, y: 98, vx: 0, vy: -6, life: 1.4, max: 1.4 });
-        if (Math.hypot(wx - camp.fx, wy - camp.fy) < 14) for (let i = 0; i < 24; i++) parts.push({ k: 'spark', x: camp.fx, y: camp.fy - 6, vx: fx() * 30 - 15, vy: -20 - fx() * 25, g: 30, life: 1.2, max: 1.2 });
-        if (wx > 898 && wx < 914 && wy > 106 && wy < 124) { kahve.burst = 0.6; newFrame(); }
-        if (wx > 803 && wx < 815 && wy > 108 && wy < 126) for (let i = 0; i < 10; i++) parts.push({ k: 'steam', x: 808, y: 110, vx: fx() * 10 - 5, vy: -10 - fx() * 8, life: 1.2, max: 1.2 });
-        for (const p of sitters.concat([cayci])) if (Math.hypot(wx - p.x, wy - (p.y - 6)) < 7) parts.push({ k: 'heart', x: p.x, y: p.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
-        const cats = neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten, dockCat, guard, fox, rabbit, { x: owl.x, y: owl.y - 4 }]);
-        for (const c of cats) if (Math.hypot(wx - c.x, wy - (c.y - 5)) < 9) parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: 0, vy: -6, life: 1.4, max: 1.4 });
-        if (((wx - POND.cx) / POND.rx) ** 2 + ((wy - POND.cy) / POND.ry) ** 2 < 1) {
-          parts.push({ k: 'ripple', x: wx, y: wy, r: 1, life: 1.6, max: 1.6 });
-          for (let i = 0; i < 8; i++) parts.push({ k: 'dot', c: '#BFE6F5', x: wx, y: wy, vx: fx() * 16 - 8, vy: -14 - fx() * 10, g: 50, life: 0.6, max: 0.6 });
-        }
-        if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 });
-        if (wx > BARN.x0 - 4 && wx < BARN.x1 + 4 && wy > 80 && wy < BARN.y1 + 6) flipBarnCmd(true);
-        if (wx > JAR.x0 - 4 && wx < JAR.x1 + 4 && wy > JAR.top - 20 && wy < JAR.base + 2 && jar.clearT <= 0 && jar.balls.length < 13) { addFriend(clamp(wx, JAR.x0 + 4, JAR.x1 - 4), JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
-        if (wx > NEKO_BOARD.x0 - 8 && wx < NEKO_BOARD.x0 + NEKO_BOARD.cell * 5 + 8 && wy > NEKO_BOARD.y0 - 8 && wy < NEKO_BOARD.y0 + NEKO_BOARD.cell * 5 + 8) { advanceNekoBoard(true); }
+        let hitZone = -1, hitDetail = null;
+        if (wx > 1686 && wx < 1704 && wy > 124 && wy < 146) { hitZone = 8; for (let i = 0; i < 3; i++) parts.push({ k: 'letter', x: 1694 + i * 3, y: 126, vx: fx() * 10 - 5, vy: -12 - fx() * 8, life: 1.6, max: 1.6 }); }
+        if (wx > 80 && wx < 106 && wy > 104 && wy < 128) { hitZone = 0; parts.push({ k: 'heart', x: 92, y: 98, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
+        if (Math.hypot(wx - camp.fx, wy - camp.fy) < 14) { hitZone = 1; for (let i = 0; i < 24; i++) parts.push({ k: 'spark', x: camp.fx, y: camp.fy - 6, vx: fx() * 30 - 15, vy: -20 - fx() * 25, g: 30, life: 1.2, max: 1.2 }); }
+        if (wx > PRAISE.x0 - 6 && wx < PRAISE.x1 + 16 && wy > PRAISE.y0 - 8 && wy < PRAISE.y1 + 6) { hitZone = 2; flipPraise(true); }
+        const cats = neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten, fox, rabbit, { x: owl.x, y: owl.y - 4 }]);
+        for (const c of cats) if (Math.hypot(wx - c.x, wy - (c.y - 5)) < 9) { if (hitZone < 0) hitZone = 3; parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
+        if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) { hitZone = 7; for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 }); }
+        if (wx > BARN.x0 - 4 && wx < BARN.x1 + 4 && wy > 80 && wy < BARN.y1 + 6) { hitZone = 6; flipBarnCmd(true); hitDetail = barn.cmd === 'up' ? 'UP' : 'OOPS'; }
+        if (wx > JAR.x0 - 4 && wx < JAR.x1 + 4 && wy > JAR.top - 20 && wy < JAR.base + 2 && jar.clearT <= 0 && jar.balls.length < 13) { hitZone = 4; addFriend(clamp(wx, JAR.x0 + 4, JAR.x1 - 4), JAR.top + 4, jar.next, 20); jar.next = nextTier(); jar.dropT = Math.max(jar.dropT, 1.2); }
+        if (wx > NEKO_BOARD.x0 - 8 && wx < NEKO_BOARD.x0 + NEKO_BOARD.cell * 5 + 8 && wy > NEKO_BOARD.y0 - 8 && wy < NEKO_BOARD.y0 + NEKO_BOARD.cell * 5 + 8) { hitZone = 5; advanceNekoBoard(true); }
         for (const f of [chick, sleepyFrog]) if (Math.hypot(wx - f.x, wy - (f.y - 6)) < 9) parts.push({ k: 'heart', x: f.x, y: f.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
         for (const a of barn.animals) if (Math.hypot(wx - a.x, wy - (a.y - 6)) < 9) parts.push({ k: 'heart', x: a.x, y: a.y - 16, vx: 0, vy: -6, life: 1.4, max: 1.4 });
+        if (hitZone >= 0) {
+          if (audio && audio.playSfx) audio.playSfx(hitZone);
+          if (hooks.onInteract) hooks.onInteract(hitZone, hitDetail);
+        }
         if (windOn) extraG.push({ t0: t, x0: wx - 40, v: 75, k: 0.9, w: 45 });
         start();
       },
