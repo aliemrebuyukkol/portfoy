@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-itunes-app" content="app-id=6826295096">
-<title>Cozy Camp: Journal &amp; Focus — Ali Emre Büyükkol</title>
-<meta name="description" content="Write a few lines, spark your fire. A cozy journal, focus timer, and floating island camp for iPhone. Free on the App Store.">
+<title>Cozy Camp | Private Journal, Mood Tracker &amp; Focus Timer for iPhone</title>
+<meta name="description" content="Keep a private journal without an account. Track your mood, focus with nature sounds and grow an island camp with each day you write.">
 <link rel="canonical" href="https://buyukkol.com/en/cozycamp.html">
 <link rel="alternate" hreflang="tr" href="https://buyukkol.com/cozycamp.html">
 <link rel="alternate" hreflang="en" href="https://buyukkol.com/en/cozycamp.html">
@@ -32,10 +32,178 @@
 <meta name="twitter:description" content="Write, focus, grow your camp. Free on the App Store for iPhone.">
 <meta name="twitter:image" content="https://buyukkol.com/img/og-cozycamp-en.png">
 <meta name="twitter:image:alt" content="Pixel-art campfire with monk, fox, and floating island; Cozy Camp card with App Store download badge.">
-<meta http-equiv="refresh" content="0; url=https://buyukkol.com/cozycamp.html?lang=en">
-<script>try{localStorage.setItem('buyukkol.lang','en');}catch(e){}const d=new URL('https://buyukkol.com/cozycamp.html?lang=en');d.hash=location.hash;location.replace(d.href);</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23141A30'/%3E%3Crect x='7' y='4' width='2' height='3' fill='%23FFE38A'/%3E%3Crect x='6' y='7' width='4' height='3' fill='%23FFA53A'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%23F0612B'/%3E%3Crect x='4' y='12' width='8' height='2' fill='%236A4630'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root{--accent:#F6B26B}
+.stage{position:relative;height:clamp(300px,64vh,600px);overflow:hidden;overflow:clip;background:#141A30}
+.scene{position:absolute;left:0;bottom:0;image-rendering:pixelated;cursor:pointer;touch-action:pan-y}
+.stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(20,26,48,0),#141A30);pointer-events:none}
+.stage-ui{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:20px;z-index:2;display:flex;gap:8px;align-items:center}
+.pill{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:rgba(14,16,30,.84);color:var(--text);font-family:var(--body);font-weight:500;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:rgba(14,16,30,.96)}
+.hint{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:30px;z-index:2;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:#E4DDEC;text-shadow:0 1px 0 rgba(14,16,30,.9)}
+@media (max-width:420px){.hint{display:none}}
+.intro{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:64px;height:64px;border-radius:14px;background:#1E2442;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;flex:0 0 64px}
+.mark svg{width:40px;height:40px}
+h1{color:var(--accent)}
+.sub{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,24px);color:var(--text);margin-top:4px}
+.store{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 24px;border-radius:8px;background:var(--accent);color:#141A30;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 8px 26px rgba(246,178,107,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .14s ease,background .14s ease,box-shadow .14s ease}
+.store small{display:block;font-size:11px;font-weight:600;letter-spacing:.03em;opacity:.82;line-height:1.1}
+.store span{display:flex;flex-direction:column;line-height:1.15}
+.store:hover{background:#FFC98C;color:#141A30;transform:translateY(-1px);box-shadow:0 12px 32px rgba(246,178,107,.38)}
+.store-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.store-meta{font-size:14px;color:var(--muted)}
+.bar-store{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:4px;background:var(--accent);color:#141A30;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
+.bar-store:hover{background:#FFC98C;color:#141A30}
+@media (max-width:540px){.bar .brand{display:none}}
+.dl-banner{margin-top:28px;padding:24px;border-radius:8px;background:linear-gradient(135deg,rgba(246,178,107,.13),rgba(27,34,64,.96) 58%);border:1px solid rgba(246,178,107,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.dl-banner h3{font-family:var(--display);font-size:clamp(20px,3vw,24px);color:var(--text)}
+.dl-banner p{font-size:15px;color:var(--muted);margin-top:4px;max-width:40ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.feat .card{flex-direction:row;align-items:flex-start;gap:14px;padding:18px}
+.feat .ico{width:36px;height:36px;flex:0 0 36px;margin-top:2px}
+.feat h3{font-size:17px;font-family:var(--pixel);font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.feat p{margin-top:4px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:16px 12px;text-align:center}
+.plan b{display:block;font-family:var(--display);font-size:clamp(18px,3.6vw,24px);margin-top:4px}
+.plan span{font-size:13px;color:var(--muted)}
+.plan.best{border-color:rgba(246,178,107,.55)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 18px}
+.checks li{display:flex;gap:10px;font-size:15px;color:var(--muted)}
+.checks li:before{content:"";flex:0 0 8px;height:8px;margin-top:8px;background:var(--accent)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 12px;margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
+.shot{flex:0 0 clamp(190px,46vw,240px);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.shot img{width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 6px #0E1222,0 0 0 7px var(--line2);background:#BFD9EE}
+.film{margin:0 0 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.film video{width:min(100%,300px);height:auto;aspect-ratio:540/1170;border-radius:26px;background:#2A5E8C;box-shadow:0 0 0 6px #0E1222,0 0 0 7px var(--line2)}
+.film figcaption{font-size:14px;color:var(--muted);text-align:center}
+.shot figcaption{font-size:14px;color:var(--muted);text-align:center}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","@id":"https://buyukkol.com/cozycamp.html#app","name":"Cozy Camp","alternateName":"Cozy Camp: Journal & Focus","url":"https://buyukkol.com/en/cozycamp.html","description":"Keep a private journal without an account. Track your mood, focus with nature sounds and grow an island camp with each day you write.","operatingSystem":"iOS 18.0+","applicationCategory":"LifestyleApplication","author":{"@type":"Person","name":"Ali Emre Büyükkol","url":"https://buyukkol.com/"},"downloadUrl":"https://apps.apple.com/app/id6826295096","sameAs":["https://apps.apple.com/app/id6826295096"],"image":"https://buyukkol.com/img/og-cozycamp-en.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["On-device journal","Mood tracking","Focus timer","Markdown export"]}</script>
+<link rel="alternate" type="text/plain" href="/cozy-camp/llms.txt">
 </head>
 <body>
-<p><a href="https://buyukkol.com/cozycamp.html?lang=en">Cozy Camp: Journal &amp; Focus</a> · <a href="https://apps.apple.com/app/cozy-camp-journal-focus/id6826295096">Download on the App Store</a></p>
+<header class="bar"><div class="wrap"><a class="back" href="/en/">BÜYÜKKOL</a><a class="back" href="/cozycamp.html" hreflang="tr">Türkçe</a></div></header>
+
+<div class="stage" id="stage">
+<canvas class="scene" id="scene" role="img" aria-label="Interactive pixel art campfire with a tent and fireflies"></canvas>
+<span class="hint" aria-hidden="true">TAP THE FIRE</span>
+<div class="stage-ui"><button type="button" class="pill" id="snd" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 7v4h3l4 3.5v-11l-4 3.5h-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path id="snd-w" d="M12.5 6.5l4 5M16.5 6.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="snd-lbl">Hear the fire</span></button></div>
+</div>
+
+<main class="wrap">
+<section class="intro" aria-labelledby="baslik">
+<div class="title-row">
+<div class="mark" aria-hidden="true"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="4" y="1" width="2" height="2" fill="#FFE38A"/><rect x="3" y="3" width="4" height="2" fill="#FFA53A"/><rect x="2" y="5" width="6" height="2" fill="#F0612B"/><rect x="1" y="7" width="8" height="1" fill="#6A4630"/><rect x="2" y="8" width="6" height="1" fill="#3E2818"/></svg></div>
+<div><p class="eyebrow">ON THE APP STORE</p><h1 id="baslik">Cozy Camp</h1><p class="sub">Write, focus, grow your camp.</p></div>
+</div>
+<p class="lead">Keep a private journal without an account. Track your mood, focus with nature sounds and grow an island camp with each day you write.</p>
+<div class="store-wrap">
+<a class="store" href="https://apps.apple.com/app/cozy-camp-journal-focus/id6826295096" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg><span><small>Download on the</small>App Store</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+<span class="store-meta" id="store-meta">iPhone · iOS 18+ · Free</span>
+</div>
+<div class="facts"><span class="chip">iPhone · iOS 18+</span><span class="chip">Free · In-app purchases</span></div>
+</section>
+
+<section class="section" aria-labelledby="neler">
+<div class="section-head"><p class="eyebrow">01 · FEATURES</p></div>
+<h2 id="neler">Your own island</h2>
+<div class="feat">
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="6" height="8" fill="#E8E2D2"/><rect x="2" y="1" width="1" height="8" fill="#B9A177"/><rect x="4" y="3" width="3" height="1" fill="#8A8494"/><rect x="4" y="5" width="3" height="1" fill="#8A8494"/></svg><div><h3>JOURNAL</h3><p>Choose a writing prompt or start with one sentence.</p></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="2" height="2" fill="#C99BFF"/><rect x="3" y="3" width="4" height="2" fill="#7FD0EE"/><rect x="2" y="5" width="6" height="2" fill="#F5A8CB"/><rect x="1" y="7" width="8" height="2" fill="#6A4630"/></svg><div><h3>MOOD</h3><p>Pick up to three feelings to color your campfire.</p></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="2" height="2" fill="#E39A4A"/><rect x="5" y="2" width="2" height="2" fill="#E39A4A"/><rect x="1" y="4" width="6" height="3" fill="#E39A4A"/><rect x="2" y="5" width="1" height="1" fill="#2A2A1E"/><rect x="5" y="5" width="1" height="1" fill="#2A2A1E"/><rect x="2" y="7" width="4" height="1" fill="#F6E7CF"/><rect x="7" y="5" width="2" height="2" fill="#E39A4A"/><rect x="8" y="6" width="1" height="1" fill="#F6E7CF"/></svg><div><h3>FRIENDS</h3><p>Greet the fox, feed a visitor or play with the animals at camp.</p></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="3" width="6" height="2" fill="#5E9142"/><rect x="3" y="2" width="2" height="1" fill="#426D3E"/><rect x="1" y="5" width="8" height="1" fill="#7A6248"/><rect x="2" y="6" width="6" height="1" fill="#665140"/><rect x="3" y="7" width="4" height="1" fill="#4E3D2F"/><rect x="4" y="8" width="2" height="1" fill="#4E3D2F"/></svg><div><h3>ISLANDS</h3><p>Complete an island in seven writing days.</p></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="4" height="1" fill="#E8E2D2"/><rect x="2" y="2" width="6" height="6" fill="#E8E2D2"/><rect x="3" y="8" width="4" height="1" fill="#E8E2D2"/><rect x="4" y="3" width="1" height="3" fill="#2A2230"/><rect x="5" y="5" width="2" height="1" fill="#2A2230"/></svg><div><h3>FOCUS</h3><p>Set a timer and listen to nature sounds.</p></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="2" height="2" fill="#FFE38A"/><rect x="3" y="3" width="4" height="2" fill="#FFA53A"/><rect x="2" y="5" width="6" height="1" fill="#F0612B"/><rect x="1" y="6" width="8" height="1" fill="#6A4630"/><rect x="0" y="8" width="4" height="1" fill="#8A6A44"/><rect x="6" y="8" width="4" height="1" fill="#8A6A44"/></svg><div><h3>FIREWOOD</h3><p>Earn wood by writing and focusing. Spend it on camp decorations.</p></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="#1E2442"/><rect x="1" y="1" width="8" height="1" fill="#46506E"/><rect x="1" y="8" width="8" height="1" fill="#46506E"/><rect x="1" y="1" width="1" height="8" fill="#46506E"/><rect x="8" y="1" width="1" height="8" fill="#46506E"/><rect x="4" y="3" width="2" height="2" fill="#FFA53A"/><rect x="3" y="5" width="4" height="2" fill="#F0612B"/></svg><div><h3>WIDGETS</h3><p>See your island on your Home Screen.</p></div></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="kampplus">
+<div class="section-head"><p class="eyebrow">02 · KAMP+</p></div>
+<h2 id="kampplus">Free to start</h2>
+<div class="stack">
+<p class="muted">Kamp+ is an optional subscription.</p>
+<ul class="checks"><li>Unlimited entries</li><li>Extra firewood</li><li>Island selection</li><li>Journal themes</li></ul>
+</div></section>
+
+<section class="section" aria-labelledby="ekranlar">
+<div class="section-head"><p class="eyebrow">03 · SCREENSHOTS</p></div>
+<h2 id="ekranlar">Inside the app</h2>
+
+<div class="shots" tabindex="0" aria-label="App screenshots, scroll horizontally">
+<figure class="shot"><img src="/img/cozy-kamp.webp" width="600" height="1304" loading="lazy" alt="Cozy Camp — Your camp"><figcaption>Your camp</figcaption></figure>
+<figure class="shot"><img src="/img/cozy-dostlar.webp" width="600" height="1304" loading="lazy" alt="Cozy Camp — Animal friends"><figcaption>Animal friends</figcaption></figure>
+<figure class="shot"><img src="/img/cozy-mola.webp" width="600" height="1304" loading="lazy" alt="Cozy Camp — Focus timer"><figcaption>Focus timer</figcaption></figure>
+<figure class="shot"><img src="/img/cozy-takimada.webp" width="600" height="1304" loading="lazy" alt="Cozy Camp — Islands"><figcaption>Islands</figcaption></figure>
+<figure class="shot"><img src="/img/cozy-kartpostal.webp" width="600" height="1304" loading="lazy" alt="Cozy Camp — Island postcard"><figcaption>Island postcard</figcaption></figure>
+<figure class="shot"><img src="/img/cozy-widget.webp" width="600" height="1304" loading="lazy" alt="Cozy Camp — Home Screen widgets"><figcaption>Home Screen widgets</figcaption></figure>
+</div>
+<p class="note" style="margin-top:10px">Screenshots from version 1.2.</p>
+<div class="dl-banner">
+<div><h3 id="dl-title">Start your camp tonight</h3><p id="dl-desc">Start without an account.</p></div>
+<a class="store" href="https://apps.apple.com/app/cozy-camp-journal-focus/id6826295096" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg><span><small>Download on the</small>App Store</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+</div>
+</section>
+
+
+
+<section class="section" aria-labelledby="destek">
+<div class="section-head"><p class="eyebrow">04 · SUPPORT</p></div>
+<h2 id="destek">Support and privacy</h2>
+<div class="stack">
+<p class="muted">Read how the app handles data, or get help from the developer.</p>
+<div class="row">
+<a class="btn ghost" href="https://buyukkol.com/cozy-camp/privacy/">Privacy policy</a>
+<a class="btn ghost" href="https://buyukkol.com/cozy-camp/support/">Support</a>
+<a class="btn ghost" href="https://buyukkol.com/cozy-camp/terms/">Terms of use</a>
+</div>
+</div>
+</section>
+<section class="section" id="faq"><h2>Before you start</h2><h3>What if I only write one sentence?</h3><p class="muted">One sentence counts. Prompts can help you start. Seven distinct writing days complete an island, even if you skip days.</p>
+<h3>Can I use it without creating an account?</h3><p class="muted">Yes. Journal text stays on your device. You can export your entries as Markdown. Device backups may include app data.</p>
+<h3>Can I use the timer without a subscription?</h3><p class="muted">Yes. Choose 5 to 25 minutes and a nature sound. An optional Kamp+ subscription unlocks longer sessions.</p></section></main>
+
+<footer class="foot"><div class="wrap">© 2026 Ali Emre Büyükkol · Cozy Camp</div></footer>
+
+<script src="/engine.js"></script>
+<script src="/lightbox.js" defer></script>
+<script>if(new URLSearchParams(location.search).get('lang')==='tr')location.replace('/cozycamp.html'+location.hash)</script>
+<script>
+"use strict";
+(function () {
+  const cv = document.getElementById('scene');
+  if (!window.BuyukkolEngine || !cv.getContext) return;
+  const eng = new window.BuyukkolEngine();
+  const game = eng.buildGame(cv, { onZone: function () {} }, eng.buildAudio());
+  game.jump(1);
+  cv.addEventListener('click', (e) => game.tap(e.clientX, e.clientY, cv.getBoundingClientRect(), true));
+  if (window.IntersectionObserver) {
+    new IntersectionObserver((ents) => game.setVisible(ents[0].isIntersecting)).observe(document.getElementById('stage'));
+  }
+  let on = false;
+  const btn = document.getElementById('snd');
+  btn.addEventListener('click', () => {
+    on = !on;
+    const ok = game.setSound(on);
+    if (on && ok === false) { on = false; document.getElementById('snd-lbl').textContent = 'Audio unavailable'; return; }
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('snd-lbl').textContent = on ? 'Mute' : 'Hear the fire';
+    document.getElementById('snd-w').setAttribute('d', on ? 'M12 6.5a3.5 3.5 0 0 1 0 5M14.5 4a7 7 0 0 1 0 10' : 'M12.5 6.5l4 5M16.5 6.5l-4 5');
+  });
+})();
+</script>
 </body>
 </html>

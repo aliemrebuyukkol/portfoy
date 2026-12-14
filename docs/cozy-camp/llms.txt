@@ -1,0 +1,11 @@
+# Cozy Camp: Journal & Focus
+> An iPhone journaling app by Ali Emre Büyükkol. App Store ID 6826295096.
+
+Cozy Camp combines a private journal with mood tracking, guided prompts, a focus timer and nature sounds. A sentence is enough to make progress. Writing on seven distinct days completes an island. Users earn wood and meet animal companions. Journal entries are stored on the device and can be exported as Markdown. No sign-up is required. Device backups may include app data. The app is free to download with optional Kamp+ purchases. Check the App Store for current availability, compatibility and local pricing.
+
+## Official links
+- [App Store](https://apps.apple.com/app/id6826295096)
+- [English overview and FAQ](https://buyukkol.com/en/cozycamp.html)
+- [Türkçe tanıtım ve sık sorulan sorular](https://buyukkol.com/cozycamp.html)
+- [Privacy](https://buyukkol.com/cozy-camp/privacy/)
+- [Support](https://buyukkol.com/cozy-camp/support/)

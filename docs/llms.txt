@@ -13,7 +13,7 @@
 - **Summary**: Native SwiftUI weather app for iPhone, iPad, Mac (including Menu Bar), Apple Watch, and Widgets. Shows real weather first (Apple Weather + MET Norway fallback), followed by Mimbus — an expressive cloud mascot with 16 weather moods, 5 adjustable humor levels (from Neutral to Sharp & Deadpan Dark), automatic Storm Safety Mode, Drama Notebook 2.0 (365-day mosaic, 48 badges, 10 theater ranks, personal notes, 500-line anthology), 1,170+ hand-crafted dialogue lines per language, and 100% localization across 31 European languages + English. Zero ads, zero tracking, ~1 km approximate location rounding.
 
 ## Other Apps & Games
-- **Cozy Camp**: https://buyukkol.com/cozycamp.html — Journal, focus timer, and floating sky camp.
+- [Cozy Camp for iPhone](https://buyukkol.com/en/cozycamp.html) — Private journal, mood tracking, focus timer and a camp that grows with each writing day. [Turkish](https://buyukkol.com/cozycamp.html) · [Product details](https://buyukkol.com/cozy-camp/llms.txt)
 - **Hush.**: https://buyukkol.com/hush/ — Private AES-GCM encrypted intimacy cards for consenting adult partners.
 - **Tombul Kavanoz**: https://buyukkol.com/tombulkavanoz.html — Physics puzzle game.
 - **NekoStretch**: https://buyukkol.com/nekostretch.html — Cozy stretching & cat companion.
