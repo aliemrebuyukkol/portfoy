@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
 
+# Explicitly welcome AI search & answer engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://buyukkol.com/sitemap.xml
+# AI-readable product index: https://buyukkol.com/llms.txt
+# Moodimbus AI spec: https://buyukkol.com/moodimbus/llms.txt
