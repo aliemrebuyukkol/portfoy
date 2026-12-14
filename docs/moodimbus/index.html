@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F1E3">
+<meta name="theme-color" content="#141A30">
 <title>Moodimbus: Drama Weather — Gerçek Hava. Gereksiz Drama. · Büyükkol</title>
 <meta name="description" content="Moodimbus: Drama Weather — iPhone, iPad, Mac, Menü Çubuğu, Apple Watch ve Widget'lar için gerçekçi hava durumu ve kuru mizah. Apple Weather + MET Norway, 16 Mimbus ruhu, 5 mizah seviyesi, Drama Defteri 2.0 ve 31 dil.">
 <link rel="canonical" href="https://buyukkol.com/moodimbus/">
@@ -95,27 +95,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/moodimbus/legal.css">
 <style>
+:root{--accent:#7EC8E3}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:3px;font-weight:600;text-decoration:none}
+.skip:focus{left:calc(16px + env(safe-area-inset-left))}
+.stage{position:relative;height:clamp(220px,42vh,380px);overflow:hidden;border-bottom:1px solid var(--line);background:#141A30}
+.stage .scene{position:absolute;left:0;bottom:0;display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.stage-ui{position:absolute;right:calc(clamp(12px,3vw,28px) + env(safe-area-inset-right));bottom:14px;display:flex;gap:8px;z-index:2}
+.pill{min-height:40px;padding:0 14px;border:0;border-radius:4px;background:rgba(14,16,30,.85);color:#F3ECDD;font-family:var(--body);font-weight:500;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:rgba(14,16,30,.96);color:#fff}
+.hint{position:absolute;left:calc(clamp(12px,3vw,28px) + env(safe-area-inset-left));bottom:14px;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:#D6F1FA;background:rgba(14,16,30,.72);padding:7px 11px;border-radius:4px;pointer-events:none}
 .mood-hero{
   padding-top:clamp(32px,6vw,56px);
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(220px,270px);
+  grid-template-columns:minmax(0,1fr) minmax(220px,260px);
   gap:28px 32px;
   align-items:center;
 }
 .hero-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
 .title-row{display:flex;align-items:center;gap:18px}
-.mark{width:80px;height:80px;flex:0 0 80px;border-radius:20px;overflow:hidden;border:var(--border-ink);box-shadow:3px 3px 0 #1C1917;background:#F7D365}
+.mark{width:80px;height:80px;flex:0 0 80px;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 1px var(--line2)}
 .mark img{width:100%;height:100%;object-fit:cover}
-.tagline{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.2;color:var(--text);margin-top:6px}
-.tagline span{background:var(--accent);padding:1px 7px;border-radius:5px;border:1.5px solid #1C1917;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tagline{color:var(--muted);font-size:17px;margin-top:4px}
+.tagline span{color:var(--accent);font-weight:500}
 .mimbus-card{
-  background:var(--accent);
-  border:var(--border-ink);
-  border-radius:18px;
-  box-shadow:5px 5px 0 #1C1917;
-  padding:20px 18px 16px;
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:18px 16px 16px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -125,44 +133,44 @@
 .mimbus-sky{
   width:100%;
   aspect-ratio:1/1;
-  background:var(--bg3);
-  border:var(--border-ink);
-  border-radius:12px;
+  background:radial-gradient(circle at 50% 48%,rgba(126,200,227,.2),rgba(14,16,30,.65) 72%);
+  border:1px solid var(--line);
+  border-radius:4px;
   display:grid;
   place-items:center;
   padding:14px;
 }
 .mimbus-sky img{width:100%;height:100%;object-fit:contain;animation:mimbus-float 4.5s ease-in-out infinite}
-.mimbus-cap{font-size:13.5px;font-weight:600;line-height:1.35;color:#1C1917}
-.mimbus-quote{font-size:12.5px;color:#44403C;font-style:italic;line-height:1.4}
+.mimbus-cap{font-family:var(--pixel);font-size:13px;letter-spacing:.05em;line-height:1.35;color:var(--accent)}
+.mimbus-quote{font-size:13px;color:var(--muted);font-style:italic;line-height:1.45}
 @keyframes mimbus-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.mimbus-sky img{animation:none}}
 @media (max-width:720px){
   .mood-hero{grid-template-columns:1fr;gap:22px}
-  .mimbus-card{max-width:300px;width:100%;margin:0 auto}
+  .mimbus-card{max-width:280px;width:100%;margin:0 auto}
 }
 .facts{display:flex;flex-wrap:wrap;gap:8px}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.feat .card{padding:20px;gap:10px}
-.feat-tag{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;background:var(--accent);border:1.5px solid #1C1917;font-family:var(--pixel);font-size:12px;letter-spacing:.08em;color:#1C1917;font-weight:600}
-.feat h3{font-size:19px;font-family:var(--display);font-weight:700;color:var(--text)}
-.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
-.stat{background:var(--bg3);border:var(--border-ink);border-radius:12px;box-shadow:3px 3px 0 rgba(28,25,23,.12);padding:16px}
-.stat b{display:block;font-family:var(--display);font-size:26px;color:var(--text)}
-.stat span{font-size:13.5px;color:var(--muted)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.plan{background:var(--bg3);border:var(--border-ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:3px 3px 0 rgba(28,25,23,.12);position:relative}
-.plan.featured{background:var(--accent);box-shadow:4px 4px 0 #1C1917}
-.plan-badge{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;background:#1C1917;color:#F7F1E3;font-family:var(--pixel);font-size:11.5px;letter-spacing:.08em}
-.plan-name{font-family:var(--display);font-weight:700;font-size:18px;color:#1C1917}
-.plan-price{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.2vw,26px);line-height:1.15;color:#1C1917;font-variant-numeric:tabular-nums}
-.plan-alts{font-size:13.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.plan.featured .plan-alts{color:#1C1917}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.feat .card{padding:18px;gap:8px}
+.feat-tag{font-family:var(--pixel);font-size:11.5px;letter-spacing:.08em;color:var(--soft)}
+.feat h3{font-size:16px;font-family:var(--pixel);font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.plan.featured{background:linear-gradient(180deg,rgba(126,200,227,.14),rgba(28,35,63,.95));border-color:rgba(126,200,227,.48)}
+.plan-badge{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;background:var(--accent);color:#141A30;font-family:var(--pixel);font-size:11.5px;letter-spacing:.08em;font-weight:600}
+.plan-name{font-family:var(--display);font-weight:700;font-size:17px;color:var(--text)}
+.plan-price{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.2vw,26px);line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums}
+.plan-alts{font-size:13px;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.plan.featured .plan-alts{color:var(--accent)}
 .plan-note{font-size:14px;line-height:1.5;color:var(--muted)}
-.plan.featured .plan-note{color:#1C1917}
-.plan-fine{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.6}
-.plan-fine a{color:var(--terracotta);font-weight:600}
-.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.plan-fine{margin-top:16px;font-size:13.5px;color:var(--soft);line-height:1.6}
+.plan-fine a{color:var(--accent)}
+.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
 @media (max-width:640px){
   .plans{grid-template-columns:1fr}
 }
@@ -180,6 +188,12 @@
 </div>
 </div>
 </header>
+
+<div class="stage" id="stage">
+<canvas class="scene" id="scene" role="img" aria-label="Piksel sanat orman açıklığında ahşap hava istasyonu ve üstünde asık suratlı Mimbus bulutu." data-alt-en="Pixel-art forest clearing with a wooden weather station and Mimbus the deadpan cloud floating above."></canvas>
+<span class="hint" id="stage-hint" aria-hidden="true" data-en="TAP THE CLOUD TO SHIFT THE SKY">BULUTA DOKUN, HAVAYI DEĞİŞTİR</span>
+<div class="stage-ui"><button type="button" class="pill" id="snd" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 7v4h3l4 3.5v-11l-4 3.5h-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path id="snd-w" d="M12.5 6.5l4 5M16.5 6.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="snd-lbl" data-en="Sound on">Sesi aç</span></button></div>
+</div>
 
 <main class="wrap" id="icerik">
 <section class="mood-hero" aria-labelledby="baslik">
@@ -299,8 +313,8 @@
 </section>
 
 <nav class="pnav" aria-label="Diğer projeler">
-<a class="pn prev" href="/canim-kendim/"><span class="pn-k">← <span data-en="PREVIOUS PROJECT">ÖNCEKİ PROJE</span></span><span class="pn-n">Canım Kendim</span></a>
-<a class="pn next" href="/muchineko.html"><span class="pn-k"><span data-en="NEXT PROJECT">SONRAKİ PROJE</span> →</span><span class="pn-n">Muchineko</span></a>
+<a class="pn prev" href="/canim-kendim/"><span class="pn-k">← <span data-en="PREVIOUS PROJECT">ÖNCEKİ PROJE</span></span><span class="pn-n" style="color:#FF9EB5">Canım Kendim</span></a>
+<a class="pn next" href="/muchineko.html"><span class="pn-k"><span data-en="NEXT PROJECT">SONRAKİ PROJE</span> →</span><span class="pn-n" style="color:#F5A8CB">Muchineko</span></a>
 </nav>
 </main>
 
@@ -315,6 +329,39 @@
 </div>
 </div>
 </footer>
+<script src="/engine.js"></script>
 <script src="/moodimbus/legal.js"></script>
+<script>
+"use strict";
+(function () {
+  var Engine = window.BuyukkolEngine;
+  var cv = document.getElementById("scene");
+  if (!Engine || !cv) return;
+  var eng = new Engine();
+  var game = eng.buildGame(cv, { onZone: function () {} }, eng.buildAudio());
+  game.jump(3);
+  var sound = false;
+  var snd = document.getElementById("snd");
+  var sndW = document.getElementById("snd-w");
+  var sndL = document.getElementById("snd-lbl");
+  var syncSoundLabel = function () {
+    var en = document.documentElement.lang === "en";
+    sndL.textContent = sound ? (en ? "Mute" : "Sesi kapat") : (en ? "Sound on" : "Sesi aç");
+  };
+  cv.addEventListener("pointerdown", function (e) {
+    game.tap(e.clientX, e.clientY, cv.getBoundingClientRect(), true);
+  });
+  snd.addEventListener("click", function () {
+    sound = !sound;
+    game.setSound(sound);
+    snd.setAttribute("aria-pressed", String(sound));
+    sndW.setAttribute("d", sound ? "M12.8 6.2a4 4 0 0 1 0 5.6M15.2 4a7 7 0 0 1 0 10" : "M12.5 6.5l4 5M16.5 6.5l-4 5");
+    syncSoundLabel();
+  });
+  var lt = document.getElementById("lang-toggle");
+  if (lt) lt.addEventListener("click", function () { setTimeout(syncSoundLabel, 0); });
+  syncSoundLabel();
+})();
+</script>
 </body>
 </html>
