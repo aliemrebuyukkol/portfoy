@@ -13,11 +13,13 @@
 - **Summary**: Native SwiftUI weather app for iPhone, iPad, Mac (including Menu Bar), Apple Watch, and Widgets. Shows real weather first (Apple Weather + MET Norway fallback), followed by Mimbus — an expressive cloud mascot with 16 weather moods, 5 adjustable humor levels (from Neutral to Sharp & Deadpan Dark), automatic Storm Safety Mode, Drama Notebook 2.0 (365-day mosaic, 48 badges, 10 theater ranks, personal notes, 500-line anthology), 1,170+ hand-crafted dialogue lines per language, and 100% localization across 31 European languages + English. Zero ads, zero tracking, ~1 km approximate location rounding.
 
 ## Other Apps & Games
-- [Cozy Camp for iPhone](https://buyukkol.com/en/cozycamp.html) — Private journal, mood tracking, focus timer and a camp that grows with each writing day. [Turkish](https://buyukkol.com/cozycamp.html) · [Product details](https://buyukkol.com/cozy-camp/llms.txt)
-- **Hush.**: https://buyukkol.com/hush/ — Private AES-GCM encrypted intimacy cards for consenting adult partners.
-- **Tombul Kavanoz**: https://buyukkol.com/tombulkavanoz.html — Physics puzzle game.
-- **NekoStretch**: https://buyukkol.com/nekostretch.html — Cozy stretching & cat companion.
-- **Up or Oops**: https://buyukkol.com/uporoops.html — Arcade climbing game.
+- [Cozy Camp for iPhone](https://buyukkol.com/en/cozycamp.html) — Private journal, mood tracking, focus timer and a camp that grows with each writing day. [Turkish](https://buyukkol.com/cozycamp.html) · [Product details](https://buyukkol.com/cozy-camp/llms.txt) · [App Store](https://apps.apple.com/app/cozy-camp-journal-focus/id6826295096)
+- **Canım Kendim (Selfkind: Daily Praise)**: https://buyukkol.com/canim-kendim/ — Hand-drawn retro daily self-praise cards for iPhone Widgets & Apple Watch. (App Store: https://apps.apple.com/app/selfkind-daily-praise/id6843746251)
+- **Muchineko: One More Bite!**: https://buyukkol.com/muchineko.html — Ink-drawn rooftop cat runner for iPhone. (App Store: https://apps.apple.com/app/muchineko-one-more-bite/id6823656419)
+- **Tombul Kavanoz (Plump Jar: Merge Puzzle)**: https://buyukkol.com/tombulkavanoz.html — Physics drop-and-merge puzzle game with 300 levels. (App Store: https://apps.apple.com/app/plump-jar-merge-puzzle/id6842957622)
+- **NekoStretch**: https://buyukkol.com/nekostretch.html — Tactile sliding-cat courtyard puzzle with 500 levels. (App Store: https://apps.apple.com/app/nekostretch/id6843177800)
+- **Up or Oops**: https://buyukkol.com/uporoops.html — Cozy 3D reaction game with 58 sculpted animals and 200 stages. (App Store: https://apps.apple.com/app/up-or-oops/id6840209694)
+- **SUÇÜSTÜ! (CAUGHT!)**: https://buyukkol.com/sucustu.html — Toy-like 3D observation game (TestFlight).
 
 ## Contact
 - **Developer**: Ali Emre Büyükkol

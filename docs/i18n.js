@@ -73,17 +73,17 @@
           'And we love everyone. Whoever you are, welcome to the woods.'
         ],
         'main > .section .eyebrow': ['01 · IN THE WOODS', '02 · TOOLS', '03 · CONTACT'],
-        '.list .work-name': [undefined, undefined, 'Plump Jar', 'NekoStretch'],
-        '.list .tag': [undefined, undefined, 'COMING SOON', 'TESTFLIGHT'],
+        '.list .work-name': [undefined, undefined, undefined, undefined, 'Plump Jar', 'NekoStretch', 'Up or Oops', 'CAUGHT!'],
+        '.list .tag': [undefined, undefined, 'COMING SOON', undefined, undefined, undefined, undefined, 'TESTFLIGHT'],
         '.work-meta': [
           'A journal and focus app: write a few lines, spark your fire, and grow your camp.',
-          'A landscape iPhone game on ink-drawn rooftops. See the 1.0.1 preview with 18 maps, 102 routes and a reanimated Bond screen.',
+          'Hand-drawn retro self-praise pop-ups twice a day on your iPhone Widget and Apple Watch. 366 unique cards, 12 styles, 16 pastel palettes.',
+          'Real weather, unnecessary drama: Apple Weather + MET Norway forecasts paired with 16 Mimbus moods, 5 humor levels, Drama Notebook 2.0, and 31 languages.',
+          'A landscape iPhone game on ink-drawn rooftops: 18 maps, 102 routes, 21 cats. SwiftUI, SpriteKit.',
           'A physics drop-and-merge puzzle: drop chubby friends into a glass jar, and when two match they hug into the next one. 11 friends, 300 levels across 15 regions, 33 languages. TypeScript, Canvas, Capacitor.',
           'A tactile sliding-cat courtyard puzzle: stretch across every tile in 500 solver-verified levels across 15 worlds, 4 mechanics, and 8 cat breeds. TypeScript, Canvas 2D, Capacitor.',
           'A cozy 3D reaction game: jump on UP, crouch on OOPS, reverse on FLIP, hold on FREEZE! 58 sculpted animals across 6 biomes and 200 stages in 10 chapters. Three.js, React, Capacitor.',
-          'Spot litter, spray & horn culprits! 236 levels across toy-like 3D worlds, 12 twists, and 50 animal pals. RealityKit, SwiftUI.',
-          "A living web world placing Turkey's cult viral videos onto isometric miniature islands. React, PixiJS.",
-          'A sports-broadcast-style cat swimming race that turns finger rhythm into paw strokes. SwiftUI, RealityKit.'
+          'Spot litter, spray & horn culprits! 236 levels across toy-like 3D worlds, 12 twists, and 50 animal pals. RealityKit, SwiftUI.'
         ],
         '#araclar + .chips .chip': ['Swift & SwiftUI', 'SpriteKit', 'SceneKit', 'RealityKit', 'Three.js', 'React', 'Capacitor', 'PixiJS', 'React Native & Expo', 'Firebase', 'Supabase', 'Blender', 'Claude Code'],
         '#iletisim + .stack .muted': ['Feel free to write about a project, a collaboration, or just to say hello.'],
@@ -408,7 +408,7 @@
       soundOff: 'Hear the jar',
       text: {
         '.stage .hint': 'TAP THE JAR TO DROP A FRIEND',
-        '.intro .eyebrow': 'GAME · iPHONE · PUZZLE',
+        '.intro .eyebrow': 'GAME · iPHONE · ON THE APP STORE',
         '#baslik': 'Plump Jar',
         '.intro .sub': 'Drop, hug, grow—chubby friends in a physics jar',
         '.intro .lead': 'Slide your finger across the top of the jar and let go to drop a chubby friend. When two matching friends touch, they hug and the next friend in the chain is born: from Dot to Pip, from Pip to Nutty, all the way up to the crowned King Blue. Every drop is your call: merge now, or make room for the next friend?',
@@ -422,7 +422,8 @@
         '#destek': 'Help & privacy'
       },
       html: {
-        '.status p': '<b>Coming soon to iPhone.</b> 300 levels, 33 languages and the Daily Jar are in final pre-release testing. The App Store link will appear here at launch.'
+        '.store small': 'Download free on the',
+        '.store-meta': 'iPhone · v1.0 · Live on the App Store'
       },
       lists: {
         '.facts .chip': ['11 chubby friends', '300 levels · 15 regions', '7 jar mechanics', '33 languages · Offline'],
@@ -497,7 +498,7 @@
       soundOff: 'Hear the courtyard',
       text: {
         '.stage .hint': 'TAP THE COURTYARD TO STRETCH',
-        '.intro .eyebrow': 'GAME · iPHONE · PUZZLE',
+        '.intro .eyebrow': 'GAME · iPHONE · ON THE APP STORE',
         '#baslik': 'NekoStretch',
         '.intro .sub': 'Swipe, stretch, fill every tile—a long cat in carved courtyards',
         '.intro .lead': 'Swipe in any of the four directions and watch your yellow cat stretch continuously until it hits a wall, its own body, or a Paw Cushion. Fill every single recessed floor tile without boxing yourself in. Undo with one tap if you get stuck, and solve within Par moves for a Gold Paw star.',

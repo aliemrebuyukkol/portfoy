@@ -187,7 +187,7 @@ window.BuyukkolEngine = class {
     };
 
     // Dünya sabit koordinatlarda çizilir; yürüyüş sırası ise parçaları yeniden dizer:
-    // Kulübe+Cozy Camp | Canım Kendim | Hush. | Muchineko | Tombul Kavanoz+NekoStretch | Up or Oops | Suçüstü | Posta Kutusu.
+    // Kulübe+Cozy Camp | Canım Kendim | Moodimbus | Muchineko | Tombul Kavanoz+NekoStretch | Up or Oops | Suçüstü | Posta Kutusu.
     // Her parça dikeyde kaydırılır ki yol eklerde kesintisiz birleşsin.
     const RAW_SEGS = [
       [0, 420],
@@ -1419,41 +1419,64 @@ window.BuyukkolEngine = class {
       R(cx + 30, 129, 4, 2, '#FFF');
     };
 
-    /* ---------- Hush.: zümrüt kadife masa, mum ve altın varaklı iki kart ---------- */
-    const HUSH = { cx: 3410, x0: 3382, x1: 3438, y0: 96, y1: 140 };
-    const hush = { pulse: 0, card: 0, timer: 5.2 };
-    const flipHush = (user) => {
-      hush.card = (hush.card + 1) % 3;
-      hush.pulse = 1;
-      hush.timer = 6.0;
+    /* ---------- Moodimbus: ahşap hava istasyonu ve asık suratlı bulut Mimbus ---------- */
+    const MOODIMBUS = { cx: 3410, x0: 3382, x1: 3438, y0: 92, y1: 140 };
+    const mood = { pulse: 0, state: 0, timer: 5.2 };
+    const flipMoodimbus = (user) => {
+      mood.state = (mood.state + 1) % 3;
+      mood.pulse = 1;
+      mood.timer = 6.0;
       const n = user ? 12 : 4;
       for (let i = 0; i < n; i++) {
-        parts.push({ k: i % 3 === 0 ? 'heart' : 'spark', x: HUSH.cx + (fx() - 0.5) * 32, y: 108 + (fx() - 0.5) * 12, vx: (fx() - 0.5) * 14, vy: -10 - fx() * 14, life: 1.4, max: 1.4 });
+        parts.push({ k: 'spark', x: MOODIMBUS.cx + (fx() - 0.5) * 30, y: 106 + (fx() - 0.5) * 12, vx: (fx() - 0.5) * 16, vy: -8 - fx() * 14, life: 1.3, max: 1.3 });
       }
     };
-    const drawHush = () => {
-      const cx = HUSH.cx;
-      const lift = Math.round(Math.sin(hush.pulse * Math.PI) * 5 + Math.sin(t * 2.0) * 1);
-      ctx.fillStyle = 'rgba(8,12,10,0.4)'; ctx.fillRect(cx - 26, 139, 52, 4);
-      // Koyu ahşap ayaklar ve zümrüt kadife masa
-      R(cx - 20, 128, 4, 12, '#3B281B'); R(cx + 16, 128, 4, 12, '#3B281B');
-      R(cx - 24, 121, 48, 8, '#172820');
-      R(cx - 23, 121, 46, 2, '#284536');
-      R(cx - 24, 128, 48, 1, '#D8B77A');
-      // Sol ve sağ kapalı/açık altın çerçeveli kartlar
-      const cy = 102 - lift;
-      R(cx - 19, cy + 2, 16, 21, '#D8B77A');
-      R(cx - 18, cy + 3, 14, 19, '#121815');
-      R(cx - 13, cy + 10, 4, 5, '#D8B77A');
-      R(cx + 1, cy - 1, 16, 21, '#D8B77A');
-      R(cx + 2, cy, 14, 19, hush.card === 1 ? '#26382F' : '#18241E');
-      R(cx + 6, cy + 7, 6, 2, '#E9E0CB');
-      R(cx + 7, cy + 11, 4, 2, '#D8B77A');
-      // Sağda titreyen mum
-      const flk = Math.sin(t * 9) > 0 ? 1 : 0;
-      R(cx + 21, 113, 4, 8, '#E9E0CB');
-      R(cx + 22, 110 - flk, 2, 3 + flk, '#F4B942');
-      R(cx + 22, 111, 2, 2, '#FFF7D6');
+    const drawMoodimbus = () => {
+      const cx = MOODIMBUS.cx;
+      const bob = Math.round(Math.sin(t * 2.2) * 2 - Math.sin(mood.pulse * Math.PI) * 4);
+      ctx.fillStyle = 'rgba(8,12,18,0.38)'; ctx.fillRect(cx - 24, 139, 48, 4);
+      // Ahşap hava istasyonu direği ve barometre tabelası
+      R(cx - 2, 120, 4, 20, '#4E3524');
+      R(cx - 12, 136, 24, 4, '#3B281B');
+      R(cx - 18, 124, 36, 11, '#1C1917');
+      R(cx - 17, 125, 34, 9, '#F7F1E3');
+      R(cx - 14, 127, 8, 2, '#E07A5F');
+      R(cx - 14, 130, 12, 2, '#1C1917');
+      R(cx + 6, 127, 8, 5, mood.state === 1 ? '#F4B942' : mood.state === 2 ? '#FF9F43' : '#7EC8E3');
+      // Güneş (mood 2: isteksiz güneşli)
+      if (mood.state === 2) {
+        R(cx + 9, 95 + bob, 9, 9, '#F4B942');
+        R(cx + 11, 97 + bob, 5, 5, '#FFF3B0');
+      }
+      // Mimbus bulut gövdesi
+      const cy = 100 + bob;
+      const cMain = mood.state === 1 ? '#6A7F99' : mood.state === 2 ? '#E8F2FA' : '#BFD7EA';
+      const cShade = mood.state === 1 ? '#475970' : mood.state === 2 ? '#C2D7E8' : '#8CA8C4';
+      R(cx - 11, cy + 1, 22, 11, '#1C1917');
+      R(cx - 14, cy + 4, 28, 7, '#1C1917');
+      R(cx - 7, cy - 2, 14, 4, '#1C1917');
+      R(cx - 10, cy + 2, 20, 9, cMain);
+      R(cx - 13, cy + 5, 26, 5, cMain);
+      R(cx - 6, cy - 1, 12, 4, cMain);
+      R(cx - 12, cy + 9, 24, 2, cShade);
+      // Asık suratlı gözler ve ağız
+      R(cx - 5, cy + 5, 3, 1, '#1C1917');
+      R(cx + 2, cy + 5, 3, 1, '#1C1917');
+      R(cx - 4, cy + 6, 2, 1, '#1C1917');
+      R(cx + 2, cy + 6, 2, 1, '#1C1917');
+      R(cx - 2, cy + 9, 4, 1, '#1C1917');
+      // Hava efekti: yağmur damlaları (0) veya şimşek (1)
+      if (mood.state === 0) {
+        const d1 = Math.floor((t * 18) % 9);
+        const d2 = Math.floor((t * 18 + 4) % 9);
+        R(cx - 7, cy + 12 + d1, 1, 3, '#7EC8E3');
+        R(cx, cy + 12 + d2, 1, 3, '#7EC8E3');
+        R(cx + 6, cy + 12 + d1, 1, 3, '#7EC8E3');
+      } else if (mood.state === 1 && Math.sin(t * 7) > -0.3) {
+        R(cx, cy + 12, 3, 2, '#F4B942');
+        R(cx - 2, cy + 14, 4, 2, '#FFF3B0');
+        R(cx, cy + 16, 2, 3, '#F4B942');
+      }
     };
 
     /* ---------- parçacıklar ---------- */
@@ -1701,9 +1724,9 @@ window.BuyukkolEngine = class {
       if (praise.pulse > 0) praise.pulse = Math.max(0, praise.pulse - dt * 1.4);
       praise.timer -= dt;
       if (praise.timer <= 0) flipPraise(false);
-      if (hush.pulse > 0) hush.pulse = Math.max(0, hush.pulse - dt * 1.4);
-      hush.timer -= dt;
-      if (hush.timer <= 0) flipHush(false);
+      if (mood.pulse > 0) mood.pulse = Math.max(0, mood.pulse - dt * 1.4);
+      mood.timer -= dt;
+      if (mood.timer <= 0) flipMoodimbus(false);
       stepParts(dt);
     };
 
@@ -1798,7 +1821,7 @@ window.BuyukkolEngine = class {
       add(JAR.base, JAR.cx, 50, drawJar);
       add(NEKO_BOARD.y0 + NEKO_BOARD.cell * 5, NEKO_BOARD.cx, 54, drawNekoStretch);
       add(PRAISE.y1, PRAISE.cx, 56, drawPraise);
-      add(HUSH.y1, HUSH.cx, 56, drawHush);
+      add(MOODIMBUS.y1, MOODIMBUS.cx, 56, drawMoodimbus);
       add(chick.y, chick.x, 10, drawChick);
       add(sleepyFrog.y + 1, sleepyFrog.x, 12, drawSleepyFrog);
       swim.forEach((s) => { const p = swimPos(s); add(p.y, p.x, 10, () => drawSwimmer(s)); });
@@ -1859,9 +1882,9 @@ window.BuyukkolEngine = class {
       if (visX(PRAISE.cx, 120)) {
         glow(PRAISE.cx, 114, 52 + (praise.pulse > 0 ? 12 : 0), '255,158,181', 0.22 + (praise.pulse > 0 ? 0.12 : 0));
       }
-      if (visX(HUSH.cx, 120)) {
-        glow(HUSH.cx + 22, 110, 20, '244,185,66', 0.34);
-        glow(HUSH.cx, 114, 50 + (hush.pulse > 0 ? 12 : 0), '216,183,122', 0.2 + (hush.pulse > 0 ? 0.12 : 0));
+      if (visX(MOODIMBUS.cx, 120)) {
+        const mc = mood.state === 1 ? '244,185,66' : mood.state === 2 ? '255,214,120' : '126,200,227';
+        glow(MOODIMBUS.cx, 110, 52 + (mood.pulse > 0 ? 12 : 0), mc, 0.22 + (mood.pulse > 0 ? 0.12 : 0));
       }
       glow(1146, 122, 84, '80,170,230', 0.1);
       if (visX(850, 120)) {
@@ -1978,7 +2001,7 @@ window.BuyukkolEngine = class {
       } else if (z === 2) {
         flipPraise(true);
       } else if (z === 3) {
-        flipHush(true);
+        flipMoodimbus(true);
       } else if (z === 4) {
         neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten]).forEach((c) => parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: (fx() - 0.5) * 6, vy: -7, life: 1.4, max: 1.4 }));
       } else if (z === 5) {
@@ -2021,7 +2044,7 @@ window.BuyukkolEngine = class {
         if (wx > 80 && wx < 106 && wy > 104 && wy < 128) { hitZone = 0; parts.push({ k: 'heart', x: 92, y: 98, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
         if (Math.hypot(wx - camp.fx, wy - camp.fy) < 14) { hitZone = 1; for (let i = 0; i < 24; i++) parts.push({ k: 'spark', x: camp.fx, y: camp.fy - 6, vx: fx() * 30 - 15, vy: -20 - fx() * 25, g: 30, life: 1.2, max: 1.2 }); }
         if (wx > PRAISE.x0 - 6 && wx < PRAISE.x1 + 16 && wy > PRAISE.y0 - 8 && wy < PRAISE.y1 + 6) { hitZone = 2; flipPraise(true); }
-        if (wx > HUSH.x0 - 6 && wx < HUSH.x1 + 8 && wy > HUSH.y0 - 8 && wy < HUSH.y1 + 6) { hitZone = 3; flipHush(true); }
+        if (wx > MOODIMBUS.x0 - 6 && wx < MOODIMBUS.x1 + 8 && wy > MOODIMBUS.y0 - 8 && wy < MOODIMBUS.y1 + 6) { hitZone = 3; flipMoodimbus(true); }
         const cats = neko.sitters.concat([neko.sleeper, neko.walker, neko.kitten, fox, rabbit, { x: owl.x, y: owl.y - 4 }]);
         for (const c of cats) if (Math.hypot(wx - c.x, wy - (c.y - 5)) < 9) { if (hitZone < 0) hitZone = 4; parts.push({ k: 'heart', x: c.x, y: c.y - 14, vx: 0, vy: -6, life: 1.4, max: 1.4 }); }
         if (wx > FLOOR.x0 && wx < FLOOR.x1 && wy > FLOOR.y0 - 20 && wy < FLOOR.y1) { hitZone = 8; for (let i = 0; i < 30; i++) parts.push({ k: 'dot', c: TILE[i % 5], x: wx, y: wy - 10, vx: fx() * 40 - 20, vy: -20 - fx() * 30, g: 45, life: 1.4, max: 1.4 }); }
