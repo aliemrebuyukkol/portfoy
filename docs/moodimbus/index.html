@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-en="Moodimbus: Drama Weather — Real Weather. Unnecessary Drama. · Büyükkol" data-desc-en="Moodimbus: Drama Weather for iPhone, iPad, Mac, Menu Bar, Apple Watch, and Widgets. Apple Weather + MET Norway, 16 Mimbus moods, 5 humor levels, Drama Notebook 2.0, and 31 languages.">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E3">
+<title>Moodimbus: Drama Weather — Gerçek Hava. Gereksiz Drama. · Büyükkol</title>
+<meta name="description" content="Moodimbus: Drama Weather — iPhone, iPad, Mac, Menü Çubuğu, Apple Watch ve Widget'lar için gerçekçi hava durumu ve kuru mizah. Apple Weather + MET Norway, 16 Mimbus ruhu, 5 mizah seviyesi, Drama Defteri 2.0 ve 31 dil.">
+<link rel="canonical" href="https://buyukkol.com/moodimbus/">
+<link rel="alternate" hreflang="tr" href="https://buyukkol.com/moodimbus/">
+<link rel="alternate" hreflang="en" href="https://buyukkol.com/en/moodimbus.html">
+<link rel="alternate" hreflang="x-default" href="https://buyukkol.com/moodimbus/">
+<meta property="og:title" content="Moodimbus: Drama Weather — Gerçek Hava. Gereksiz Drama.">
+<meta property="og:description" content="Apple Weather + MET Norway doğruluğu, 16 Mimbus ruhu, 5 mizah seviyesi, Drama Defteri 2.0 ve 31 dil. iPhone, iPad, Mac ve Apple Watch için.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buyukkol.com/moodimbus/">
+<meta property="og:site_name" content="Büyükkol">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://buyukkol.com/moodimbus/icon.png">
+<meta property="og:image:secure_url" content="https://buyukkol.com/moodimbus/icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Moodimbus: Drama Weather uygulama simgesi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moodimbus: Drama Weather — Gerçek Hava. Gereksiz Drama.">
+<meta name="twitter:description" content="Apple Weather + MET Norway doğruluğu, 16 Mimbus ruhu, 5 mizah seviyesi, Drama Defteri 2.0 ve 31 dil.">
+<meta name="twitter:image" content="https://buyukkol.com/moodimbus/icon.png">
+<meta name="apple-itunes-app" content="app-id=6845879069">
+<link rel="icon" href="/moodimbus/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=Pixelify+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/moodimbus/legal.css">
+<style>
+.mood-hero{
+  padding-top:clamp(32px,6vw,56px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,270px);
+  gap:28px 32px;
+  align-items:center;
+}
+.hero-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.title-row{display:flex;align-items:center;gap:18px}
+.mark{width:80px;height:80px;flex:0 0 80px;border-radius:20px;overflow:hidden;border:var(--border-ink);box-shadow:3px 3px 0 #1C1917;background:#F7D365}
+.mark img{width:100%;height:100%;object-fit:cover}
+.tagline{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.2;color:var(--text);margin-top:6px}
+.tagline span{background:var(--accent);padding:1px 7px;border-radius:5px;border:1.5px solid #1C1917;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mimbus-card{
+  background:var(--accent);
+  border:var(--border-ink);
+  border-radius:18px;
+  box-shadow:5px 5px 0 #1C1917;
+  padding:20px 18px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+}
+.mimbus-sky{
+  width:100%;
+  aspect-ratio:1/1;
+  background:var(--bg3);
+  border:var(--border-ink);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  padding:14px;
+}
+.mimbus-sky img{width:100%;height:100%;object-fit:contain;animation:mimbus-float 4.5s ease-in-out infinite}
+.mimbus-cap{font-size:13.5px;font-weight:600;line-height:1.35;color:#1C1917}
+.mimbus-quote{font-size:12.5px;color:#44403C;font-style:italic;line-height:1.4}
+@keyframes mimbus-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.mimbus-sky img{animation:none}}
+@media (max-width:720px){
+  .mood-hero{grid-template-columns:1fr;gap:22px}
+  .mimbus-card{max-width:300px;width:100%;margin:0 auto}
+}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.feat .card{padding:20px;gap:10px}
+.feat-tag{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;background:var(--accent);border:1.5px solid #1C1917;font-family:var(--pixel);font-size:12px;letter-spacing:.08em;color:#1C1917;font-weight:600}
+.feat h3{font-size:19px;font-family:var(--display);font-weight:700;color:var(--text)}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.stat{background:var(--bg3);border:var(--border-ink);border-radius:12px;box-shadow:3px 3px 0 rgba(28,25,23,.12);padding:16px}
+.stat b{display:block;font-family:var(--display);font-size:26px;color:var(--text)}
+.stat span{font-size:13.5px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{background:var(--bg3);border:var(--border-ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:3px 3px 0 rgba(28,25,23,.12);position:relative}
+.plan.featured{background:var(--accent);box-shadow:4px 4px 0 #1C1917}
+.plan-badge{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;background:#1C1917;color:#F7F1E3;font-family:var(--pixel);font-size:11.5px;letter-spacing:.08em}
+.plan-name{font-family:var(--display);font-weight:700;font-size:18px;color:#1C1917}
+.plan-price{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.2vw,26px);line-height:1.15;color:#1C1917;font-variant-numeric:tabular-nums}
+.plan-alts{font-size:13.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.plan.featured .plan-alts{color:#1C1917}
+.plan-note{font-size:14px;line-height:1.5;color:var(--muted)}
+.plan.featured .plan-note{color:#1C1917}
+.plan-fine{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.6}
+.plan-fine a{color:var(--terracotta);font-weight:600}
+.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media (max-width:640px){
+  .plans{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik" data-en="Skip to content">İçeriğe geç</a>
+<header class="bar">
+<div class="wrap">
+<a class="back" href="/index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg><span data-en="Back to woods">Ormana dön</span></a>
+<div class="bar-right">
+<a class="brand" href="/index.html" aria-label="Büyükkol ana sayfa">BÜYÜKKOL</a>
+<a class="bar-store" href="https://apps.apple.com/app/id6845879069" target="_blank" rel="noopener"><svg width="13" height="16" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg>App Store</a>
+<button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+</div>
+</div>
+</header>
+
+<main class="wrap" id="icerik">
+<section class="mood-hero" aria-labelledby="baslik">
+<div class="hero-copy">
+<div class="title-row">
+<div class="mark"><img src="/moodimbus/icon.png" width="80" height="80" alt="Moodimbus: Drama Weather"></div>
+<div>
+<p class="eyebrow" data-en="APP · iPHONE, iPAD, MAC &amp; WATCH">UYGULAMA · iPHONE, iPAD, MAC &amp; WATCH</p>
+<h1 id="baslik">Moodimbus</h1>
+<p class="tagline"><span data-en="Real weather. Unnecessary drama.">Gerçek hava. Gereksiz drama.</span></p>
+</div>
+</div>
+<p class="lead" data-en="Moodimbus: Drama Weather pairs verified forecasts from Apple Weather and MET Norway with Mimbus—a deadpan cloud with 16 sky moods, 5 humor levels, a 365-day Drama Notebook, and 31 localized languages across every Apple screen.">Moodimbus: Drama Weather; Apple Weather ve MET Norway kaynaklı doğrulanmış hava tahminlerini, 16 gökyüzü ruh hâli, 5 mizah seviyesi, 365 günlük Drama Defteri ve 31 yerel dille tüm Apple ekranlarında sunan kuru mizahlı hava durumu eşlikçisidir.</p>
+<div class="store-wrap">
+<a class="store" href="https://apps.apple.com/app/id6845879069" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M14.94 11.58c-.02-2.29 1.87-3.4 1.96-3.45-1.07-1.56-2.73-1.77-3.32-1.8-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.53.02-2.95.9-3.74 2.27-1.61 2.79-.41 6.91 1.14 9.17.76 1.11 1.67 2.35 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.43-.93-2.45-3.68ZM12.66 4.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.79 1.02.08 2.06-.51 2.69-1.27Z"/></svg><span><small data-en="Download on the">App Store'dan indir</small>App Store</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+<span class="store-meta" data-en="iPhone · iPad · Mac · Watch · Widgets">iPhone · iPad · Mac · Apple Watch · Widget'lar</span>
+</div>
+<div class="facts">
+<span class="chip" data-en="Apple Weather + MET Norway">Apple Weather + MET Norway</span>
+<span class="chip" data-en="16 Mimbus Moods · 5 Humor Levels">16 Mimbus Ruhu · 5 Mizah Seviyesi</span>
+<span class="chip" data-en="365-Day Drama Notebook">365 Günlük Drama Defteri</span>
+<span class="chip" data-en="31 Languages">31 Dil</span>
+</div>
+</div>
+<aside class="mimbus-card" aria-label="Mimbus">
+<div class="mimbus-sky">
+<img src="/moodimbus/mimbus.png" width="220" height="220" alt="Moodimbus maskotu Mimbus bulutu" data-alt-en="Mimbus, the deadpan Moodimbus cloud mascot">
+</div>
+<p class="mimbus-cap" data-en="Meet Mimbus — Every sky has a mood.">Mimbus ile tanış — Her gökyüzünün bir ruh hâli vardır.</p>
+<p class="mimbus-quote" data-en="“Rain again. Truly a bold creative choice by the atmosphere.”">“Yine yağmur. Atmosferden gerçekten cesur bir yaratıcı tercih.”</p>
+</aside>
+</section>
+
+<section class="section" aria-labelledby="ozellikler">
+<div class="section-head"><p class="eyebrow" data-en="01 · FEATURES">01 · ÖZELLİKLER</p></div>
+<h2 id="ozellikler" data-en="Verified data, dry theater">Doğrulanmış veri, kuru mizah</h2>
+<div class="feat">
+<div class="card">
+<span class="feat-tag" data-en="FORECAST ENGINE">TAHMİN MOTORU</span>
+<h3 data-en="Real Weather First">Önce Gerçek Hava</h3>
+<p data-en="Powered by Apple Weather and MET Norway for accurate hourly, 10-day, UV, wind, and precipitation data. Severe weather warnings stay strictly factual with zero jokes.">Saatlik ve 10 günlük tahminler, UV, rüzgar ve yağış verileri için Apple Weather ve MET Norway kaynaklarını birleştirir. Şiddetli hava uyarılarında mizah durur, yalnızca net bilgi verilir.</p>
+</div>
+<div class="card">
+<span class="feat-tag" data-en="PERSONALITY">KARAKTER</span>
+<h3 data-en="16 Mimbus Moods &amp; 5 Humor Levels">16 Mimbus Ruhu &amp; 5 Mizah Seviyesi</h3>
+<p data-en="Sixteen expressive sky moods paired with five humor intensities—from dry understatement to full dramatic commentary—with an automatic safety mode during storms.">On altı gökyüzü ruh hâli ve kuru gözlemden tam tiyatral yoruma uzanan beş mizah seviyesi. Fırtına ve tehlike anlarında güvenlik modu otomatik devreye girer.</p>
+</div>
+<div class="card">
+<span class="feat-tag" data-en="DRAMA NOTEBOOK 2.0">DRAMA DEFTERİ 2.0</span>
+<h3 data-en="Your Year in Drama">Gökyüzü Günlüğün</h3>
+<p data-en="Track every sky with a 365-day color mosaic, 48 unlockable badges, 10 progression ranks, private personal notes, and a 500-line curated anthology—saved locally on-device.">365 günlük renk mozaiği, 48 rozet, 10 rütbe, kişisel notlar ve 500 satırlık derleme antolojisiyle yılını takip et. Tüm kayıtlar yalnızca cihazında saklanır.</p>
+</div>
+<div class="card">
+<span class="feat-tag" data-en="LOCALIZED COMEDY">YERELLEŞTİRİLMİŞ MİZAH</span>
+<h3 data-en="31 Languages">31 Dil</h3>
+<p data-en="Covers English and all major European languages with 1,170+ natively adapted lines per language—written for local wit rather than robotic word-for-word translation.">İngilizce ve tüm Avrupa dillerini kapsayan 31 dil desteği; her dilde birebir çeviri yerine kültüre uyarlanmış 1.170'ten fazla özgün satır.</p>
+</div>
+<div class="card">
+<span class="feat-tag" data-en="APPLE ECOSYSTEM">APPLE EKOSİSTEMİ</span>
+<h3 data-en="Native Across Every Screen">Doğal Apple Ekosistemi</h3>
+<p data-en="Designed natively for iPhone, iPad, Mac, macOS Menu Bar, Apple Watch complications, and Pocket Drama Home &amp; Lock Screen Widgets.">iPhone, iPad, Mac, macOS Menü Çubuğu, Apple Watch kadranları ile Ana Ekran ve Kilit Ekranı Widget'ları için baştan sona doğal olarak geliştirildi.</p>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ozet">
+<div class="section-head"><p class="eyebrow" data-en="02 · AT A GLANCE">02 · ÖZET</p></div>
+<h2 id="ozet" data-en="By the numbers">Rakamlarla Moodimbus</h2>
+<div class="build">
+<div class="stat"><b>16 · 5</b><span data-en="Mimbus moods · humor levels">Mimbus ruhu · mizah seviyesi</span></div>
+<div class="stat"><b>365</b><span data-en="day mosaic &amp; 48 badges · 10 ranks">günlük mozaik · 48 rozet · 10 rütbe</span></div>
+<div class="stat"><b>31</b><span data-en="languages · 1,170+ lines each">dil · her dilde 1.170+ satır</span></div>
+<div class="stat"><b>500</b><span data-en="line Drama Notebook anthology">satırlık Drama Defteri antolojisi</span></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="abonelik">
+<div class="section-head"><p class="eyebrow" data-en="03 · MOODIMBUS PRO">03 · MOODIMBUS PRO</p></div>
+<h2 id="abonelik" data-en="Transparent plans, zero surprises">Şeffaf planlar, sıfır sürpriz</h2>
+<div class="plans">
+<div class="plan">
+<span class="plan-name" data-en="Weekly">Haftalık</span>
+<p class="plan-price" data-en="$1.99 / wk">₺39,99 / hf</p>
+<p class="plan-alts" data-en="€1.99 · ₺39,99">$1.99 · €1.99</p>
+<p class="plan-note" data-en="Full Moodimbus Pro access on iPhone, iPad, Mac, and Apple Watch billed weekly.">iPhone, iPad, Mac ve Apple Watch'ta haftalık faturalandırılan tam Moodimbus Pro erişimi.</p>
+</div>
+<div class="plan">
+<span class="plan-name" data-en="Monthly">Aylık</span>
+<p class="plan-price" data-en="$3.99 / mo">₺79,99 / ay</p>
+<p class="plan-alts" data-en="€3.99 · ₺79,99">$3.99 · €3.99</p>
+<p class="plan-note" data-en="All 16 moods, 5 humor levels, Drama Notebook 2.0, widgets, and Watch sync billed monthly.">16 ruh hâli, 5 mizah seviyesi, Drama Defteri 2.0, widget'lar ve Watch eşitlemesi dahil aylık plan.</p>
+</div>
+<div class="plan featured">
+<span class="plan-badge" data-en="7-DAY FREE TRIAL">7 GÜN ÜCRETSİZ DENEME</span>
+<span class="plan-name" data-en="Yearly">Yıllık</span>
+<p class="plan-price" data-en="$19.99 / yr">₺399,99 / yıl</p>
+<p class="plan-alts" data-en="€19.99 · ₺399,99">$19.99 · €19.99</p>
+<p class="plan-note" data-en="Best value—start with a 7-day free trial for eligible new subscribers, then yearly renewal.">En avantajlı plan—uygun yeni aboneler için 7 gün ücretsiz deneme ile başla, ardından yıllık yenilenir.</p>
+</div>
+</div>
+<p class="plan-fine" data-lang-block="tr">Abonelikler mevcut dönemin veya deneme süresinin bitiminden en az 24 saat önce iptal edilmediği sürece Apple Hesabınız üzerinden otomatik yenilenir. Yerel mağaza vergi ve kur farkları App Store ödeme ekranında onay öncesi gösterilir. Ayrıntılar için <a href="/moodimbus/terms/">Kullanım Koşulları</a> ve <a href="/moodimbus/privacy/">Gizlilik Politikası</a> sayfalarını inceleyin.</p>
+<p class="plan-fine" data-lang-block="en" hidden>Subscriptions renew automatically via your Apple Account unless canceled at least 24 hours before the end of the current period or free trial. Exact local pricing is always displayed in the App Store sheet before confirmation. See <a href="/moodimbus/terms/?lang=en">Terms of Use</a> and <a href="/moodimbus/privacy/?lang=en">Privacy Policy</a> for full details.</p>
+
+<div class="dl-banner">
+<div>
+<h3 data-en="Moodimbus: Drama Weather on the App Store">Moodimbus: Drama Weather App Store'da</h3>
+<p data-en="Get verified forecasts from Apple Weather &amp; MET Norway with Mimbus on iPhone, iPad, Mac, and Apple Watch.">Apple Weather ve MET Norway doğruluğunu Mimbus'un kuru mizahıyla iPhone, iPad, Mac ve Apple Watch'una taşı.</p>
+</div>
+<a class="store" href="https://apps.apple.com/app/id6845879069" target="_blank" rel="noopener"><span data-en="Download on App Store ↗">App Store'dan indir ↗</span></a>
+</div>
+
+<div class="legal-links">
+<a class="btn ghost" href="/moodimbus/support/" data-en="Support &amp; FAQ">Destek ve SSS</a>
+<a class="btn ghost" href="/moodimbus/privacy/" data-en="Privacy Policy">Gizlilik Politikası</a>
+<a class="btn ghost" href="/moodimbus/terms/" data-en="Terms of Use (EULA)">Kullanım Koşulları (EULA)</a>
+</div>
+</section>
+
+<nav class="pnav" aria-label="Diğer projeler">
+<a class="pn prev" href="/hush/"><span class="pn-k">← <span data-en="PREVIOUS PROJECT">ÖNCEKİ PROJE</span></span><span class="pn-n">Hush.</span></a>
+<a class="pn next" href="/canim-kendim/"><span class="pn-k"><span data-en="NEXT PROJECT">SONRAKİ PROJE</span> →</span><span class="pn-n">Canım Kendim</span></a>
+</nav>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<span>© 2026 Ali Emre Büyükkol · buyukkol.com</span>
+<div class="foot-links">
+<a href="/moodimbus/privacy/" data-en="Privacy">Gizlilik</a>
+<a href="/moodimbus/terms/" data-en="Terms">Koşullar</a>
+<a href="/moodimbus/support/" data-en="Support">Destek</a>
+<a href="/index.html" data-en="Back to woods">Ormana dön</a>
+</div>
+</div>
+</footer>
+<script src="/moodimbus/legal.js"></script>
+</body>
+</html>
