@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "name": "SUÇÜSTÜ!",
+  "international_name": "CAUGHT! Spot the Culprit",
+  "category": "Game / Puzzle / Observation / Reflex",
+  "platforms": ["iOS", "watchOS"],
+  "bundle_ids": {
+    "ios": "com.example.sucustu.proto3d",
+    "watchos": "com.example.sucustu.proto3d.watchkitapp"
+  },
+  "offline_playable": true,
+  "storefront_locales": 39,
+  "in_app_languages": ["tr", "en", "de", "fr", "es", "it", "pt-BR", "ru", "ja", "ko", "zh-Hans"],
+  "content": {
+    "levels": 256,
+    "main_campaign_levels": 206,
+    "niche_levels": 50,
+    "niche_chapters": 10,
+    "worlds": 10,
+    "regions": 70,
+    "biomes": 24,
+    "mechanics": 16,
+    "companions": 50,
+    "ringleaders": 10
+  },
+  "apple_watch": {
+    "included": true,
+    "free_preview_catches": 3,
+    "paid_unlock_product_id": "com.example.sucustu.watch",
+    "included_in_club": true,
+    "sync_mechanism": "WatchConnectivity"
+  },
+  "links": {
+    "homepage": "https://buyukkol.com/sucustu/",
+    "llms_txt": "https://buyukkol.com/sucustu/llms.txt",
+    "llms_full_txt": "https://buyukkol.com/sucustu/llms-full.txt",
+    "privacy": "https://buyukkol.com/sucustu/privacy/",
+    "support": "https://buyukkol.com/sucustu/support/",
+    "challenge_template": "https://buyukkol.com/sucustu/c/{levelID}-{seed}"
+  }
+}

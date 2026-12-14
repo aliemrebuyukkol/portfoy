@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "HZYW292BTJ.com.example.sucustu.proto3d",
+          "HZYW292BTJ.com.example.sucustu"
+        ],
+        "components": [
+          {
+            "/": "/sucustu/c/*",
+            "comment": "Deterministic ChallengeLink deep links"
+          }
+        ]
+      }
+    ]
+  }
+}

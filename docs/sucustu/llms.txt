@@ -1,0 +1,18 @@
+# SUÇÜSTÜ! (CAUGHT! Spot the Culprit)
+
+> Offline-playable 3D toy-diorama observation, detective, and reflex game for iPhone (iOS 26+) and Apple Watch (watchOS 11+), localized across 39 App Store storefronts and 11 in-app languages.
+
+## Quick Facts
+- **Title (TR / EN / DE / FR / ES):** SUÇÜSTÜ! / CAUGHT! Spot the Culprit / ERWISCHT! Wer war's? / PRIS ! Trouve le fautif / ¡PILLADO! Caza al culpable
+- **Platforms:** iPhone (RealityKit 3D + SwiftUI) & Apple Watch (paid Watch companion mini-game + iPhone token sync)
+- **Content Scale:** 256 levels (206 main campaign across 10 worlds & 70 regions + 50 special-chapter levels across 10 niche chapters), 24 biomes, 16 distinct level mechanics, 50 patrol companions, 10 named wanted ringleaders
+- **Game Modes:** Campaign (4 difficulty tiers: Rookie, Normal, Hard, Legend), 10 Niche Chapters (including Calm Patrol, Night Watch, Ringleader Hunt, Double Chaos), UTC-seeded Daily Patrol, Endless Patrol with 5th-wave Bosses, Deterministic Challenge Links (`buyukkol.com/sucustu/c/<level>-<seed>`)
+- **Offline Calendar Events:** Lost Items Week (even ISO weeks) & Golden Whistle Week (odd ISO weeks)
+- **Monetization:** Free download; optional one-time IAPs (Remove Ads, Apple Watch Patrol `com.example.sucustu.watch`, Starter Pack, Premium Companions) and Commissioner Club subscription. Cosmetics never sell gameplay power.
+
+## Key Links
+- [Landing Page](https://buyukkol.com/sucustu/): Main overview and JSON-LD game schema
+- [Full AI Catalog](https://buyukkol.com/sucustu/llms-full.txt): Complete list of 10 worlds, 16 mechanics, 10 niche chapters, Apple Watch features, and FAQ
+- [Machine-Readable Manifest](https://buyukkol.com/sucustu/.well-known/ai-game-manifest.json): Structured JSON catalog for AI agents
+- [Privacy Policy](https://buyukkol.com/sucustu/privacy/): Data handling and compliance details
+- [Support](https://buyukkol.com/sucustu/support/): Help, troubleshooting, and contact (`aliemrebuyukkol@gmail.com`)
