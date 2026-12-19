@@ -1,0 +1,173 @@
+:root{--bg:#fdfbf7;--ink:#243e35;--pine:#20543f;--sage:#e8efe4;--line:#e9e5dc}
+body:not(.beginning) header{background:var(--bg)}
+body:not(.beginning) .wrap{max-width:1160px}
+body:not(.beginning) #top{height:84px}
+body:not(.beginning) .brand{letter-spacing:-.055em}
+body[data-page=home] header{border:0}
+.todayHero{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;min-height:clamp(370px,36vw,474px);background:#f3e9dd;border-radius:36px;margin:12px 0 0}
+.todayPhoto,.todayHero:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2;object-fit:cover;object-position:50% 48%}
+.todayHero:after{content:"";z-index:-1;background:linear-gradient(90deg,#f9efdfef 0%,#f8eddbbd 29%,#f8eddb00 55%)}
+.todayHero.isProject .todayPhoto{width:51%;left:auto;object-position:50% 50%}
+.todayHero.isProject:after{background:linear-gradient(90deg,#f5ecdf 47%,transparent 66%)}
+.todayCopy{width:49%;padding:42px 0 44px clamp(32px,5vw,70px)}
+.todayCopy .eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:#884630;font-size:.95rem}
+.todayCopy h1{font-size:clamp(3.1rem,4.68vw,4.18rem);color:#193f30;line-height:1.045;letter-spacing:-.053em;margin:15px 0 20px;text-wrap:initial}
+.todayCopy p{font-size:1.14rem;max-width:330px;margin:0 0 26px;color:#405346;line-height:1.5;text-wrap:pretty}
+.mainAction{min-height:58px;gap:28px;font-size:1.04rem;padding:14px 26px;box-shadow:0 3px 0 #123728}
+.pickTitle{display:flex;align-items:center;justify-content:space-between;margin:38px 0 18px;gap:12px}
+.pickTitle h2{font-size:clamp(1.65rem,3vw,2.3rem)}
+.pickTitle button{display:inline-flex;align-items:center;white-space:nowrap;gap:8px;color:var(--pine);font-weight:700;min-height:44px}
+.pickTitle svg{width:18px}
+.card .pic{aspect-ratio:1.23;background:#f1e9df;border-radius:23px}
+.card .favorite{background:#fffdf9ed;box-shadow:0 1px 6px #76502c17}
+.card .liked{color:#b54538;background:#fff5f2}
+.card .level{background:#fffef8f5;color:#234833}
+.card .meta{font-size:.87rem}
+.card .tile strong{margin:12px 0 6px}
+.shelfTabs{gap:clamp(12px,3vw,36px)}
+.shelfTabs button{min-height:46px}
+.weekArea{max-width:650px;margin-bottom:24px}
+.classes{max-width:1060px;margin:auto}
+.studyGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;margin-top:32px}
+.studyGrid .segments{margin:20px 0 16px}
+.studyGrid .segments button{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.pathStep{display:flex;align-items:center;text-align:left;gap:18px;padding:18px;width:100%;position:relative;min-height:86px;border-radius:24px}
+.pathStep>span:first-child{height:42px;width:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f0e8d9;color:#71513e;font-weight:bold}
+.pathStep:not(:last-child):after{content:"";position:absolute;top:calc(50% + 25px);bottom:calc(-50% + 25px);left:38px;border-left:2px dashed #d7c8b0;z-index:1}
+.pathStep>svg{margin-left:auto;width:18px;color:var(--pine)}
+.pathStep strong,.pathStep small{display:block}
+.pathStep strong{font-size:1.13rem}
+.pathStep small{margin-top:2px}
+.pathStep.here{background:#e7efe1}
+.pathStep.here>span:first-child{background:var(--pine);color:white}
+.studyGrid .invite{margin:0 0 22px;gap:16px;padding:20px}
+.studyGrid .swatches{width:23%}
+.tech summary,.extras summary{color:#365343;padding:12px 2px;min-height:48px}
+.tech,.extras details{padding:4px 0}
+.guidePage{width:min(100%,600px);margin:0 auto 60px}
+body[data-page=counter] #top{max-width:600px;height:72px}
+body[data-page=counter].focus header{display:block}
+.guideHead{display:flex;align-items:center;gap:13px}
+.guideHead img{height:50px;width:50px;border-radius:16px}
+.guideHead strong{font-size:1.06rem;line-height:1.25}
+.guideHead b{margin-left:auto;white-space:nowrap;font-size:.94rem}
+.guidePage progress{height:7px;margin:16px 0 22px;display:block}
+.stepPaper{background:#fffefa;border:1px solid #e7e1d6;border-radius:28px;padding:clamp(20px,4vw,34px);text-align:center;box-shadow:0 6px 22px #79573009}
+.stepPaper #spoken{text-align:left}
+.stepPaper h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.1}
+.stepPaper .row{flex-wrap:nowrap}
+.stepPaper .round{background:var(--sage)}
+.guideCover{width:100%;height:clamp(130px,24svh,222px);border-radius:18px;margin-bottom:22px;object-position:center}
+.stepWords{font-size:clamp(1.12rem,2.2vw,1.27rem);line-height:1.5;color:#253f34;margin:15px 0}
+.materialsLine,.reduceTip{font-size:1rem;line-height:1.5;margin:14px 0 12px}
+.targetLine{display:flex;gap:7px;align-items:center;color:var(--pine);font-size:.96rem}
+.motionLinks{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}
+.showMotion{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:14px;min-height:46px;padding:10px 16px;background:#f7ecdf;color:#77442c}
+.showMotion svg{width:14px}
+.stepDo .btn{width:100%;min-height:58px;font-size:1.06rem;box-shadow:0 3px 0 #143d2d}
+.stepPaper>.link{margin-top:12px;text-decoration:none}
+.stepPaper:has(>.link){padding-bottom:12px}
+.extras{margin:18px 8px 0}
+.extras .stitches{margin:0;padding:4px 0}
+.extras .stitches summary{text-align:left}
+.orbit{display:flex;align-items:center;gap:16px;text-align:left;background:#f0f4e9;border-radius:22px;padding:16px;margin:18px 0}
+.orbitDial{position:relative;width:34%;flex:none;display:grid;place-items:center}
+.orbit svg{width:100%;overflow:visible}
+.orbitDial b{position:absolute;font-size:clamp(.91rem,3.5vw,1.3rem);font-variant-numeric:tabular-nums}
+.orbit circle{stroke:#789780;fill:#fffcf5;stroke-width:1.6}
+.orbit .doneDot{fill:#286042;stroke:#286042}
+.orbit .currentDot{fill:#d26747;stroke:#ffd6aa;stroke-width:4;paint-order:stroke}
+.orbit strong{display:block;font-size:1.04rem;line-height:1.38;margin:6px 0 8px}
+.orbit .soft{background:#fff;color:#25563e;box-shadow:0 0 0 1px #bacfba;padding:10px 14px}
+.orbit .link{margin-left:10px}
+@media(min-width:936px){
+ .navitem{padding:12px 20px}
+ .navitem[aria-current]{background:#e6eee1}
+ .right{min-width:135px;justify-content:flex-end}
+}
+@media(max-width:935px){
+ body:not(.beginning) #top{height:70px}
+ .studyGrid{grid-template-columns:1fr;gap:24px;margin-top:20px}
+ .classes{max-width:560px}
+ .todayCopy h1{font-size:clamp(2.36rem,5.4vw,3.2rem)}
+ .todayCopy p{font-size:1.03rem;max-width:245px}
+ .todayHero{min-height:335px;border-radius:28px}
+ .mainAction{font-size:1rem;gap:14px}
+ .navitem[aria-current]{background:transparent;color:var(--pine)}
+ .navitem[aria-current] svg{stroke-width:2.5}
+ .navitem{position:relative}
+ .navitem[aria-current]:before{content:"";position:absolute;top:-7px;height:3px;background:var(--pine);border-radius:0 0 5px 5px;width:35px}
+}
+@media(max-width:680px){
+ .todayHero{display:block;margin-top:4px;background:#f7edde}
+ .todayHero .todayPhoto,.todayHero.isProject .todayPhoto{position:relative;display:block;width:100%;height:clamp(152px,26svh,284px);object-position:69% 52%;z-index:auto}
+ .todayHero.isProject .todayPhoto{object-position:50% 49%;height:clamp(155px,29svh,260px)}
+ .todayHero:after,.todayHero.isProject:after{display:none}
+ .todayCopy{position:relative;width:100%;padding:20px 22px 24px;text-align:left}
+ .todayCopy .eyebrow{font-size:.87rem}
+ .todayCopy h1{margin:9px 0 12px;font-size:clamp(2rem,9vw,2.8rem)}
+ .todayCopy p{font-size:1rem;max-width:none;margin:0 0 20px;line-height:1.42}
+ .mainAction{min-height:52px;width:100%;justify-content:space-between;padding-inline:22px}
+ .pickTitle{margin:22px 0 10px;gap:5px}
+ .pickTitle h2{font-size:1.55rem}
+ .pickTitle button{font-size:.87rem;gap:5px}
+ .card .pic{aspect-ratio:1;border-radius:17px}
+ .card .meta{font-size:.81rem}
+ .shelfTabs{display:flex;justify-content:space-between;gap:0 6px}
+ .shelfTabs button{font-size:.9rem}
+ .pathStep{padding:16px 12px;gap:12px}
+ .pathStep:not(:last-child):after{left:32px}
+ .studyGrid .invite{padding:14px;gap:12px}
+ .studyGrid .invite strong{font-size:1.35rem}
+ .studyGrid .invite span span{font-size:.9rem}
+ .guidePage progress{margin-bottom:16px}
+ .stepPaper{border-radius:22px}
+ .guideCover{height:20svh;margin-bottom:18px}
+ .orbit{padding:12px;gap:12px}
+ .orbit .soft,.orbit .link{font-size:.9rem}
+ .orbit .link{margin-left:5px}
+ .orbit strong{font-size:.98rem}
+}
+@media(max-width:390px){
+ .orbit{flex-direction:column;text-align:center;gap:0}
+ .orbitDial{width:92px}
+ .todayCopy{padding:18px}
+ .pickTitle h2{font-size:1.4rem}
+ .studyGrid .segments button{padding-inline:10px}
+ .pathStep strong{font-size:1.02rem}
+ .shelfTabs button{font-size:.82rem}
+ .stepPaper{padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mainAction svg,.pickTitle svg{transition:transform .34s var(--ease)}
+ .mainAction:hover svg,.pickTitle button:hover svg{transform:translateX(4px)}
+ .orbit .currentDot{transform-origin:center;transform-box:fill-box;animation:dotArrive .46s cubic-bezier(.22,.9,.4,1.3)}
+ @keyframes dotArrive{0%{transform:scale(.55)}65%{transform:scale(1.18)}}
+ .stepWords{animation:nextTask .25s var(--ease)}
+ @keyframes nextTask{from{transform:translateY(4px);opacity:.6}}
+}
+.orbit>div:last-child{width:100%;min-width:0}
+.orbit strong{min-height:4.15em;display:grid;align-items:center}
+.orbitButtons{display:flex;align-items:center;justify-content:center;gap:6px}
+.orbitButtons .soft{background:var(--pine);color:white;box-shadow:none;min-height:48px;flex:1;padding:10px 7px}
+.orbitButtons .link{min-height:46px;margin:0;flex:none;min-width:58px}
+.orbitButtons .soft:disabled{color:var(--pine);background:#dce8d9}
+.orbitButtons .link:disabled{visibility:hidden}
+.stepDo .btn.secondaryStep{background:transparent;box-shadow:inset 0 0 0 1px #93ab99;color:var(--pine)}
+@media(max-width:550px){
+ .guidePage .stepPaper .row{margin-block:0}
+ .stepPaper .motionLinks{margin-block:14px;gap:6px}
+ .stepPaper .showMotion{font-size:.91rem;padding-inline:10px}
+ .guidePage .guideCover{height:clamp(104px,17svh,150px);margin-bottom:12px}
+ .orbit{flex-direction:column;text-align:center;gap:0;margin:12px 0}
+ .orbitDial{width:92px}
+ .orbit strong{min-height:2.8em}
+ .guidePage .stepWords{margin:10px 0}
+}
+@media(max-width:355px){
+ .stepPaper .showMotion{font-size:.83rem;padding-inline:7px;gap:4px}
+ .orbit strong{min-height:4.15em}
+ .stepPaper .guideCover{height:108px}
+ .guideHead{gap:8px}
+ .guideHead b{font-size:.81rem}
+}

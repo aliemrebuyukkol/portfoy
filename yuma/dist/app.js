@@ -1,4 +1,7 @@
-import {shelves,choices,results,controls,activeCount,goalName,lessonFor,target,chapter,previewRows,browseRow,gaugeText,terms,practiceLink} from './shelf.js'
+import {landing,roadmap} from './path.js'
+import {counterScreen,quickLesson,mountQuick,endings,updateSpiral} from './coach.js'
+let howId=0,howStep=0
+import {shelves,choices,results,controls,activeCount,goalName,chapter,previewRows,browseRow,gaugeText,terms,practiceLink} from './shelf.js'
 let options=choices(),limit=12,returnTo=null
 import {miniPage,miniHeader,mountMini,keepsake} from './mini.js'
 import {updateMini,ROWS,lastStage} from './mini-steps.js'
@@ -8,9 +11,9 @@ import {drawPrize} from './row-art.js'
 import {firstHeader,firstPage,mountFirst,advance} from './first.js'
 import {projects,firstProject,types,lessons,stitchGoal,adjustable} from './catalog.js'
 import {key,stamp,week,initial,blank,completed,coins,move,finish,finishLesson,track,restore,toggle,decor,furnish} from './model.js'
-import {icon,logo,sun,wool} from './art.js'
+import {icon,logo,wool} from './art.js'
 import {guides,tracks,handed,practice} from './guides.js'
-import {hasHands,completeGrip,won,gripCount,gripTotal} from './grips.js'
+import {completeGrip,won,gripTotal} from './grips.js'
 import {mountPlayer,playerMarkup} from './player.js'
 import {invitation,rehearsal,patterns,attempt,recommended,stitches as techniques} from './rehearsal.js'
 let disposePlayer,pattern=0,placed=false
@@ -34,7 +37,7 @@ function save(){
  catch{warn('Kayıt yapılamadı. Tarayıcı depolamasını kontrol et ve profilinden yedek al.')}
 }
 function resumePage(){
- return state.making?'mini':state.row.active?'row':state.first.active?'first':'home'
+ return state.making?'mini':state.row.active?'row':state.first.active&&state.first.at?'first':'home'
 }
 let firstEarned=0
 let page=resumePage(),filter='all',query='',lesson=0,step=0,origin='',focusMode=false
@@ -66,8 +69,14 @@ function close(){
  modal.close()
  if(lastFocus)document.querySelector('[data-act="'+lastFocus+'"]')?.focus({preventScroll:true})
 }
-const tabs=[['home','home','Bugün'],['learn','book','Öğren'],['projects','basket','Projelerim'],['studio','shop','Atölyem']]
+const tabs=[['home','home','Ana sayfa'],['learn','book','Dersler'],['projects','basket','Tarifler'],['studio','shop','Atölyem']]
 function header(){
+ if(page==='counter'||page==='how'){
+  const how=page==='how'
+  $('#top').innerHTML=btn(how?'counter':'home',how?'‹ Örgüme dön':'‹ Ana sayfa','walkBack')+
+  (how?handSwitch():btn('projects','Tarifler','skipFirst'))
+  return
+ }
  if(page==='mini'){
   $('#top').innerHTML=miniHeader(state,handSwitch(),miniHelp)
   return
@@ -89,8 +98,7 @@ function header(){
  const active=['drill','lesson'].includes(page)?'learn':page==='counter'?'projects':page
  $('#top').innerHTML=btn('home',logo+'yuma','brand','aria-label="Yuma ana sayfa"')+
  '<nav aria-label="Ana menü">'+tabs.map(([k,s,t])=>btn(k,icon(s,21)+t,'navitem',active===k?'aria-current="page"':'')).join('')+'</nav>'+
- `<div class="right">${btn('points',icon('yarn',23)+coins(state),'points','aria-label="'+coins(state)+' yün puanı"')}
- ${round('favorites','heart','Kaydettiklerim')}${btn('profile','<img src="assets/cat.webp" alt="">','avatar','aria-label="Profilim"')}</div>`
+ `<div class="right"> ${round('favorites','heart','Favorilerim')}${btn('profile','<img src="assets/cat.webp" alt="">','avatar','aria-label="Profilim"')}</div>`
 }
 function card(i){
  const p=projects[i], saved=state.saved.includes(i), w=state.work[i]
@@ -98,7 +106,7 @@ function card(i){
  <button class="tile" data-act="detail:${i}">
  <span class="pic"><img loading="lazy" decoding="async" src="${photo(p)}" alt="" class="${i?'':'coaster'}">
  <span class="level l${i}">${w?w.ended?'Tamamlandı':w.row+' / '+w.total+' '+p.unit:p.level}</span></span>
- <strong>${p.name}</strong><small class="designName">${p.design}</small>${meta(p)}${w?progress(pct(w)):''}</button>
+ <strong>${p.name}</strong>${meta(p)}${w?progress(pct(w)):''}</button>
  ${btn('save:'+i,icon('heart',19,saved),'favorite '+(saved?'liked':''),`aria-pressed="${saved}" aria-label="${p.name} kaydet"`)}</article>`
 }
 function weekly(){
@@ -117,48 +125,7 @@ function suggestion(){
  }
  return list.find(i=>!state.learned.includes(i))??list[0]
 }
-function rowCard(tool){
- const r=state.row,n=r.at[tool],done=n===endAt(tool)
- const title=tool?'Üç zincire iki sık iğne ör':'Üç ilmeği düz ör'
- return `<button type="button" class="starterCard" data-act="openRow:${tool}"><span class="play">${icon(done?'check':'play',19,true)}</span><span><small>${done?'İLK SIRAM · TEKRAR ET':n?'KALDIĞIN YERDEN':'İLK SIRAM'}</small><strong>${title}</strong></span><span aria-hidden="true">→</span></button>`
-}
-function currentCard(){
- if(projects[state.current].mini&&state.work[state.current]&&!state.work[state.current].ended)return ''
- const t=state.row.tool
- const pending=[t,1-t].find(i=>state.row.at[i]>0&&state.row.at[i]<endAt(i))
- if(pending!==undefined)return rowCard(pending)
- if(state.first.at!==16)return starterCard()
- return state.row.won.includes(state.first.tool)?'':rowCard(state.first.tool)
-}
-function starterCard(){
- const f=state.first
- const name=f.at===0?'İlk ilmeğini birlikte atalım':f.at===7?'Şiş veya tığ seç':f.at===16?'İlk dersin tamamlandı':f.at<7?'İlk düğüm':f.tool?'İlk zincir':'İlk ilmek'
- return `<button type="button" class="starterCard" data-act="first"><span class="play">${icon(f.at===16?'check':'play',19,true)}</span><span><small>${f.at===0?'HİÇ BİLMİYORUM':f.at===16?'SIFIRDAN ÖRGÜ':'KALDIĞIN YERDEN'}</small><strong>${name}</strong></span><span aria-hidden="true">→</span></button>`
-}
-function home(){
- let id=state.current
- if(state.work[id]?.ended){
-  id=projects.findIndex((_,i)=>state.work[i]&&!state.work[i].ended)
-  if(id<0)id=projects.findIndex((_,i)=>!state.work[i])
- }
- if(!state.work[id]&&state.row.won.includes(state.track)&&!state.work[firstProject(state.track)])id=firstProject(state.track)
- const i=id<0?state.current:id,p=projects[i],w=state.work[i]??blank(i),j=suggestion()
- return `<div class="greeting row"><h1>Merhaba${state.name?', '+esc(state.name):''} ${sun}</h1>
- <span class="date">${icon('calendar',18)} ${new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})}</span></div>
- ${currentCard()}
- <div class="overview">
- <section class="hero ${i?'other':''}"><img src="${photo(p)}" alt="" fetchpriority="high">
- <div class="intro"><span class="kicker">${icon(p.type?'hook':'needles',17)} ${w.ended?'Biten projen':state.work[i]?'Devam eden proje':'Proje önerisi'}</span>
- <h2>${i?p.name:'Adaçayı<br>Bardak Altlığı'}</h2>
- <div class="meter"><div class="row"><span>${w.row} / ${w.total} ${p.unit}</span><b>%${pct(w)}</b></div>${progress(pct(w))}</div>
- ${btn((state.work[i]||p.mini?'start:':'detail:')+i,icon('play',16,true)+(w.ended?'Eserini gör':state.work[i]?'Örmeye devam et':'Projeyi incele'))}
- </div></section>
- <aside>${weekly()}<button class="next" data-act="lesson:${j}">
- <img src="assets/${state.track?'item4':'item5'}.webp" alt=""><span><small>${state.learned.includes(j)?'Tekrar zamanı':hasHands(j)?'El hareketleri':'3B ders'}</small>
- <strong>${lessons[j].name}</strong><span class="meta">${types[state.track]} · 3 adım</span></span><span class="play">${icon('play',16,true)}</span></button></aside></div>
- <button class="shelfDoor" data-act="discover"><span class="doorPhotos">${[14,34,39].map(k=>`<img src="${photo(projects[k])}" alt="" loading="lazy">`).join('')}</span><span><strong>Tarifleri keşfet</strong><small>${projects.length} proje · Şiş ve tığ</small></span><span aria-hidden="true">→</span></button>
- ${state.demo?'<p class="demo">Örnek profil ve ilerleme · '+link('personal','Kendi atölyeni başlat')+'</p>':''}`
-}
+function home(){return landing(state,card)}
 function gallery(){
  const ids=results(state,filter,query,options)
  const empty=query||activeCount(options)
@@ -174,7 +141,7 @@ function refreshShelf(){
  $('#choiceCount').textContent=activeCount(options)?' · '+activeCount(options):''
 }
 function library(){
- return `<div class="heading row"><h1>Projelerim</h1></div>
+ return `<div class="heading row"><h1>Tarifler</h1></div>
  <div class="shelfTabs">${Object.entries(shelves).map(([id,title])=>btn('filter:'+id,title,id===filter?'selected':'','aria-pressed="'+(id===filter)+'"')).join('')}</div>
  <div class="shelfBar">
  <label class="search">${icon('search')}<input type="search" id="search" placeholder="Tarif veya desen ara" aria-label="Tarif ara" value="${esc(query)}"></label>
@@ -188,21 +155,22 @@ function detail(i){
  const p=projects[i],w=state.work[i]
  open(p.name,`<img class="cover ${i>=12?'bookCover':i?'':'coaster'}" alt="" src="${photo(p)}">
  ${meta(p)}<p>${p.level} · ${p.design} · ${w?.total||p.rows} ${p.unit}</p>
- ${btn('start:'+i,w?w.ended?'Tamamlanan projeyi gör':'Örmeye devam et':'Projeyi başlat','btn full')}
- <h3>Malzemeler</h3><p>${p.tools}</p><h3>Hazırlık</h3><p>${p.prep}</p>${gaugeText(p)}
+ ${btn('start:'+i,w?w.ended?'Tamamlanan projeyi gör':'Örmeye devam et':'Adım adım başla','btn full')}
+ <h3>Yanına al</h3><p>${p.tools}</p><details><summary>Hazırlık ve ölçü</summary><p>${p.prep}</p>${gaugeText(p)}</details>
  ${previewRows(p,w?.total??p.rows)}${terms(p)}${practiceLink(p)}<p class="hint">Ölçü, ip ve el sıkılığına göre değişir. Süreler yaklaşık, görseller temsilidir.</p>
- <h3>İlgili teknikler</h3><div class="chips">${p.lessons.map(lessonLink).join('')}</div>`)
+ <details><summary>İlgili teknikler</summary><div class="chips">${p.lessons.map(lessonLink).join('')}</div></details>`)
 }
 function learn(){
  const list=tracks[state.track],n=list.filter(i=>state.learned.includes(i)).length
- return `<div class="heading row"><h1>Örgü okulu</h1>${handSwitch()}</div>
- ${starterCard()}
- <div class="split"><section class="panel"><div class="segments">${types.map((x,i)=>btn('track:'+i,x,i===state.track?'chosen':'','aria-pressed="'+(i===state.track)+'"')).join('')}</div>
- ${rowCard(state.track)}
- <div class="row heading"><h2>Teknikler</h2><b>${n} / ${list.length}</b></div>${progress(Math.round(100*n/list.length))}
+ return `<section class="classes"><div class="heading row"><h1>Dersler</h1>${handSwitch()}</div>
+ <div class="studyGrid">
+ <div><h2>İlk projene giden yol</h2>
+ <div class="segments">${types.map((x,i)=>btn('track:'+i,icon(i?'hook':'needles',18)+x,i===state.track?'chosen':'','aria-pressed="'+(i===state.track)+'"')).join('')}</div>
+ ${roadmap(state)}</div>
+ <section>${invitation(state)}<details class="tech"><summary>Teknikleri tek tek öğren · ${n} / ${list.length}</summary>
  ${list.map((i,k)=>`<button class="list" data-act="lesson:${i}"><span class="num ${state.learned.includes(i)?'yes':''}">${state.learned.includes(i)?icon('check'):k+1}</span>
- <span><strong>${lessons[i].name}</strong><span class="meta">${state.learned.includes(i)?'Tekrar et':state.lessonSteps[i]?'Kaldığın yerden devam et':'3B anlatım · 30 yün puanı'}</span>${hasHands(i)?'<small class="gripProgress">Eller · '+gripCount(state,i)+'/3 görsel soru</small>':''}</span>${icon('play',17)}</button>`).join('')}</section>
- <section>${invitation(state)}<h2>Uygulayarak öğren</h2><p>İlk projen için ihtiyacın olan teknikleri sırayla dene.</p>${card(firstProject(state.track))}</section></div>`
+ <span><strong>${lessons[i].name}</strong><span class="meta">${state.learned.includes(i)?'Tekrar et':state.lessonSteps[i]?'Kaldığın yerden devam et':'3 hareket'}</span></span>${icon('play',17)}</button>`).join('')}</details>
+ <details class="tech"><summary>Birine örgü öğretiyorum</summary><p>Karşılıklı oturmak yerine yan yana oturun. Hareketi yavaşça bir kez göster. Sonra ipi ona bırak ve kendi hızında denemesini bekle.</p><p>Tarifin içinde “Birine öğretiyorum” bölümünü aç. Her adım için kısa bir açıklama ve birlikte kontrol edebileceğiniz bir sonuç bulacaksın.</p>${link('detail:48','Peçete halkasını birlikte ör')}</details></section></div></section>`
 }
 function lessonPage(){
  const l=lessons[lesson],steps=guides[lesson]
@@ -233,37 +201,15 @@ function stitches(p,w){
  ${link('stitch:0','Sayımı sıfırla')}</details>`
 }
 function counter(){
- const i=state.current,p=projects[i],w=state.work[i]
- const full=w.row===w.total
- const instruction=w.ended?'Bu proje tamamlandı. '+p.end:full?p.end:p.work(w.row+1)
- const relevant=full?(p.finishLesson??(p.type?9:i===7?11:4)):([2,10,7,2,7,7,10,11,12,13][i]??lessonFor(p,w.row+1))
- const controls=`<section class="panel count"><div class="row">${btn('focus',icon('expand')+(focusMode?'Odaktan çık':'Odak modu'),'soft')}${speechButton()}</div>
- <p class="kicker">Tamamlanan ${p.unit}</p>
- <div class="total" aria-live="polite">${w.row}<span> / ${w.total}</span></div>${progress(pct(w))}
- <p id="spoken"><b>${w.ended?'Bitti':full?'Son dokunuş':chapter(p,w.row+1)} · </b>${instruction}</p>
- ${!w.ended?`<div class="actions">${btn('minus',icon('minus',26),'soft','aria-label="Geri al" '+(!w.row?'disabled':''))}
- ${full?btn('finish',icon('check')+'Projeyi bitir'):btn('plus',icon('plus',26)+({sıra:'Sıra',tur:'Tur',adım:'Adım'}[p.unit])+' tamam')}</div>
- ${!focusMode?btn('lesson:'+relevant,icon('play',15,true)+lessons[relevant].name+' · Hareketi izle','soft howto'):''}
- <div class="row wrapline">${link('adjust','Sayacı düzelt')}${link('mark',w.mark===w.row?'İşareti kaldır':'İşaret koy')}</div>
- ${w.mark!==null?btn('revert','İşarete dön · '+w.mark,'soft'):''}
- ${full?'':stitches(p,w)}`:btn('projects','Projelerime dön')}
- </section>`
- return `<div class="row heading"><h1>${p.name}</h1>${!focusMode?link('projects','Projelerim'):''}</div>
- <div class="${focusMode?'single focused':'split'}">${controls}
- ${focusMode?'':`<section class="panel">
- <div class="summary"><img src="${photo(p)}" alt="" class="${i?'':'coaster'}"><div>${meta(p)}<p>${full?'Son hedef':chapter(p,w.row+1)} · ${target(p,Math.min(w.row+1,w.total))}</p></div></div>
- <details ${!w.row?'open':''}><summary>Malzemeler ve hazırlık</summary><p>${p.tools}</p><p>${p.prep}</p>${gaugeText(p)}</details>
- ${terms(p)}
- <details><summary>Bir yerde takıldım</summary><p>${p.type?'Dönüş zincirini sayma. İlk ve son ilmeğe işaret koy.':'Şişteki ilmekleri say. Düşen ilmeği bir işaretleyiciyle sabitle. Fazlalık varsa yanlışlıkla ip doladığın yeri kontrol et.'} Emin değilsen son doğru noktaya kadar kontrollü sök, ardından sayacı düzelt.</p>
- <div class="chips">${p.lessons.map(lessonLink).join('')}</div></details>
- <label>Proje notların<textarea id="note" maxlength="1500" placeholder="İp numarası, şiş ölçüsü, kaldığın yer…">${esc(w.note)}</textarea></label><small id="noteStatus">Bu cihazda tutulur</small></section>`}
- </div>`
+ const w=state.work[state.current],p=projects[state.current]
+ const notes=`<label>Notlarım<textarea id="note" maxlength="1500" placeholder="İp, ölçü, kaldığım yer…">${esc(w.note)}</textarea></label><small id="noteStatus">Bu cihazda tutulur</small>`
+ return counterScreen(state,focusMode,speechButton(),!p.counts&&w.row<w.total&&w.ready!==false?stitches(p,w):'',notes)
 }
 
 function studio(){
  const on=i=>state.placed.includes(i)
  return `<div class="heading row"><h1>Atölyem</h1>${btn('points',icon('yarn')+coins(state)+' yün puanı','soft')}</div>
- ${wardrobe(state.row)}
+ <div class="weekArea">${weekly()}</div>${wardrobe(state.row)}
  <div class="studio">
  <div><div class="room ${on(2)?'dusk':''}"><img src="assets/room.webp" alt="Penceresi bahçeye açılan örgü atölyesinde uyuyan kedi">
  ${on(0)?'<svg viewBox="0 0 600 140" class="lights"><path d="M0 0Q150 150 300 0Q450 150 600 0" stroke="#715035" fill="none" stroke-width="2"/>'+
@@ -295,12 +241,14 @@ function render(top=false){
  const resume=disposePlayer?.();disposePlayer=null
  const focused=document.activeElement?.dataset?.act
  const opened=!top&&page==='counter'?[...main.querySelectorAll('details:not(.stitches)')].map(el=>el.open):null
- document.body.classList.toggle('beginning',page==='first'||page==='row'||page==='mini')
+ document.body.dataset.page=page
+ document.body.classList.toggle('beginning',page==='counter'||page==='how'||page==='first'||page==='row'||page==='mini')
  document.body.classList.toggle('focus',focusMode)
  document.body.classList.toggle('learning',page==='lesson'&&step<3)
  header()
- main.innerHTML=({mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed,returnTo)})[page]()
+ main.innerHTML=({how:()=>quickLesson(state,howId,howStep,speechButton()),mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed,returnTo)})[page]()
  placed=false;firstEarned=0
+ if(page==='how')disposePlayer=mountQuick(main,state,howId,howStep,top?null:resume)
  if(page==='mini')disposePlayer=mountMini(main,state,top?null:resume,miniHelp)
  if(page==='row')disposePlayer=mountRow(main,state,top?null:resume)
  if(page==='studio')drawPrize(main.querySelector('.wardrobe canvas'),state.row.pin,1)
@@ -314,6 +262,7 @@ function nav(next){
  if(modal.open)close()
  if(next!=='counter')setFocus(false)
  window.speechSynthesis?.cancel()
+ if(next==='first'&&!state.first.at)next='home'
  page=next
  render(true)
 }
@@ -339,6 +288,26 @@ function confirmAction(title,message,act,label){
 function act(raw){
  const [action,arg]=raw.split(':'),i=Number(arg),id=state.current,w=state.work[id]
  switch(action){
+ case 'begin':case 'basics':
+  state.row.active=false;state.first.active=true
+  if(action==='basics'&&state.first.done.includes(0)){
+   state.first.tool=i;state.first.at=8
+  }else {state.first.at=1;if(action==='basics')toast('Önce başlangıç düğümünü birlikte atalım.')}
+  save();nav('first');return
+ case 'showHow':
+  if(page!=='counter'||i<0||i>14||!Number.isInteger(i))return
+  howId=i;howStep=0;nav('how');return
+ case 'howNext':
+  howStep=Math.min(2,howStep+1);nav('how');return
+ case 'prepared':case 'prepareAgain':
+  if(page!=='counter'||w.ended||w.row)return
+  if(action==='prepareAgain'&&w.stitches){toast('Sayaç ve notlar bölümünden ilmekleri sıfırla.');return}
+  w.ready=action==='prepared'
+  save();nav('counter');return
+ case 'finishNext':case 'finishPrev':
+  if(page!=='counter'||w.ended||w.row!==w.total)return
+  w.finishAt=Math.max(0,Math.min(endings(projects[id]).length-1,(w.finishAt??0)+(action==='finishNext'?1:-1)))
+  save();nav('counter');return
  case 'miniList':case 'miniExit':case 'miniStudio':
   if(w?.stage===0)delete state.work[id]
   state.making=false;miniHelp=null;save()
@@ -415,6 +384,7 @@ function act(raw){
   save();nav(resumePage());return
  case 'firstBack':case 'firstNext':case 'firstChoose':case 'firstRepeat':case 'firstReview':case 'firstOptions':
   firstEarned=advance(state.first,action,i)
+  if(state.first.at===0)state.first.active=false
   if(firstEarned)track(state)
   if(action==='firstChoose')state.track=state.first.tool
   save();nav('first');return
@@ -444,12 +414,12 @@ function act(raw){
   nav('projects');detail(i);returnTo=null;return
  case 'discover':case 'projects':case 'favorites':case 'filter':
   options=choices();limit=12
-  filter=action==='filter'?arg:action==='favorites'?'favorites':action==='projects'&&Object.values(state.work).some(v=>!v.ended)?'ongoing':'all'
+  filter=action==='filter'?arg:action==='favorites'?'favorites':'all'
   query='';nav('projects');return
  case 'profile':profile();return
  case 'personal':
   confirmAction('Kendi atölyen','Örnek ilerleme ve bu profilde yaptığın değişiklikler silinecek. Yeni atölyene 60 yün puanıyla başlayacaksın.','fresh','Yeni profil oluştur');return
- case 'fresh':state=initial(false);locked=false;save();nav('first');return
+ case 'fresh':state=initial(false);locked=false;save();nav('home');return
  case 'premium':
   open('Yuma Plus',`<img class="cover" src="assets/room.webp" alt=""><p>Planlanan içeriklerle daha fazla desen, ileri teknik ve sezonluk dekor keşfet.</p><p>Fiyat denemesi · Satın alma ve abonelik yok.</p>
   <label class="option"><input type="radio" name="plan" checked> Yıllık · 799,99 TL</label><label class="option"><input type="radio" name="plan"> Aylık · 129,99 TL</label>${btn('close','Ücretsiz devam et','btn full')}`);return
@@ -476,10 +446,10 @@ function act(raw){
  case 'save':toggle(state.saved,i);toast(state.saved.includes(i)?'Kaydedilenlere eklendi.':'Kaydedilenlerden çıkarıldı.');break
  case 'detail':detail(i);return
  case 'start':
-  state.track=projects[i].type
+  state.first.active=false;state.row.active=false;state.track=projects[i].type
   stitchOpen=!!state.work[i]?.stitches
   state.current=i
-  state.work[i]??=blank(i)
+  state.work[i]??=projects[i].mini?blank(i):{...blank(i),ready:false}
   if(projects[i].mini){
    miniHelp=null;state.making=true;state.row.active=false;state.first.active=false
    state.track=projects[i].type;save();nav('mini');return
@@ -536,21 +506,28 @@ function act(raw){
    <div class="chips">${origin==='drill'?btn('drill','Provaya dön'):origin==='counter'?btn('counter','Projeye dön'):[2,7].includes(lesson)?btn('start:'+firstProject(state.track),'İlk projem · '+projects[firstProject(state.track)].name):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${origin==='drill'?btn('studio','Atölyem','soft'):btn('drill:'+recommended(state),'Desen provası','soft')}</div>`);return
  case 'speak':{
   speechSynthesis.cancel()
-  const speechText=$('.asking')?[$('.gripTitle').innerText,$('.gripResult [role=status]').innerText].join('. '):$('#spoken').innerText
+  const speechText=$('.asking')?[$('.gripTitle').innerText,$('.gripResult [role=status]').innerText].join('. '):$('#spoken').innerText+($('.orbit strong')?' '+$('.orbit strong').innerText:'')
   const speech=new SpeechSynthesisUtterance(speechText)
   speech.lang='tr-TR';speech.rate=.85;speech.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('Sesli anlatım kullanılamadı.')}
   speechSynthesis.speak(speech);return
  }
  case 'focus':setFocus(!focusMode);render(true);return
  case 'stitch':
+  if(page!=='counter'||w.ended||w.row>=w.total||w.ready===false)return
+  if(!Number.isInteger(i)||i<0||i>stitchGoal(projects[id],w))return
   w.stitches=i
+  if(projects[id].counts){
+   save()
+   updateSpiral(main,projects[id],w)
+   return
+  }
   stitchOpen=true
   break
  case 'advanceAnyway':
   if(page!=='counter'||!w||w.ended||w.row>=w.total)return
   close();w.stitches=0;act('plus');return
  case 'plus':case 'minus':
-  if(w.ended)return
+  if(w.ended||w.ready===false||w.row===w.total&&action==='plus')return
   if(action==='plus'&&w.row<w.total){
    const target=stitchGoal(projects[id],w)
    if(w.stitches&&w.stitches<target){
@@ -561,7 +538,7 @@ function act(raw){
   stitchOpen=!!$('.stitches')?.open
   move(w,w.row+(action==='plus'?1:-1))
   save();render()
-  $('.total').classList.add('bump')
+  window.scrollTo(0,0);main.focus({preventScroll:true})
   return
  case 'mark':w.mark=w.mark===w.row?null:w.row;break
  case 'revert':confirmAction('İşarete dön','Sayaç '+w.mark+' değerine dönecek.','goMark','İşarete dön');return
@@ -569,7 +546,7 @@ function act(raw){
  case 'adjust':
   open('Sayacı düzelt',`<form data-form="adjust"><label>Tamamlanan ${projects[id].unit}<input type="number" name="row" min="0" max="9999" required value="${w.row}"></label>
   ${adjustable(id)?'<label>Hedef sıra<input name="total" type="number" required min="1" max="9999" value="'+w.total+'"></label>':'<p>Tarif hedefi '+w.total+' '+projects[id].unit+'.</p>'}<p id="error" role="alert"></p><button class="btn">Kaydet</button></form>`);return
- case 'finish':confirmAction('Son dokunuşlar',esc(projects[id].end)+' Tüm adımları bitirdin mi?','complete','Evet, bitirdim');return
+ case 'finish':confirmAction('Son kontrol','Parçan hazır mı? İp uçlarını gizlediysen bitirebilirsin.','complete','Evet, bitirdim');return
  case 'complete':
   close()
   if(finish(state,id)){
@@ -628,6 +605,7 @@ modal.addEventListener('submit',e=>{
  if(form==='adjust'){
   const w=state.work[state.current],total=Number(data.get('total')??w.total),row=Number(data.get('row'))
   if(row>total){$('#error').textContent='Tamamlanan sayı hedefi aşamaz.';return}
+  if(total!==w.total)delete w.finishAt
   w.total=total;move(w,row);if(row===total)w.stitches=0;if(w.mark>total)w.mark=null
  }
  save();close();render();toast('Güncellendi.')

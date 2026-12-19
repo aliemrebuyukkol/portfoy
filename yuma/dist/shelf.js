@@ -2,13 +2,16 @@ import {projects,types,lessons} from './catalog.js'
 import {patterns} from './rehearsal.js'
 import {icon} from './art.js'
 
-export const shelves={all:'Tümü',ongoing:'Devam edenler',favorites:'Kaydedilenler',done:'Bitenler'}
+export const shelves={all:'Tümü',ongoing:'Devam',favorites:'Favoriler',done:'Bitenler'}
 export const levels=['İlk projem','Başlangıç','Kolay','Orta','İleri']
 export const groups=[...new Set(projects.map(p=>p.group))].sort((a,b)=>a.localeCompare(b,'tr'))
 export const choices=()=>({type:'',group:'',level:'',time:'',order:''})
 const folds=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim()
-const keywords=projects.map(p=>folds([p.name,p.group.includes(' ve ')?'':p.group,p.design,p.level,types[p.type],p.tools,patterns[p.sample]?.name,...p.lessons.map(i=>lessons[i].name)].join(' ')))
-const featured=[10,11,34,12,30,14,39,21,0,6,38,31]
+// Include the unsuffixed noun when a Turkish possessive changes its final consonant.
+const aliases={'çileği':'çilek','armudu':'armut','kabağı':'kabak balkabağı balkabak','yaprağı':'yaprak','bandı':'bant','ayracı':'ayraç','altlığı':'altlık','cebi':'cep'}
+const roots=name=>name.toLocaleLowerCase('tr-TR').split(' ').map(word=>aliases[word]??'').join(' ')
+const keywords=projects.map(p=>folds([p.name,roots(p.name),p.group.includes(' ve ')?'':p.group,p.design,p.level,types[p.type],p.tools,patterns[p.sample]?.name,...p.lessons.map(i=>lessons[i].name)].join(' ')))
+const featured=[10,11,48,53,58,54,55,56,34,12,30,14,39,21,0,6,38,31]
 const ordered=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))]
 export function results(s,filter,q,options){
  const terms=folds(q).replaceAll('haraso','harosa').split(' ')
@@ -79,6 +82,7 @@ const glossary=[
  ['Gizli dikiş','Kenarları yan yana getir. İlk ilmeğin yanındaki yatay ipleri iki kenardan sırayla iğneye al. Birkaç geçişte bir hafifçe çek.']
 ]
 export function terms(p){
+ if(p.counts)return '<details><summary>Küçük sözlük</summary><p><b>V</b> · Örgünün üst kenarındaki iki eğik tel bir V oluşturur. Her V bir ilmek.</p><p><b>İşaret</b> · İlk sık iğneye farklı renk bir ip geçir. Tur bitince bu ipi çıkarıp yeni turun ilk sık iğnesine tak.</p><p><b>İlmek kaydırma</b> · Tığı belirtilen yere batır. İpi yakala, hem giriş yerinden hem de tığdaki halkadan tek harekette geçir.</p><p><b>Spiral</b> · Tur bitince işareti yeni turun ilk sık iğnesine taşı. Araya zincir veya kaydırma ekleme.</p><p><b>Artırma</b> · Aynı yere iki sık iğne ör.</p><p><b>Eksiltme</b> · Yan yana iki ilmekten birer halka çıkar, üç halkayı birlikte kapat.</p></details>'
  return '<details><summary>Küçük sözlük</summary>'+glossary.slice(p.type?0:4,p.type?4:8).map(([t,d])=>'<p><b>'+t+'</b> · '+d+'</p>').join('')+'</details>'
 }
 export function practiceLink(p){

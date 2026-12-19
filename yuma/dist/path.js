@@ -1,0 +1,63 @@
+import {projects,firstProject,types} from './catalog.js'
+import {endAt} from './row.js'
+import {introStep} from './first.js'
+import {icon} from './art.js'
+import {ROWS,miniStep} from './mini-steps.js'
+
+export function nextTask(s){
+ const f=s.first,r=s.row,t=f.tool
+ const ongoing=i=>s.work[i]&&!s.work[i].ended
+ const id=ongoing(s.current)?s.current:projects.findIndex((_,i)=>ongoing(i))
+ if(id>=0){
+  const p=projects[id],w=s.work[id]
+  let how=w.row===w.total?'Son dokunuşları yapalım.':(w.row+1)+'. '+p.unit+' · '+(w.total-w.row)+' '+p.unit+' kaldı'
+  if(w.stitches&&p.counts)how=(w.row+1)+'. tur · '+w.stitches+' / '+p.countAt(w.row+1)+' ilmek tamam'
+  if(p.mini&&w.stage!==ROWS)how=w.stage?miniStep(w,p,s.left).title:'Malzemeni hazırla.'
+  else if(w.ready===false)how='Önce malzemelerini hazırla.'
+  return {tag:'Kaldığın yer',title:p.name,how,button:'Örmeye devam et',act:'start:'+id,photo:p.photo}
+ }
+ const row=[r.tool,1-r.tool].find(i=>r.at[i]>0&&r.at[i]<endAt(i))
+ if(row!==undefined||f.at===16&&!r.won.includes(t)){
+  const tool=row??t
+  return {tag:'İlk sıram · '+types[tool],title:tool?'İlk sık iğneni ör.':'Üç ilmeği düz ör.',how:'İşaretli yerleri takip et. Önce ekranda deneyebilirsin.',button:row===undefined?'Birlikte deneyelim':'Provaya devam et',act:'openRow:'+tool}
+ }
+ const won=r.won.find(x=>!s.work[firstProject(x)]?.ended)
+ if(won!==undefined){
+  const i=firstProject(won),p=projects[i]
+  return {tag:'İlk projem · '+p.time,title:p.name,how:'İlk sıranı küçük bir hediyeye dönüştür.',button:'Birlikte örelim',act:'start:'+i,photo:p.photo}
+ }
+ if(f.at===16){
+  return {tag:'Yeni bir proje',title:'Bugün ne örsek?',how:'Zamanına ve elindeki malzemeye göre bir tarif seç.',button:'Tariflere göz at',act:'discover'}
+ }
+ if(f.at){
+  const item=f.at===7?null:introStep(f,s.left)
+  return {tag:item?(f.at<7?'İlk düğüm':'İlk '+(t?'zincir':'ilmek'))+' · '+(item.index+1)+' / '+item.total:'İlk düğümün hazır',title:item?.title??'Şiş mi, tığ mı?',how:item?'Hareketi önce izle, sonra kendi ipinle dene.':'Elindeki aracı seç, birlikte devam edelim.',button:'Devam et',act:'first'}
+ }
+ return {tag:'İlk dersin · 2 dk',title:'İlk düğümünü<br>birlikte atalım.',how:'Bir parça ip yeter. İstersen önce sadece izle.',button:'Sıfırdan başla',act:'begin'}
+}
+const arrow='<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 11h16m-6-6 6 6-6 6"/></svg>'
+export function landing(s,card){
+ const task=nextTask(s)
+ const picks=[10,11,48,53,58,30,54,50].filter(i=>!s.work[i]).slice(0,4)
+ const intro=task.act==='begin'
+ return `<section class="todayHero ${task.photo?'isProject':''}">
+ <img class="todayPhoto" src="assets/${task.photo||'welcome'}.webp" fetchpriority="high" alt="">
+ <div class="todayCopy">
+ <span class="eyebrow">${icon(intro?'play':'yarn',16,intro)} ${task.tag}</span>
+ <h1>${task.title}</h1><p>${task.how}</p>
+ <button class="btn mainAction" data-act="${task.act}">${task.button} ${arrow}</button></div></section>
+ ${picks.length?`<div class="pickTitle"><h2>${intro?'İlk projeni seç':'Senin için seçtik'}</h2>
+ <button data-act="discover">Tüm tarifler ${arrow}</button></div><div class="gallery picks">${picks.map(card).join('')}</div>`:''}
+ ${s.demo?'<p class="demo">Örnek profil · <button class="link" data-act="personal">Kendi atölyeni başlat</button></p>':''}`
+}
+export function roadmap(s){
+ const f=s.first,r=s.row,t=s.track,i=firstProject(t)
+ const steps=[
+  ['İlk düğüm','Bir parça ip yeter.',f.at>0&&f.at<7?'first':'begin',f.done.includes(0)],
+  [t?'Üç zincir çek':'Üç ilmek at',t?'Bir tığ ve ip hazırla.':'İki şiş ve ip hazırla.','basics:'+t,f.done.includes(t+1)],
+  ['İlk sıranı ör',t?'İki sık iğneyi ekranda dene.':'Üç düz ilmeği ekranda dene.','openRow:'+t,r.won.includes(t)],
+  [projects[i].name,'İlk parçanı tamamla.','start:'+i,s.work[i]?.ended]
+ ]
+ const next=steps.findIndex(x=>!x[3])
+ return `<div class="lessonPath">${steps.map(([name,desc,action,done],j)=>`<button data-act="${action}" class="pathStep ${next===j?'here':''}"><span>${done?icon('check'):j+1}</span><span><strong>${name}</strong><small>${desc}</small></span>${arrow}</button>`).join('')}</div>`
+}

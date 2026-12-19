@@ -4,6 +4,8 @@ import {firstState,validFirst} from './first.js'
 import {hasHands,gripTotal} from './grips.js'
 import {patterns} from './rehearsal.js'
 import {projects,lessons,stitchGoal,adjustable} from './catalog.js'
+export const endingSteps=p=>p.finishSteps??p.end.split(/(?<=\.)\s+(?=[A-ZİÜÖÇŞĞ])/u)
+const endingCount=p=>endingSteps(p).length
 export const key='yuma.v1'
 export function stamp(d=new Date()){
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
@@ -43,7 +45,7 @@ export function finishLesson(s,i){
 export function move(w,n){
   if(w.ended||!Number.isInteger(n))return
   const next=Math.max(0,Math.min(n,w.total))
-  if(w.row!==next)w.stitches=0
+  if(w.row!==next){w.stitches=0;delete w.finishAt}
   w.row=next
 }
 export function finish(s,id){
@@ -96,6 +98,8 @@ export function restore(raw){
     s.work?.constructor===Object && Object.entries(s.work).every(([k,w])=>
       valid(+k,projects.length)&&String(+k)===k&&w&&valid(w.total,10000)&&w.total>0&&
       (!projects[k].mini||validMini(w,projects[k]))&&
+      (w.ready===undefined||!projects[k].mini&&typeof w.ready==='boolean'&&(w.ready||w.row===0&&!w.stitches))&&
+      (w.finishAt===undefined||!projects[k].mini&&w.row===w.total&&valid(w.finishAt,endingCount(projects[k])))&&
       (adjustable(+k)||w.total===projects[k].rows)&&
       valid(w.row,w.total+1)&&valid(w.stitches??0,stitchGoal(projects[k],w)+1)&&typeof w.ended==='boolean'&&(!w.ended||w.row===w.total)&&
       (w.mark===null||valid(w.mark,w.total+1))&&typeof w.note==='string'&&w.note.length<=1500

@@ -2,7 +2,7 @@
 
 Türkçe, mobil öncelikli örgü eğitimi ve proje takibi için çalışan bir PWA örneği. Kaynak dosyaları doğrudan `dist/` içinde. Uygulamanın derleme aşaması, sunucu veritabanı veya çalışma zamanı bağımlılığı yok.
 
-![Adaçayı bardak altlığı](dist/assets/hero.webp)
+![Yuma · İlk ders](dist/assets/welcome.webp)
 
 ## Yerel kullanım
 
@@ -16,19 +16,27 @@ npm start
 
 Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yerel makinede bir statik sunucu açar. Tarayıcıda [Yuma’yı aç](http://127.0.0.1:8080/). Alternatif olarak `dist/` dizinini herhangi bir HTTPS statik sunucusuna yerleştir. ES modülleri nedeniyle dosyayı çift tıklayarak açmak yeterli olmaz.
 
+## V9 · Nereden başlamalı?
+
+- **Ana sayfa** bir sonraki işi gösterir. **Dersler** bölümünde düğümden ilk projeye dört basamak bulunur. Hedef, puan ve ödüller **Atölyem** bölümündedir.
+- **Tarifler** 11 kategoride 60 proje içerir. **İlk parçalar** grubundaki altı haroşa tarifi için hazırlık, düz örgü, ölçü kontrolü ve birleştirme adımlarını izle. Hedef sıra sayısını değiştirmek için **Sayaç ve notlar** bölümünü aç.
+- **Amigurumi** grubundaki altı tarifte her yeni sık iğne için **Bir ilmek yaptım** düğmesine bas. Artırmada aynı tabana giren iki ilmek için iki kez, eksiltmede birleştirdiğin iki ilmek için bir kez bas. **Geri al** son sayıyı geri alır. Halkayı kendi başına saydıysan doğrudan **Turu ördüm** ile geçebilirsin.
+- Birlikte örerken **Birine öğretiyorum** bölümünü kullan. Uygulama, öğrencinin ördüğü fiziksel ilmeği algılamaz. Sayaç elle ilerler.
+- `path.js` ana sayfadaki öneriyi, `coach.js` adımları ve kısa dersleri, `decrease.js` eksiltme çizimini yönetir. 58 tarifte hazırlık ve bitirme bilgisi proje kaydında saklanır. İki başlangıç projesi kendi öğretim akışını kullanır.
+
 ## İlk deneme
 
 1. **Sıfırdan başla** ile bir parça ip al. İlk düğümü altı adımda yap. Yeşil ve turuncu aynı ipin farklı kısımlarını gösterir.
 2. Sağ veya sol eli seç. Zaman çizgisini sürükle, takıldığın yerde **Takıldım** ile tekniğe özel yardımı aç. **Yavaşça tekrar göster** hareketi yarı hızda başa alır. Sesli okuma tarayıcının sunduğu seslere bağlıdır.
 3. Düğümden sonra iki şiş veya bir tığ seç. Her yolda sekiz hareket var. Üç ilmeği veya üç zinciri sayıp sonraki derse geç. **Diğer tekniği dene** ile ikinci yolu da tamamlayabilirsin. Düğüm ve iki yol ilk tamamlamada ayrı ayrı 20 puan kazandırır.
-4. Sayfayı yenileyince son adım açılır. **Kaydet ve çık** ile atölyeye geç. Daha sonra **Öğren** sayfasının en üstünden rehberi yeniden açabilirsin. Yeni profillerde örnek proje veya tamamlanmış ders yok. Eski profillerin projeleri ve puanları korunur.
-5. **Projelerim** ekranından bir tarif başlat ve ilmek sayacında birkaç ilmek ilerle. Projeye geri döndüğünde sayacın kaldığın yerde olduğunu kontrol et. Atölyem bölümünde kazandığın puanlarla dekor alabilirsin.
+4. Sayfayı yenileyince son adım açılır. **Kaydet ve çık** ile atölyeye geç. Daha sonra **Dersler** sayfasının en üstünden rehberi yeniden açabilirsin. Yeni profillerde örnek proje veya tamamlanmış ders yok. Eski profillerin projeleri ve puanları korunur.
+5. **Tarifler** ekranından bir tarif başlat ve ilmek sayacında birkaç ilmek ilerle. Projeye geri döndüğünde sayacın kaldığın yerde olduğunu kontrol et. Atölyem bölümünde kazandığın puanlarla dekor alabilirsin.
 
 Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yol gelir. Bunların 16'sı yeni çizilmiş hareketlerdir, altısı el çizimi motorunu kullanır. Karşılama animasyonu bu sayılara dahil değildir. `first.js` adım metinlerini ve akışı, `first-motion.js` gösterimleri, `kitten.js` kedi ve yumak çizimini içerir. Cihazda hareket azaltma açıksa adımlar son karede bekler.
 
 ## İlk sıram
 
-**Öğren** sayfasında şiş veya tığ seçip **İlk sıram** kartını aç. Başlangıç rehberindeki üç ilmeği veya üç zinciri hazırladıktan sonra da bu provaya geçebilirsin. Hazırlığı hatırlamıyorsan ilk seçim ekranındaki yardım bağlantısı rehbere götürür.
+**Dersler** sayfasında şiş veya tığ seçip **İlk sıranı ör** kartını aç. Başlangıç rehberindeki üç ilmeği veya üç zinciri hazırladıktan sonra da bu provaya geçebilirsin. Hazırlığı hatırlamıyorsan ilk seçim ekranındaki yardım bağlantısı rehbere götürür.
 
 - Ahşap şişin ucundan başlayarak üç düz ilmek ör. Her ilmekte seçimden sonra dört hareket var. Sıra bitince üç ilmek de diğer şişte olmalı.
 - Tığdaki halkayı saymadan ikinci zincire geç. İki sık iğne için beşer hareket izle. Son çekişte iki halka tığdan çıkar ve tek halka kalır.
@@ -39,7 +47,7 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 ## İlk projem
 
-İlk sıra provasının sonunda veya **Projelerim → Tümü** bölümünden başla. Prova sırasında kendi ipinle ördüysen ilk sırayı tamamlanmış sayabilirsin. Yalnızca izlediysen **Sıfırdan başla** ile düğümden itibaren ilerle.
+İlk sıra provasının sonunda veya **Tarifler → Tümü** bölümünden başla. Prova sırasında kendi ipinle ördüysen ilk sırayı tamamlanmış sayabilirsin. Yalnızca izlediysen **Sıfırdan başla** ile düğümden itibaren ilerle.
 
 - **Mercan Fiyonk** için üç ilmekle on iki sıra haraşo ör. Dokuz hareketli adımda ilmekleri kapatıp şeridin ortasını büz ve sar.
 - **Adaçayı Anahtarlık** için üç zincir çek, her sırada iki sık iğne ör. On iki sıradan sonra altı adımda şeridi halkadan geçir, katla ve dik.
@@ -49,7 +57,7 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 ## Tarif kitaplığı
 
-**Bugün → Tarifleri keşfet** veya **Projelerim → Tümü** ile 24 şiş ve 24 tığ tarifini aç. İlk iki kart rehberli projelerdir. Diğerlerinde **Tarifi baştan sona incele** seçeneğiyle sayacı değiştirmeden ilerleyebilirsin. Hareketli çubuk klavyenin yön tuşlarıyla da çalışır.
+**Ana sayfa → Tüm tarifler** veya **Tarifler → Tümü** ile 30 şiş ve 30 tığ tarifini aç. İlk iki kart rehberli projelerdir. Diğerlerinde **Tarifi baştan sona incele** seçeneğiyle sayacı değiştirmeden ilerleyebilirsin. Hareketli çubuk klavyenin yön tuşlarıyla da çalışır.
 
 - Kategori, teknik, seviye ve süreyi birlikte seç. Sonuçları süre, seviye veya ada göre sırala. Arama Türkçe klavye gerektirmez. Örneğin `tig canta` veya `sis bere` yaz.
 - **Deseni dene** ilgili örneği açar. Çalışma sırasında **Tarife dön** seçeneği aynı ürünü açar. Prova ve proje ayrı ilerler.
@@ -59,13 +67,13 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 ## Desen provası
 
-Öğren ekranından **Desen provası** kartını aç. 16 şiş ve 16 tığ örneğinde her sıra 6 veya 8 ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
+Dersler ekranından **Desen provası** kartını aç. 16 şiş ve 16 tığ örneğinde her sıra 6 veya 8 ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
 
 **İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Sekiz desenli yedekler açılırken ilerleme korunur. Eski Desen ustası rozeti sekiz desende kalır. 32 deseni bitirdiğinde Desen koleksiyoncusu açılır.
 
 ## Eller ve görsel sorular
 
-**Öğren → Tığ işi → Zincir çekme** yolunu aç. **Eller** görünümünde turuncu ipin işaret parmağının üzerinden geçişini takip et. **Görsel soru** düğmesi kritik bir kareyi gösterir. Harfe dokunarak cevap ver. Yanlış seçimde ipucu alırsın. Doğru seçimde kısa bir açıklama ve ilk seferinde 5 yün puanı kazanırsın. **Harekete dön** düğmesi veya Esc ile önceki bakış açısına ve oynatma konumuna dön.
+**Dersler → Tığ işi → Teknikleri tek tek öğren → Zincir çekme** yolunu aç. **Eller** görünümünde turuncu ipin işaret parmağının üzerinden geçişini takip et. **Görsel soru** düğmesi kritik bir kareyi gösterir. Harfe dokunarak cevap ver. Yanlış seçimde ipucu alırsın. Doğru seçimde kısa bir açıklama ve ilk seferinde 5 yün puanı kazanırsın. **Harekete dön** düğmesi veya Esc ile önceki bakış açısına ve oynatma konumuna dön.
 
 - Sekiz teknikte 24 çizimli adım ve 24 soru var. Şişle ilk düğüm, ilmek atma, düz ve ters örgü, iki ilmeği birlikte örme, tığa ilk düğüm, zincir çekme ve sık iğne bu kapsamda.
 - Şiş çizimleri İngiliz yöntemini örnekler. Sol el seçimi çizimleri, işaretleri, hareket yönünü ve metni birlikte değiştirir. Diğer altı teknikte 3B model ve şema kullanılır.
@@ -77,13 +85,15 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 **Açılar ve hız** ile gelişmiş kontrolleri aç. **Ön**, **Çapraz** ve **Üst** düğmeleriyle aynı hareketi farklı açılardan izle. Modeli sürüklediğinde oynatma durur. Klavyede çizime odaklanıp oklarla döndür ve Home ile öne dön. **Şema** aynı adımdaki iki boyutlu çizimi açar. Sağ ve sol el arasında geçerken oynatma konumu korunur.
 
-Öğren ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve kısa kontrol bulunur. Derste zaman çubuğunu sürükle, oynatmayı durdur, baştan al, yakınlaştır veya tekrarı aç. Hız düğmesi 1×, 0,5× ve 0,25× arasında geçiş yapar. Hareketi azalt tercihi açıksa oynatıcı son karede bekler. El seçimi gösterim ve açıklamayı birlikte değiştirir. Projede **Hareketi izle** düğmesi uygun derse gider. **Projeye dön** ile aynı sırayı sürdür.
+Dersler ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve kısa kontrol bulunur. Derste zaman çubuğunu sürükle, oynatmayı durdur, baştan al, yakınlaştır veya tekrarı aç. Hız düğmesi 1×, 0,5× ve 0,25× arasında geçiş yapar. Hareketi azalt tercihi açıksa oynatıcı son karede bekler. El seçimi gösterim ve açıklamayı birlikte değiştirir. Tarifte oynatma simgesinin yanındaki tekniğe dokunarak üç hareketlik anlatımı aç. **Örgüme dön** ile aynı sırayı sürdür.
 
 - Yeni şiş projeleri **Bulut Kitap Ayracı** ve **Orman Fuları**. Fuların sıra sonunda beklenen ilmek sayısı her sırada bir azalır.
 - Yeni tığ projeleri **Krem Bardak Kılıfı** ve **Tarçın Flama**. Flamanın sıra sonunda beklenen ilmek sayısı her sırada bir artar.
 - Animasyonlar orijinal temsili çizimlerdir. Harici rehberler kullanıcı tıklarsa yeni sekmede açılır ve internet gerektirir. Gösterimlerin fiziksel teknik doğruluğu için uzman incelemesi gerekir.
 
 ### Teknik başvuru kaynakları
+
+- [PlanetJune · Spiral örgüde tur işareti](https://www.planetjune.com/blog/using-a-stitch-marker-in-amigurumi-video-tutorial/)
 
 - [Craft Yarn Council · Tığ işinde terimler](https://craftyarncouncil.com/standards/crochet-abbreviations)
 - [Studio Knit · Çift lastik](https://www.studioknitsf.com/the-2x2-rib-stitch/)
@@ -100,7 +110,7 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 - `scenes.js` ilmek, ip ve araçların üç boyutlu konumlarını hesaplar. `depth.js` gölgeleme ve örtüşmeyi derinlik tamponuyla çözer. `camera.js` görünüm ve sürüklemeyi yönetir. Hareket sırasında çözünürlük düşürülür.
 - `rehearsal.js` desen dizilerini, sıra yönünü, şema ve prova akışını içerir. Kayıtlarla uyum için desen sırası korunmalıdır.
-- `catalog.js` 48 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js` ve `hooks.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
+- `catalog.js` 60 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js`, `hooks.js` ve `garden.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
 - `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.
 - `guides.js` her hareket için uygulama, sonuç kontrolü ve hata giderme metinlerini içerir. `motion.js` Canvas çizimlerini, `player.js` oynatmayı yönetir. Dersler iki ayrı öğrenme yolunda sıralanır. Eski yedeklerle uyum için ders ve proje indisleri sabit kalmalıdır.

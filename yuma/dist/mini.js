@@ -17,7 +17,7 @@ function info(s){
 export function miniHeader(s,hands,help){
  const {w}=info(s)
  const back=help?'miniReturn':w.stage===0||w.ended?'miniList':'miniBack'
- return button(back,help?'‹ Sıraya dön':back==='miniList'?'‹ Projelerim':'‹ Geri','walkBack')+
+ return button(back,help?'‹ Sıraya dön':back==='miniList'?'‹ Tarifler':'‹ Geri','walkBack')+
    (!help&&w.stage>0&&!w.ended?hands:'')+button('miniExit',w.ended||!w.stage?'Ana sayfa':'Kaydet ve çık','skipFirst')
 }
 function materials(p,s){
@@ -43,7 +43,7 @@ function rowHelp(p,w,left,help){
  }
  if(help==='chain')return {kind:'chain',title:'Bir zincir çek',how:'Uzun ipi kancaya al ve tığdaki halkanın içinden geçir.',check:'Tığda tek halka kaldı. Altında yeni bir V var.',fix:'Tığın gövdesinde biraz boşluk bırak. Bu zinciri sıradaki iki sık iğneye dahil etme.'}
  const [title,how,check,fix]=guides[p.type?7:2][help-1].map(x=>handed(x,left))
- if(p.type&&help===1)return {title,how:w.row?'İlk sık iğnenin üstündeki V’nin iki ipinin altına birlikte gir. İkinci sık iğne için sıradaki V’yi kullan.':'Tığa en yakın zinciri atla. İkinci zincire gir. Sonra da son zinciri kullan.',check,fix,kind:help}
+ if(p.type&&help===1)return {title:w.row?'V’nin altına gir':title,how:w.row?'İlk sık iğnenin üstündeki V’nin iki ipinin altına birlikte gir. İkinci sık iğne için sıradaki V’yi kullan.':'Tığa en yakın zinciri atla. İkinci zincire gir. Sonra da son zinciri kullan.',check,fix,kind:help}
  return {title,how,check,fix,kind:help}
 }
 function progress(title,index,total){
@@ -66,6 +66,7 @@ function working(p,w,audio,left){
  <small>${value===0?'İstersen ilmekleri tek tek işaretleyebilirsin.':more?p.count-value+' ilmek kaldı. Geri almak için son işarete dokun.':'İlmek sayın tamam. Son kez kontrol et.'}</small></div>
  ${button('miniRow',w.row+1+'. sırayı bitirdim','btn',more?'disabled':'')}
  <details class="walkHelp"><summary>Sayım tutmadı</summary><p>${p.type?'Dönüş zincirini saymadığından emin ol. Sıranın başındaki ve sonundaki sık iğneleri kontrol et.':'Şişin üstünden geçen halkaları say. İp yanlışlıkla şişin üstünden geçtiyse fazladan bir halka görünebilir.'} Son doğru sıraya dönmeden sayacı ilerletme.</p></details>
+ <details class="walkHelp"><summary>Birine öğretiyorum</summary><p>${p.type?turn?'Dönüş zincirini ayrı tut. İki V’yi birlikte bulup her birine bir kez batmasını iste.':'Tığdaki halkayı kapatmadan, ilk üç zinciri birlikte sayın. İkinci zinciri parmağıyla göstermesini iste.':turn?'İlmek dolu şişin el değiştirdiğini göster. Sıra sonunda üç ilmeğin de karşı şişe geçtiğini birlikte kontrol edin.':'İlk ilmeği yavaşça göster. Yeni halka oluşunca dur. Eski halkayı ne zaman bırakacağını anlatmasını iste.'}</p></details>
  </div></div></section>`
 }
 function result(p,w){
@@ -73,7 +74,7 @@ function result(p,w){
  <h1>${p.type?'Anahtarlığın':'Fiyongun'} hazır!</h1><p>${p.name} · ${w.row} sıra · ${p.type?'Tığ işi':'Şiş örgüsü'}</p>
  <p>Bu anı saklamak için proje görseliyle bir hatıra kartı indirebilirsin.</p>
  ${button('miniCard','Kartımı indir')}<div role="status" id="cardStatus"></div>
- <div class="miniLinks">${link('miniList','Projelerim')}${link('miniStudio','Atölyem')}</div>
+ <div class="miniLinks">${link('miniList','Tarifler')}${link('miniStudio','Atölyem')}</div>
  </div></section>`
 }
 export function miniPage(s,audio,help){

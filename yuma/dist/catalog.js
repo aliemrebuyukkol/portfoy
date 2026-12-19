@@ -1,3 +1,4 @@
+import {gardenProjects} from './garden.js'
 import {knits} from './knits.js'
 import {hooks} from './hooks.js'
 // Version 8 is a fixed batch. Keep future releases in a separate batch and
@@ -94,7 +95,8 @@ export const projects = [
     end:'İpi uzun bırakıp sabitle. Şeridi halkadan geçir, iki kısa kenarı üst üste getirip dik ve uçları gizle.',
     lessons:[5,6,7,9]
   },
-  ...release8.map((p,i)=>({...p,photo:'yarn'+i}))
+  ...release8.map((p,i)=>({...p,photo:'yarn'+i})),
+  ...gardenProjects
 ]
 const legacy=[
  ['Ev tekstili',45,'Haroşa',8],['Saç aksesuarı',120,'İnce lastik',0],
