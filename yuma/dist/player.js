@@ -5,7 +5,7 @@ import {cueText} from './scenes.js'
 import {icon} from './art.js'
 import {guides,handed,reference,practice} from './guides.js'
 
-let rate=1, magnified=false, looping=false
+let more=false,rate=1, magnified=false, looping=false
 const loopIcon='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V9Q4 6 7 6H20M16 2L20 6 16 10M20 12V15Q20 18 17 18H4M8 14L4 18 8 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const pause='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M6 4v12M14 4v12"/></svg>'
 const back='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -15,7 +15,7 @@ export function playerMarkup(i,step,left,audio,done=false){
  const knot=i===0||i===5
  const tool=[5,6,7,8,9,12,13].includes(i)?'Tığ':i===10?'Şiş':'Hareketli şiş'
  return `<div class="lessonLayout">
- <section class="movie" aria-label="Hareket gösterimi">
+ <section class="movie ${more?'expanded':''}" aria-label="Hareket gösterimi">
  ${views(i)}
  <h3 class="gripTitle" tabindex="-1"></h3>
  <div class="stage">
@@ -28,6 +28,7 @@ export function playerMarkup(i,step,left,audio,done=false){
  <input type="range" min="0" max="1000" value="0" aria-label="Hareketi ileri veya geri sar">
  <div class="row">
  <button id="run" type="button" class="round" aria-label="Oynat">${icon('play',18,true)}</button>
+ <button id="controls" type="button" aria-label="${more?'Sade görünüm':'Açılar ve hız'}" aria-expanded="${more}">${more?'Sade görünüm':'Açılar ve hız'}</button>
  <button id="again" type="button" class="round" aria-label="Baştan oynat" title="Baştan oynat">${back}</button>
  <span class="time"></span>
  <button id="loop" type="button" class="round" title="Sürekli tekrarla" aria-label="Sürekli tekrarla" aria-pressed="${looping}">${loopIcon}</button>
@@ -43,14 +44,22 @@ export function playerMarkup(i,step,left,audio,done=false){
  <div class="rail">${step?'<button type="button" class="soft" data-act="prev">Geri</button>':''}
  <button type="button" class="btn" data-act="next">${step===2?'Kendini dene':'Sonraki adım'}</button></div>
  <details class="help"><summary>Olmadıysa ne yapabilirim?</summary><p>${fix}</p></details>
- <details class="help" ${step===2?'open':''}><summary>İple dene</summary><p>${practice[i]}</p></details>
- <a class="ref" target="_blank" rel="noopener noreferrer" href="${ref.url}">${ref.name} · ${ref.specific?'Sol el için ':''}Görsel rehber (İngilizce)</a>
+ <details class="help"><summary>İple dene</summary><p>${practice[i]}</p>
+ <a class="ref" target="_blank" rel="noopener noreferrer" href="${ref.url}">${ref.name} · ${ref.specific?'Sol el için ':''}Görsel rehber (İngilizce)</a></details>
  </section></div>`
 }
 // The player owns one RAF and disposes its listeners on every route change.
 export function mountPlayer(root,i,step,left,resume,onSolve){
  const find=s=>root.querySelector(s)
  const range=find('input'),run=find('#run'),rateButton=find('#rate')
+ const moreButton=find('#controls')
+ moreButton.onclick=()=>{
+  more=!more
+  root.classList.toggle('expanded',more)
+  moreButton.textContent=more?'Sade görünüm':'Açılar ve hız'
+  moreButton.setAttribute('aria-label',moreButton.textContent)
+  moreButton.setAttribute('aria-expanded',String(more))
+ }
  const media=matchMedia('(prefers-reduced-motion: reduce)')
  const cue=find('.stageNote b')
  const duration=5400

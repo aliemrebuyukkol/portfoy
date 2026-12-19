@@ -18,15 +18,17 @@ Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yer
 
 ## İlk deneme
 
-1. Elif’in örnek profilinde 8. sırada duran bardak altlığına devam et. İlmek sayacını aç, beşinci ilmeği seç ve sayfayı yenile. Projeye dönünce 5 / 10 değerini görmelisin.
-2. Sırayı işaretle, bir sıra ilerle ve işarete geri dön. Sayaç odaktayken boşluk veya + ile ilerle, − tuşuyla geri al. Klavye odağı bir düğmedeyken boşluk o düğmeyi çalıştırır.
-3. Öğren ekranında sağ veya sol el seç. Her ders üç adım ve bir kontrol sorusu içerir. İlk başarıda 30, her projenin ilk tamamlanmasında 100 puan kazanırsın.
-4. Atölyem bölümünde dekor al, kaldır ve yeniden yerleştir. Puan yalnızca ilk alışta düşer.
-5. Yeni başlangıç için önce örnek profilde saklamak istediğin notları yedekle. Profilim bölümünden kendi atölyeni oluştur. Bu işlem örnek profildeki değişiklikleri sıfırlar.
+1. **Sıfırdan başla** ile bir parça ip al. İlk düğümü altı adımda yap. Yeşil ve turuncu aynı ipin farklı kısımlarını gösterir.
+2. Sağ veya sol eli seç. Zaman çizgisini sürükle, takıldığın yerde **Takıldım** ile tekniğe özel yardımı aç. **Yavaşça tekrar göster** hareketi yarı hızda başa alır. Sesli okuma tarayıcının sunduğu seslere bağlıdır.
+3. Düğümden sonra iki şiş veya bir tığ seç. Her yolda sekiz hareket var. Üç ilmeği veya üç zinciri sayıp sonraki derse geç. **Diğer tekniği dene** ile ikinci yolu da tamamlayabilirsin. Düğüm ve iki yol ilk tamamlamada ayrı ayrı 20 puan kazandırır.
+4. Sayfayı yenileyince son adım açılır. **Kaydet ve çık** ile atölyeye geç. Daha sonra **Öğren** sayfasının en üstünden rehberi yeniden açabilirsin. Yeni profillerde örnek proje veya tamamlanmış ders yok. Eski profillerin projeleri ve puanları korunur.
+5. **Projelerim** ekranından bir tarif başlat ve ilmek sayacında birkaç ilmek ilerle. Projeye geri döndüğünde sayacın kaldığın yerde olduğunu kontrol et. Atölyem bölümünde kazandığın puanlarla dekor alabilirsin.
+
+Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yol gelir. Bunların 16'sı yeni çizilmiş hareketlerdir, altısı el çizimi motorunu kullanır. Karşılama animasyonu bu sayılara dahil değildir. `first.js` adım metinlerini ve akışı, `first-motion.js` gösterimleri, `kitten.js` kedi ve yumak çizimini içerir. Cihazda hareket azaltma açıksa adımlar son karede bekler.
 
 ## Desen provası
 
-Ana sayfadan veya Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
+Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
 
 **İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Eski yedekler ilk açılışta boş bir desen defteriyle genişletilir.
 
@@ -42,7 +44,7 @@ Ana sayfadan veya Öğren ekranından **Desen provası** kartını aç. Dört ş
 
 ## Hareketli dersler
 
-**Ön**, **Çapraz** ve **Üst** düğmeleriyle aynı hareketi farklı açılardan izle. Modeli sürüklediğinde oynatma durur. Klavyede çizime odaklanıp oklarla döndür ve Home ile öne dön. **Şema** aynı adımdaki iki boyutlu çizimi açar. Sağ ve sol el arasında geçerken oynatma konumu korunur.
+**Açılar ve hız** ile gelişmiş kontrolleri aç. **Ön**, **Çapraz** ve **Üst** düğmeleriyle aynı hareketi farklı açılardan izle. Modeli sürüklediğinde oynatma durur. Klavyede çizime odaklanıp oklarla döndür ve Home ile öne dön. **Şema** aynı adımdaki iki boyutlu çizimi açar. Sağ ve sol el arasında geçerken oynatma konumu korunur.
 
 Öğren ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve kısa kontrol bulunur. Derste zaman çubuğunu sürükle, oynatmayı durdur, baştan al, yakınlaştır veya tekrarı aç. Hız düğmesi 1×, 0,5× ve 0,25× arasında geçiş yapar. Hareketi azalt tercihi açıksa oynatıcı son karede bekler. El seçimi gösterim ve açıklamayı birlikte değiştirir. Projede **Hareketi izle** düğmesi uygun derse gider. **Projeye dön** ile aynı sırayı sürdür.
 

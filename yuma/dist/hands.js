@@ -94,7 +94,7 @@ function knot(b,t,hook){
  if(t>2.1&&t<2.51)b.arrow(422,123,352,119,10)
  if(t>2.54&&t<2.93)b.arrow(218,187,141,220,12)
 }
-function crochet(b,t,id){
+function crochet(b,t,id,first){
  const chain=id===6
  const prep=smooth(t,.06,.91)
  const catchYarn=smooth(t,1.02,1.48),draw=smooth(t,1.48,1.94)
@@ -111,6 +111,12 @@ function crochet(b,t,id){
  if(!chain){
   b.swatch(421,250,6)
   for(let j=0;j<6;j++)b.yarn(`M${441-43*j} 220 q-24 49 -43 8 q27 -12 43 -8`,0,15)
+ }else if(first){
+  const made=smooth(through,.41,.96)
+  const x0=cx-32*made,y0=cy+7+56*made
+  b.yarn(`M${x0} ${y0} q-9 90 -111 194`,0)
+  b.yarn(`M${x0} ${y0} q-24 8 -14 20 q28 4 17 -21`,0,13)
+  if(made>.01)b.yarn(`M${cx+3} ${cy+6} q${-66*made} ${made*3} ${-32*made} ${56*made} q${54*made} ${-36*made} ${32*made} ${-56*made}`,0,16)
  }else{
   for(let j=3;j>=0;j--)b.yarn(`M${cx-18*j} ${cy+j*38} q-43 28 -20 52 q46 -19 20 -52`,0,16)
  }
@@ -140,7 +146,7 @@ function crochet(b,t,id){
  }else if(t>1&&t<1.8)b.arrow(293,74,225,68,17)
  else if(t>2&&t<2.85)b.arrow(309,60,405,77,-19)
 }
-export function drawHands(canvas,id,step,at,left=false,zoom=false){
+export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height
  c.setTransform(w/640,0,0,h/374,0,0)
  c.clearRect(0,0,640,374)
@@ -150,7 +156,7 @@ export function drawHands(canvas,id,step,at,left=false,zoom=false){
  if(zoom){c.translate(320,176);c.scale(1.32,1.32);c.translate(-320,-176)}
  const b=illustration(c)
  if(id===0||id===5)knot(b,step+at,id===5)
- else if(id===6||id===7)crochet(b,step+at,id)
+ else if(id===6||id===7)crochet(b,step+at,id,first)
  else knit(b,step+at,id)
  c.restore()
 }

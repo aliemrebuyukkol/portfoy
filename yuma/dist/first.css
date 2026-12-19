@@ -1,0 +1,133 @@
+.beginning{--paper:#fcf8f0;background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+.beginning header{background:transparent;border:0}
+.beginning #top{width:min(90%,1070px);height:90px;gap:10px}
+.beginning .brand{display:flex;align-items:center}
+.beginning .brand svg{height:44px;width:44px}
+.skipFirst,.walkBack{font-weight:700;color:#426253;min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.walkBack svg{transform:rotate(180deg)}
+.skipFirst{font-size:.95rem}
+.skipFirst:hover,.walkBack:hover{text-decoration:underline}
+.helloFirst,.chooseTool,.walk{max-width:1080px;margin:auto}
+.helloFirst{display:grid;grid-template-columns:1fr 1.28fr;gap:36px;align-items:center;min-height:calc(94svh - 90px);padding-bottom:5vh}
+.helloFirst .mascot{width:100%;grid-column:2;grid-row:1;display:block}
+.helloFirst h1,.chooseTool h1{font-size:clamp(2.9rem,4.8vw,4.7rem);font-weight:400;line-height:1.05;letter-spacing:-.052em;color:#204a36;text-wrap:initial}
+.helloFirst p,.chooseTool p{font-size:clamp(1.04rem,1.32vw,1.24rem);line-height:1.62;margin:22px 0 28px}
+.helloFirst .btn,.walkText .btn{font-size:1.09rem;min-height:60px;padding-inline:30px;gap:18px;box-shadow:0 4px 0 #113d2a}
+.helloFirst .btn:active,.walkText .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #113d2a}
+.helloFirst .link{display:flex;margin-top:12px}
+.helloFirst .btn{min-width:260px}
+.wonKnot{display:inline-flex;align-items:center;gap:8px;border-radius:25px;background:#e3ecd9;color:var(--pine);padding:9px 16px;font-weight:700;margin-bottom:24px}
+.chooseTool{text-align:center;max-width:500px;padding:clamp(24px,8vh,98px) 0 24px}
+.chooseTool h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.chooseTool p{margin:14px auto 26px;max-width:410px}
+.selectTool{display:flex;align-items:center;text-align:left;width:100%;background:#fffdf8;border:1.5px solid #dedacc;border-radius:24px;padding:20px;gap:18px;margin-bottom:14px;box-shadow:0 3px 0 #dedacc77}
+.selectTool:hover{background:#f1f5eb;border-color:#589066}
+.selectTool strong,.selectTool small{display:block}
+.selectTool strong{font:400 1.65rem Fraunces,Georgia,serif;letter-spacing:-.03em}
+.selectTool small{margin-top:5px;font-size:.97rem}
+.selectTool svg:last-child{margin-left:auto}
+.walk{padding:clamp(12px,4.6vh,68px) 0 35px}
+.walkTop{display:flex;align-items:baseline;justify-content:space-between;color:var(--pine);font-size:1.05rem}
+.walkTop span{font-size:.94rem;font-weight:bold;font-variant-numeric:tabular-nums}
+.walkProgress{display:flex;gap:7px;margin:12px 0 clamp(22px,5.3vh,66px)}
+.walkProgress i{flex:1;height:6px;border-radius:16px;background:#e9e6dc}
+.walkProgress .past{background:#478064}
+.walkBody{display:grid;align-items:center;grid-template-columns:1.32fr 1fr;gap:clamp(25px,4vw,58px)}
+.walkFilm{background:#f7ebd8;border-radius:28px;overflow:hidden;border:1px solid #eae1cf}
+.walkFilm canvas{display:block;width:100%;aspect-ratio:12/7;background:radial-gradient(ellipse,#fffaf0,#f6ebd5)}
+.walkPlayer{display:flex;gap:14px;align-items:center;justify-content:center;background:#fffcf6;padding:10px 15px}
+.walkPlayer input[type=range]{padding:0;margin:0;width:0;min-width:0;flex:1;accent-color:var(--pine);height:44px;cursor:pointer}
+.walkPlayer button{height:44px;border-radius:22px;font-weight:bold;font-size:.95rem}
+#walkPlay{background:var(--pine);color:white;display:grid;place-items:center;width:44px;flex:none}
+#walkSlow{padding:0 16px;background:#f2ede3}
+#walkSlow[aria-pressed=true]{background:#d7e6d5;box-shadow:inset 0 0 0 2px var(--pine)}
+.walkText #spoken .row{flex-wrap:nowrap;align-items:start}
+.walkText #spoken .round{background:#e6eddf}
+.walkText h1{font-size:clamp(2rem,3.5vw,3.2rem)}
+.walkText p{font-size:1.16rem;color:#30493b;line-height:1.58;margin:14px 0 20px}
+.walkCheck{display:flex;align-items:flex-start;gap:10px;background:#e8efdf;border-radius:16px;padding:16px 18px;color:#29543a}
+.walkCheck svg{margin-top:2px}
+.walkHelp{border:0;margin:6px 0 18px}
+.walkHelp summary{font-weight:700;cursor:pointer;padding:13px 0;min-height:44px;color:#755237}
+.walkHelp p{font-size:1rem;margin:0}
+.walkText .btn{width:100%}
+.starterCard{display:flex;gap:16px;border-radius:21px;background:#e9efdf;padding:17px 24px;align-items:center;text-align:left;width:100%;margin:0 0 23px}
+.starterCard .play{background:var(--pine);color:white}
+.starterCard small{font-size:.74rem;font-weight:bold;letter-spacing:.085em;color:#43654e}
+.starterCard strong{display:block;font:400 1.5rem Fraunces,Georgia,serif;letter-spacing:-.035em}
+.starterCard span:last-child{font-size:1.6rem;margin-left:auto}
+@media(max-width:860px){
+ .beginning #top{height:72px;max-width:616px}
+ .beginning .brand{font-size:1.95rem}.beginning .brand svg{height:36px;width:36px}
+ .helloFirst{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4.4vh,40px);min-height:calc(100svh - 72px - env(safe-area-inset-bottom));text-align:center;padding:18px 0 max(36px,8vh)}
+ .helloFirst .mascot{width:min(100%,60vh,500px)}
+ .helloFirst h1{font-size:clamp(2.48rem,8vw,3.5rem)}
+ .helloFirst p{font-size:1.06rem;margin:16px 0 24px}
+ .helloFirst>div{width:min(100%,410px)}
+ .helloFirst .btn{width:100%;min-width:0}
+ .helloFirst .link{margin:14px auto 0}
+ .finishFirst .mascot{width:min(90%,45vh)}.finishFirst .wonKnot{margin-bottom:12px}
+ .walk{max-width:600px;padding-top:12px}
+ .walkBody{grid-template-columns:1fr;gap:22px}
+ .walkProgress{margin:8px 0 17px}
+ .walkText h1{font-size:clamp(1.85rem,6vw,2.5rem)}
+ .walkText p{font-size:1.09rem;line-height:1.47;margin:9px 0 16px}
+ .walkFilm{border-radius:21px}
+ .walkFilm canvas{max-width:60svh;margin:auto}
+ .walkPlayer{padding:6px 12px;gap:11px}
+ .walkCheck{padding:12px 14px}
+ .walkText .btn,.helloFirst .btn{min-height:54px;font-size:1.03rem}
+ .walkHelp{margin:1px 0 10px}
+ .beginning .segments button{padding:8px 12px;font-size:.9rem;min-height:40px}
+ .starterCard{max-width:650px;margin-inline:auto}
+}
+@media(max-width:540px){
+ .beginning #top{gap:4px}
+ .beginning .wrap{width:91%}
+ .beginning .segments{padding:3px}
+ .skipFirst,.walkBack{font-size:.87rem;gap:3px}
+ .walkTop{font-size:.97rem}
+ .walkText .row{gap:6px}
+ .walkText h1{letter-spacing:-.04em}
+ .walkText .round{width:40px;height:40px;min-height:40px}
+ .selectTool{padding:14px 12px;gap:9px}
+ .selectTool strong{font-size:1.36rem}
+ .selectTool small{font-size:.88rem}
+ .selectTool svg:first-child{width:56px}
+ .starterCard{padding:14px;gap:10px}
+ .starterCard strong{font-size:1.23rem}
+ .starterCard small{font-size:.7rem}
+}
+@media(max-width:365px){
+ .beginning .segments button{padding-inline:8px;font-size:.8rem}
+ .beginning #top{height:62px}
+ .skipFirst,.walkBack{font-size:.82rem}
+ .walkBack svg{width:16px}
+ .helloFirst h1{font-size:2.14rem}.helloFirst p{font-size:.96rem}
+ .walkText h1{font-size:1.63rem}
+ .walkText p,.walkCheck{font-size:.96rem}
+ .walkBody{gap:14px}
+ .walkPlayer{gap:7px}
+ .walkHelp summary{padding:10px 0}
+ .walkText .btn{min-height:48px}
+}
+.movie:not(.expanded) :is(.angles,#again,#loop,#zoom,.time,.gesture){display:none}
+#controls{min-height:44px;min-width:110px;font-size:.9rem;font-weight:bold;color:var(--pine);margin-left:auto}
+.movie.expanded #controls{order:6;min-width:0;font-size:0}
+.movie.expanded #controls::after{content:"×";font-size:1.6rem;width:38px;display:block}
+.movie.expanded .player .row{justify-content:space-between}
+.movie.expanded .time{display:none}
+.movie:not(.expanded) .player{display:flex;gap:11px;align-items:center;padding:8px 14px}
+.movie:not(.expanded) .player .row{display:contents}
+.movie:not(.expanded) .player input{order:2;flex:1;min-width:0;margin:0}
+.movie:not(.expanded) #controls{order:4}
+.movie:not(.expanded) #rate{display:none}
+.movie:not(.expanded) #run{order:1}
+.learning .classroom>.row:first-child{margin-bottom:10px}
+@media(max-width:420px){
+ .movie:not(.expanded) .player{padding:6px 10px;gap:9px}
+ .movie.expanded #controls::after{width:28px}
+ #controls{min-width:94px;font-size:.83rem}
+}
+.movie.asking .player{display:none}
+.walkHelp .link{display:block;text-align:left}

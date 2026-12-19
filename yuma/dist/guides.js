@@ -32,7 +32,7 @@ export const guides = [
   ['Halkadan geçir','Kancanın ağzını biraz aşağı çevir. Yakaladığın ipi tığdaki halkanın içinden tek seferde geçir.','Altta yeni bir V, tığın üzerinde yine tek halka var.','Zincirleri sayarken başlangıç düğümünü ve tığdaki canlı halkayı sayma.']
  ],
  [
-  ['Zincire bat','İlk sıra için tığdaki halkayı saymadan ikinci V’ye bat. Sonraki sıralarda önceki sık iğnenin iki üst kanadının altına gir.','Tığ zincirin içinden geçti. İlk halka tığın gövdesinde duruyor.','İlk sırada tığa en yakın V’yi atla. Sonraki sıralarda ilk gerçek sık iğneyi atlama.'],
+  ['Zincire bat','En az iki zincir çek. Tığdaki halkayı sayma. İlk V’yi atla, tığı ikinci V’nin içine sok.','Tığ zincirin içinden geçti. İlk halka tığın gövdesinde duruyor.','Tığa en yakın V’yi sadece başlangıç zincirinde atla. Sonraki sıralarda ilk sık iğnenin üstündeki iki ipin altına gir.'],
   ['İlmek çıkar','İpi kancaya al ve sadece battığın yerden geri çek. Tığdaki eski halkanın içinden henüz geçme.','Tığın üstünde iki ayrı halka görüyorsun.','Tek halkan kaldıysa ikisini birden geçmiş olabilirsin. Son hareketi geri al.'],
   ['İkisini birden kapat','İpi tekrar yakala. Kancayı iki halkanın içinden birden geçir. Sıradaki V’ye geç.','Tığda tek halka, örgüde bir yeni sık iğne var.','Kanca takılıyorsa ucunu aşağı çevir. İkinci halkayı da geçtiğinden emin ol.']
  ],

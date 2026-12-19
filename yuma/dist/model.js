@@ -1,3 +1,4 @@
+import {firstState,validFirst} from './first.js'
 import {hasHands,gripTotal} from './grips.js'
 import {patterns} from './rehearsal.js'
 import {projects,lessons,stitchGoal,adjustable} from './catalog.js'
@@ -18,7 +19,7 @@ export function blank(i){
 export function initial(demo=true){
   const days=week().filter(x=>x<=stamp())
   return {
-    demo, name:demo?'Elif':'',left:false,track:0,goal:4,
+    demo, first:firstState(), name:demo?'Elif':'',left:false,track:0,goal:4,
     days:demo?days.filter((_,i)=>i===0||i===2||i===4):[],
     learned:demo?[0,1]:[], saved:[], owned:[], placed:[],current:0,
     work:demo?{0:{...blank(0),row:8}}:{}, lessonSteps:{}, drills:patterns.map(()=>0), mastered:[], grips:[]
@@ -26,7 +27,7 @@ export function initial(demo=true){
 }
 export const decor=[['Işık zinciri',80],['Uçuşan kelebekler',120],['Akşam ışığı',150]]
 export const completed=s=>Object.values(s.work).filter(x=>x.ended).length
-export const coins=s=>60+s.grips.length*5+s.mastered.length*20+s.learned.length*30+completed(s)*100-s.owned.reduce((v,i)=>v+decor[i][1],0)
+export const coins=s=>60+s.first.done.length*20+s.grips.length*5+s.mastered.length*20+s.learned.length*30+completed(s)*100-s.owned.reduce((v,i)=>v+decor[i][1],0)
 export function track(s){
   if(!s.days.includes(stamp()))s.days.push(stamp())
 }
@@ -70,7 +71,8 @@ export function restore(raw){
     s.drills=patterns.map(()=>0);s.mastered=[]
   }
   if(s?.constructor===Object&&s.grips===undefined)s.grips=[]
-  const ok=s && typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
+  if(s?.constructor===Object&&s.first===undefined)s.first=firstState()
+  const ok=s && validFirst(s.first)&& typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
     typeof s.demo==='boolean'&&valid(s.track,2)&&valid(s.goal,8)&&s.goal>0&&
     valid(s.current,projects.length)&&Array.isArray(s.days)&&s.days.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))&&
     ids(s.grips,lessons.length*3)&&s.grips.length<=gripTotal&&s.grips.every(n=>hasHands(Math.floor(n/3)))&&

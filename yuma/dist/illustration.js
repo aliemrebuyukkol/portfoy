@@ -40,7 +40,7 @@ export function illustration(ctx){
  }
  function base(x,y,right=false,angle=-.32){
   place(x,y,angle,right,()=>{
-   fill('M-420 3 C-316 -5 -245 -125 -178 -104 Q-121 -92 -91 -66 Q-32 -42 -17 -18 L-32 62 Q-70 123 -151 130 Q-223 136 -339 181Z',grad(0,-118,0,115,'#fbc294','#e08c70','#fcc09a'),outline)
+   fill('M-420 3 C-316 -5 -245 -125 -178 -104 Q-121 -92 -91 -66 Q-32 -42 -17 -18 L-32 62 Q-70 123 -151 130 Q-270 151 -542 270Z',grad(0,-118,0,115,'#fbc294','#e08c70','#fcc09a'),outline)
    for(let j=2;j>=0;j--){
     place(-49-26*j,1+39*j,.08*j,false,()=>{
      fill('M-126 -45 Q-81 -61 -38 -36 L-6 -15 C26 9 7 40 -19 36 L-91 26 Q-125 19 -137 4',grad(0,-38,0,30,'#ffe1b7','#efad85','#cc745e'),outline)
