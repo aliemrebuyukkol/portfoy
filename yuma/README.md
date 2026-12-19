@@ -16,13 +16,21 @@ npm start
 
 Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yerel makinede bir statik sunucu açar. Tarayıcıda [Yuma’yı aç](http://127.0.0.1:8080/). Alternatif olarak `dist/` dizinini herhangi bir HTTPS statik sunucusuna yerleştir. ES modülleri nedeniyle dosyayı çift tıklayarak açmak yeterli olmaz.
 
-## V9 · Nereden başlamalı?
+## V10 · İlmek ilmek örme
+
+- **Tarifler** ekranında **Tek tek anlatım** seçeneği 42 tarifi süzer. Aramaya `tek tek` veya `ilmek ilmek` yazmak da aynı işi yapar. 6 amigurumi tarifinin dairesel sayacı ayrı çalışır.
+- **Zeytin Kartlık** ile başla. Turuncu işaret sıradaki ilmeği, yeşil işaretler tamamlananları gösterir. Sağ ve sol el seçimleri gösterim yönünü değiştirir. **Nasıl yapılır?** o ilmeğin hareketini açar. Öğretmen önerileri de o ilmeğe göre değişir.
+- **İlmeği ördüm** ile ilerle. Ok simgesi bir ilmeği geri alır. **Düzelt** ile o sırada ördüğün sayıyı elle gir. Hedefi aşan sayı kaydedilmez. **Sıra özeti** aynı konumu korur. Eski kayıtlarda bu görünümle başlanır.
+- **Çizgili El Bezi** tarifinde 2. sırada sayacı 23 yap. **Renk değişimi** yardımı son çekişte yeşile geçişi gösterir. 4. sırada krem ipe dönülür.
+- `pockets.js` altı yeni parçayı, `sequence.js` sıra boyunca yapılacak hareketleri, `thread.js` gösterimi ve sayaç düzeltmesini, `changes.js` kısa gösterimleri yönetir. `byOne` tercihi proje bazında saklanır.
+
+## Nereden başlamalı?
 
 - **Ana sayfa** bir sonraki işi gösterir. **Dersler** bölümünde düğümden ilk projeye dört basamak bulunur. Hedef, puan ve ödüller **Atölyem** bölümündedir.
-- **Tarifler** 11 kategoride 60 proje içerir. **İlk parçalar** grubundaki altı haroşa tarifi için hazırlık, düz örgü, ölçü kontrolü ve birleştirme adımlarını izle. Hedef sıra sayısını değiştirmek için **Sayaç ve notlar** bölümünü aç.
+- **Tarifler** 11 kategoride 66 proje içerir. **İlk parçalar** grubundaki altı haroşa tarifi için hazırlık, düz örgü, ölçü kontrolü ve birleştirme adımlarını izle. Hedef sıra sayısını değiştirmek için **Sayaç ve notlar** bölümünü aç.
 - **Amigurumi** grubundaki altı tarifte her yeni sık iğne için **Bir ilmek yaptım** düğmesine bas. Artırmada aynı tabana giren iki ilmek için iki kez, eksiltmede birleştirdiğin iki ilmek için bir kez bas. **Geri al** son sayıyı geri alır. Halkayı kendi başına saydıysan doğrudan **Turu ördüm** ile geçebilirsin.
 - Birlikte örerken **Birine öğretiyorum** bölümünü kullan. Uygulama, öğrencinin ördüğü fiziksel ilmeği algılamaz. Sayaç elle ilerler.
-- `path.js` ana sayfadaki öneriyi, `coach.js` adımları ve kısa dersleri, `decrease.js` eksiltme çizimini yönetir. 58 tarifte hazırlık ve bitirme bilgisi proje kaydında saklanır. İki başlangıç projesi kendi öğretim akışını kullanır.
+- `path.js` ana sayfadaki öneriyi, `coach.js` adımları ve kısa dersleri, `decrease.js` eksiltme çizimini yönetir. 64 tarifte hazırlık ve bitirme bilgisi proje kaydında saklanır. İki başlangıç projesi kendi öğretim akışını kullanır.
 
 ## İlk deneme
 
@@ -57,7 +65,7 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 ## Tarif kitaplığı
 
-**Ana sayfa → Tüm tarifler** veya **Tarifler → Tümü** ile 30 şiş ve 30 tığ tarifini aç. İlk iki kart rehberli projelerdir. Diğerlerinde **Tarifi baştan sona incele** seçeneğiyle sayacı değiştirmeden ilerleyebilirsin. Hareketli çubuk klavyenin yön tuşlarıyla da çalışır.
+**Ana sayfa → Tüm tarifler** veya **Tarifler → Tümü** ile 33 şiş ve 33 tığ tarifini aç. İlk iki kart rehberli projelerdir. Diğerlerinde **Tarifi baştan sona incele** seçeneğiyle sayacı değiştirmeden ilerleyebilirsin. Hareketli çubuk klavyenin yön tuşlarıyla da çalışır.
 
 - Kategori, teknik, seviye ve süreyi birlikte seç. Sonuçları süre, seviye veya ada göre sırala. Arama Türkçe klavye gerektirmez. Örneğin `tig canta` veya `sis bere` yaz.
 - **Deseni dene** ilgili örneği açar. Çalışma sırasında **Tarife dön** seçeneği aynı ürünü açar. Prova ve proje ayrı ilerler.
@@ -110,7 +118,7 @@ Dersler ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve k�
 
 - `scenes.js` ilmek, ip ve araçların üç boyutlu konumlarını hesaplar. `depth.js` gölgeleme ve örtüşmeyi derinlik tamponuyla çözer. `camera.js` görünüm ve sürüklemeyi yönetir. Hareket sırasında çözünürlük düşürülür.
 - `rehearsal.js` desen dizilerini, sıra yönünü, şema ve prova akışını içerir. Kayıtlarla uyum için desen sırası korunmalıdır.
-- `catalog.js` 60 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js`, `hooks.js` ve `garden.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
+- `catalog.js` 66 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js`, `hooks.js`, `garden.js` ve `pockets.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
 - `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.
 - `guides.js` her hareket için uygulama, sonuç kontrolü ve hata giderme metinlerini içerir. `motion.js` Canvas çizimlerini, `player.js` oynatmayı yönetir. Dersler iki ayrı öğrenme yolunda sıralanır. Eski yedeklerle uyum için ders ve proje indisleri sabit kalmalıdır.

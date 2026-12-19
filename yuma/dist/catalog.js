@@ -1,3 +1,5 @@
+import {attachSequence,stripe} from './sequence.js'
+import {pocketProjects} from './pockets.js'
 import {gardenProjects} from './garden.js'
 import {knits} from './knits.js'
 import {hooks} from './hooks.js'
@@ -47,7 +49,7 @@ export const projects = [
     prep:'Krem iple 25 zincir çek. Her 2 sırada bir renk değiştireceksin.',
     work:n=>n===1?'İkinci zincirden başla. Krem iple 24 sık iğne ör.':
       (n%2?'Önceki sıranın son sık iğnesindeki son çekişi yeni renkle yap. ':'')+
-      '1 zincirle dön. '+(Math.floor((n-1)/2)%2?'Yeşil':'Krem')+' iple 24 sık iğne ör.',
+      '1 zincirle dön. '+(stripe(n)==='yeşil'?'Yeşil':'Krem')+' iple 24 sık iğne ör.',
     end:'İpi sabitle. Uçları aynı renkli sıralarda gizle. Bezi yıkayıp düz kurut.',
     lessons:[6,7,9]
   },{
@@ -96,7 +98,8 @@ export const projects = [
     lessons:[5,6,7,9]
   },
   ...release8.map((p,i)=>({...p,photo:'yarn'+i})),
-  ...gardenProjects
+  ...gardenProjects,
+  ...pocketProjects
 ]
 const legacy=[
  ['Ev tekstili',45,'Haroşa',8],['Saç aksesuarı',120,'İnce lastik',0],
@@ -107,6 +110,7 @@ const legacy=[
  ['Saç aksesuarı',20,'Haroşa',8],['Aksesuar',20,'Sık iğne',20]
 ]
 for(const [i,p] of projects.entries()){
+ attachSequence(p,i)
  if(i<legacy.length)[p.group,p.minutes,p.design,p.sample]=legacy[i]
  p.unit??='sıra'
  const h=Math.floor(p.minutes/60),m=p.minutes%60

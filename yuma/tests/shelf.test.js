@@ -7,17 +7,17 @@ import {results,choices,groups,levels,target,lessonFor,browseRow,controls,previe
 
 const search=(q='',options={},state=initial(false),section='all')=>results(state,section,q,{...choices(),...options})
 
-test('60 farklı ürün, 32 farklı desen ve 11 kategori',()=>{
- assert.equal(projects.length,60)
- assert.equal(new Set(projects.map(p=>p.name)).size,60)
- assert.equal(new Set(projects.map(p=>p.photo)).size,60)
+test('66 farklı ürün, 32 farklı desen ve 11 kategori',()=>{
+ assert.equal(projects.length,66)
+ assert.equal(new Set(projects.map(p=>p.name)).size,66)
+ assert.equal(new Set(projects.map(p=>p.photo)).size,66)
  assert.equal(new Set(patterns.map(p=>p.rows.join('/'))).size,32)
  for(const type of [0,1]){
-  assert.equal(projects.filter(p=>p.type===type).length,30)
+  assert.equal(projects.filter(p=>p.type===type).length,33)
   assert.equal(patterns.filter(p=>p.type===type).length,16)
  }
  assert.equal(groups.length,11)
- assert.equal(new Set(search()).size,60)
+ assert.equal(new Set(search()).size,66)
  for(const p of projects){
   assert.ok(levels.includes(p.level)&&p.group&&p.design&&p.minutes>0,p.name)
   assert.ok(['sıra','tur','adım'].includes(p.unit))
@@ -36,7 +36,7 @@ test('Tarif araması Türkçe harfleri, kategori ile ürün adını ayırır',()
  assert.deepEqual(search('haraso'),search('haroşa'))
  assert.ok(search('pirinc').includes(12))
  assert.deepEqual(search('pr0je-999'),[])
- assert.deepEqual(search('papatya',{type:'0'}),[])
+ assert.deepEqual(search('papatya',{type:'0'}),[61])
 })
 test('Ünsüzü değişen ürünler eksiz isimleriyle de bulunur',()=>{
  for(const [term,id] of [['çilek',58],['cilek',58],['kabak',54],['armut',59],['bant',1],['yaprak',35],['ayrac',6],['altlık',0]])assert.ok(search(term).includes(id),term)
@@ -112,7 +112,7 @@ test('Sekiz ilmekli örnekte dönüş, tarife geri dönme ve iki el',()=>{
  s.left=true
  assert.match(rehearsal(s,id,''),/2. sıra · 1. ilmek · Sağdan sola/)
 })
-test('48 yeni projede son adımı yedekleme ve tek ödül',()=>{
+test('54 yeni projede son adımı yedekleme ve tek ödül',()=>{
  const s=initial(false)
  for(let i=12;i<projects.length;i++){
   const w=s.work[i]=blank(i)
@@ -126,4 +126,14 @@ test('48 yeni projede son adımı yedekleme ve tek ödül',()=>{
   assert.equal(finish(s,i),0)
   assert.equal(coins(restore(JSON.stringify(s))),before+100)
  }
+})
+
+test('Tek tek filtresi ve arama aynı 42 anlatımı gösterir',()=>{
+ const all=search('',{guided:true})
+ assert.equal(all.length,42)
+ assert.deepEqual(search('tek   tek'),all)
+ assert.deepEqual(search('İLMEK İLMEK'),all)
+ assert.deepEqual(search('tek tek ör tığ'),all.filter(i=>projects[i].type))
+ assert.deepEqual(search('kartlik',{guided:true}),[60])
+ assert.deepEqual(search('çilek',{guided:true}),[])
 })

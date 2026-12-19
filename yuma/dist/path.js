@@ -1,4 +1,4 @@
-import {projects,firstProject,types} from './catalog.js'
+import {projects,firstProject,types,stitchGoal} from './catalog.js'
 import {endAt} from './row.js'
 import {introStep} from './first.js'
 import {icon} from './art.js'
@@ -11,7 +11,7 @@ export function nextTask(s){
  if(id>=0){
   const p=projects[id],w=s.work[id]
   let how=w.row===w.total?'Son dokunuşları yapalım.':(w.row+1)+'. '+p.unit+' · '+(w.total-w.row)+' '+p.unit+' kaldı'
-  if(w.stitches&&p.counts)how=(w.row+1)+'. tur · '+w.stitches+' / '+p.countAt(w.row+1)+' ilmek tamam'
+  if(w.stitches&&(p.counts||p.sequence))how=(w.row+1)+'. '+p.unit+' · '+w.stitches+' / '+stitchGoal(p,w)+' ilmek tamam'
   if(p.mini&&w.stage!==ROWS)how=w.stage?miniStep(w,p,s.left).title:'Malzemeni hazırla.'
   else if(w.ready===false)how='Önce malzemelerini hazırla.'
   return {tag:'Kaldığın yer',title:p.name,how,button:'Örmeye devam et',act:'start:'+id,photo:p.photo}
@@ -38,7 +38,7 @@ export function nextTask(s){
 const arrow='<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 11h16m-6-6 6 6-6 6"/></svg>'
 export function landing(s,card){
  const task=nextTask(s)
- const picks=[10,11,48,53,58,30,54,50].filter(i=>!s.work[i]).slice(0,4)
+ const picks=[10,11,61,64,60,63,62,65,48,53,58,30,54,50].filter(i=>!s.work[i]).slice(0,4)
  const intro=task.act==='begin'
  return `<section class="todayHero ${task.photo?'isProject':''}">
  <img class="todayPhoto" src="assets/${task.photo||'welcome'}.webp" fetchpriority="high" alt="">

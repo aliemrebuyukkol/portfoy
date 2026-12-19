@@ -98,6 +98,7 @@ export function restore(raw){
     s.work?.constructor===Object && Object.entries(s.work).every(([k,w])=>
       valid(+k,projects.length)&&String(+k)===k&&w&&valid(w.total,10000)&&w.total>0&&
       (!projects[k].mini||validMini(w,projects[k]))&&
+      (w.byOne===undefined||!!projects[k].sequence&&typeof w.byOne==='boolean')&&
       (w.ready===undefined||!projects[k].mini&&typeof w.ready==='boolean'&&(w.ready||w.row===0&&!w.stitches))&&
       (w.finishAt===undefined||!projects[k].mini&&w.row===w.total&&valid(w.finishAt,endingCount(projects[k])))&&
       (adjustable(+k)||w.total===projects[k].rows)&&

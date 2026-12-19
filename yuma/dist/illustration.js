@@ -71,7 +71,8 @@ export function illustration(ctx){
  }
  const colors=[
   ['#164739','#408776','#87bc98','#275c50'],['#873315','#e66831','#ffa664','#c64d25'],
-  ['#55745a','#83a77c','#b6c99a','#74986b']]
+  ['#55745a','#83a77c','#b6c99a','#74986b'],
+  ['#93704c','#edd5ac','#fff6dd','#c3a67f']]
  function yarn(path,kind=0,w=15){
   const [dark,mid,light,thread]=colors[kind]
   line(path,dark,w+2);line(path,mid,w)
@@ -96,10 +97,10 @@ export function illustration(ctx){
    line('M157 -11H391','#96bfaa',2.5)
   })
  }
- function swatch(x,y,count=6){
+ function swatch(x,y,count=6,kind=2){
   for(let r=4;r>=0;r--)for(let j=0;j<count;j++){
    const u=x-j*43,v=y+34*r+j*7
-   yarn(`M${u-20} ${v} q6 21 20 35 q16 -17 20 -35`,2,17)
+   yarn(`M${u-20} ${v} q6 21 20 35 q16 -17 20 -35`,kind,17)
   }
  }
  function arrow(x,y,X,Y,bend=-16){
