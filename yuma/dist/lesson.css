@@ -1,0 +1,117 @@
+.classroom{padding-top:22px}
+.classroom h1{margin:12px 0 20px}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.parts button{display:flex;align-items:center;gap:10px;padding:10px 5px 13px;text-align:left;font-size:.93rem;border-bottom:3px solid #e8e7df;color:#586a60}
+.parts span{display:grid;place-items:center;border-radius:50%;background:#e5ecde;width:30px;height:30px;flex:none}
+.parts .current{border-color:var(--pine);color:var(--pine)}
+.parts .current span,#run{background:var(--pine);color:white}
+.lessonLayout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(25px,3.5vw,54px);align-items:start}
+.movie{background:#fffefa;border-radius:25px;border:1px solid var(--line);overflow:hidden}
+.stage{background:radial-gradient(ellipse at center,#fffcf3,#f6ebd9);padding-top:20px}
+.stage canvas{display:block;width:100%;aspect-ratio:12/7}
+.key,.stageNote,.time{font-size:.9rem;color:#5a5449}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:20px;justify-content:center}
+.key span{display:flex;align-items:center;gap:8px;font-weight:bold}
+.key span:before{content:"";width:22px;height:10px;background:#659586;border-radius:7px;border:1px solid #335e53}
+.key span+span:before{background:#e17b53;border-color:#a4432c}
+.stageNote{text-align:center;padding:8px 5px 15px}
+.player{padding:4px 22px 14px}
+.player input[type=range]{padding:0;display:block;margin:0;cursor:pointer;accent-color:var(--pine);height:34px;touch-action:pan-y}
+.player .row{gap:6px;flex-wrap:nowrap}
+.player .time{margin-right:auto;font-variant-numeric:tabular-nums}
+#rate{background:#eaf0e4;border-radius:18px;min-width:59px;font-weight:bold;min-height:44px}
+#zoom[aria-pressed=true]{background:var(--sage)}
+.lessonCopy h2{font-size:clamp(1.8rem,2.5vw,2.5rem)}
+.lessonCopy #spoken{margin:6px 0 16px}
+.lessonCopy #spoken p{font-size:1.17rem;color:var(--ink);line-height:1.6}
+.lessonCopy .round{border:1px solid var(--line);background:#fff}
+.checkpoint{padding:18px 19px;background:#eaf0e4;border-radius:18px}
+.checkpoint strong{display:flex;gap:6px;align-items:center}
+.checkpoint p{margin:5px 0 0;color:var(--ink)}
+.rail{display:flex;gap:12px;margin:22px 0}
+.rail .btn{flex:1}
+.help{padding:13px 0}
+.help p{margin-bottom:2px}
+.ref{display:inline-block;font-size:.89rem;color:var(--pine);padding:12px 0;text-underline-offset:3px}
+.howto{margin:5px 0 14px}
+.earned{display:flex;align-items:center;gap:15px;padding:16px 20px;background:#f9e7db;color:#84452f;border-radius:18px;font-size:1.15rem}
+#feedback:not(:empty){margin:12px 0;padding:14px;background:#fff2de;border-radius:16px}
+#feedback p{margin:0}
+@media(prefers-reduced-motion:no-preference){
+ .earned svg{animation:spinIn .65s cubic-bezier(.3,1.5,.5,1)}
+ .earned b,.current span{animation:bump .35s var(--ease)}
+ .lights circle{animation:glow 2.9s ease-in-out infinite alternate}
+ .lights circle:nth-child(odd){animation-delay:-1.6s}
+ @keyframes spinIn{from{transform:translateX(-38px) rotate(-135deg) scale(.5)}}
+ @keyframes glow{from{opacity:.64}to{opacity:1}}
+}
+@media(max-width:880px){
+ .classroom{max-width:665px;margin:auto;padding-top:12px}
+ .lessonLayout{grid-template-columns:1fr;gap:10px}
+ .classroom h1{font-size:1.95rem;margin:10px 0}
+ .parts{gap:6px;margin-bottom:12px}
+ .parts button{font-size:.83rem}
+ .stage{padding-top:10px}
+ .stageNote,.key{font-size:.8rem}
+ .player{padding:0 13px 8px}
+ .stageNote{padding:3px 5px 7px}
+ .lessonCopy #spoken p{font-size:1.05rem;margin:6px 0}
+ .lessonCopy #spoken{margin:0 0 12px}
+ .checkpoint{padding:12px 14px}
+ .rail{margin:14px 0}
+ .lessonCopy h2{font-size:1.6rem}
+ .lessonCopy{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .lessonCopy>.row{grid-column:2;grid-row:1;align-self:start}
+ .lessonCopy>.row .kicker{display:none}
+ .lessonCopy #spoken{grid-row:1;grid-column:1}
+ .lessonCopy>:nth-child(n+3){grid-column:1/-1}
+}
+@media(max-width:590px){
+ .parts button{justify-content:center;padding:3px 0 8px;min-height:45px}
+ .parts b{display:none}
+ .parts .current b{display:none}
+ .classroom h1{font-size:1.75rem}
+ .key{gap:12px}.key span:before{width:15px}
+ .movie{border-radius:18px}
+ .player .time{font-size:.81rem}
+ .player .row{gap:3px}
+ .player .round{min-height:42px;width:42px;height:42px}
+ #rate{font-size:.88rem;min-width:50px}
+ .lessonCopy #spoken p{padding-right:5px;line-height:1.47}
+ .lessonCopy .round{margin-left:5px}
+ .rail .btn{padding-inline:12px}
+ .next strong{overflow-wrap:anywhere}
+ .classroom>.row{gap:6px}
+}
+@media(max-width:355px){
+ .player{padding-inline:7px}.player .time{font-size:.76rem}
+ .classroom .segments button{padding-inline:9px}
+ .classroom .link{font-size:.85rem}
+}
+
+#loop[aria-pressed=true]{background:var(--sage)}
+@media(max-width:935px){
+ .learning nav{display:none}
+ .learning .rail{position:fixed;z-index:6;bottom:0;left:0;width:100%;justify-content:center;background:#fffcf8f5;border-top:1px solid var(--line);padding:10px 5% calc(10px + env(safe-area-inset-bottom));margin:0;backdrop-filter:blur(10px)}
+ .learning .rail .btn{max-width:500px}
+ .learning #top{height:57px}
+ .learning .brand{font-size:1.75rem}
+ .learning .brand svg{width:34px}
+ .learning .avatar{width:34px;height:34px;min-height:34px}
+}
+@media(max-width:420px){
+ .player .time{font-size:.75rem}
+ .player .round{width:40px}
+}
+@media(max-width:374px){
+ .player .time{display:none}
+ .player .row{justify-content:space-between}
+}
+@media(min-width:881px) and (max-height:840px){
+ .classroom{padding-top:10px}.classroom h1{margin:0 0 9px;font-size:2rem}
+ .parts{margin-bottom:14px}
+ .stage canvas{width:min(100%,80vh);margin:auto}
+ .stage{padding-top:10px}
+ .stageNote{padding-block:3px 8px}
+ .player{padding-bottom:8px}
+}

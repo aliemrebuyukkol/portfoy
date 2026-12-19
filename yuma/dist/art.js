@@ -34,21 +34,3 @@ export const wool=`<svg aria-hidden="true" viewBox="0 0 160 110" class="wool">
 <path d="M56 51Q97 46 121 91M61 42Q99 39 126 84M69 34Q110 35 130 76M80 27Q116 32 132 64M57 79Q64 61 80 54M62 87Q70 67 89 59M69 95Q75 75 97 65M77 100Q83 81 105 72M87 103Q93 86 111 79M98 102Q102 93 116 86M54 67Q59 57 67 51"/>
 </g><path d="M66 45q34 0 54 32M70 89q7-17 24-25M90 98q5-8 17-17" fill="none" stroke="#ffd7c5" stroke-linecap="round" stroke-width="3"/>
 </svg>`
-// All learning graphics are schematic. Direction is mirrored together with the written instructions.
-export function diagram(i,step,left){
- const hook=i>=5
- const knot=i===0||i===5
- const count=knot?1:([1,6].includes(i)?step+1:4)
- const loops=Array.from({length:count},(_,j)=>`<path d="M${148-j*24} 104q-18-48 0-48q20 0 6 45"/>`).join('')
- return `<svg class="diagram" viewBox="0 0 320 160" aria-hidden="true"><g transform="${left?'translate(320) scale(-1 1)':''}">
- <g fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M12 135Q54 75 107 106T186 95Q232 91 299 122" stroke="#bd7567" stroke-width="6"/>
- ${!hook&&!knot?'<path stroke="#b68e61" stroke-width="9" d="M36 86 189 60"/>':''}
- <g fill="none" stroke="#c57d70" stroke-width="6">${knot?'<path d="M110 110c-73-108 125-95 65-13q-25 38-65 13"/>':loops}</g>
- <g class="tool" style="transform:translate(${step*6}px,${step*4}px)">
- ${knot&&!step?'':'<path d="M277 130 137 48'+(hook?'q-17-9-16 8':'')+'" stroke="#99643d" stroke-width="9"/><path d="M277 128 138 47" stroke="#e1b687" stroke-width="5"/>'}
- </g>
- ${step?'<path d="M130 101Q181 8 182 84Q175 107 211 112" stroke="#bd7567" stroke-width="6"/>':''}
- <circle cx="${[138,165,188][step]}" cy="74" r="37" stroke="#385c45" stroke-dasharray="3 5" stroke-width="2"/>
- </g></g></svg>`
-}

@@ -13,7 +13,7 @@ export const projects = [
     prep:'16 ilmek at. Hedef çevre, baş ölçünden yaklaşık 4 cm kısa olsun. 72 sıra örnek hedeftir. Ölçüne göre sayacı düzenleyebilirsin.',
     work:()=> '1 düz, 1 ters sırasını 8 kez tekrarla. Çevirince düz görüneni düz, ters görüneni ters ör.',
     end:'Esnekçe kapat. İki kısa ucu ayrı ayrı ikiye katla. Katları iç içe geçirip dört katı birlikte dik. Dikişi içe çevir.',
-    lessons:[1,2,3,4]
+    lessons:[1,2,3,10,4]
   },{
     name:'Limon Mini Çanta', photo:'item1', type:1, level:'Orta', time:'3 sa', rows:36, count:22,
     tools:'Kalın sarı pamuk ip, uygun tığ, iki işaretleyici ve yün iğnesi.',
@@ -44,48 +44,53 @@ export const projects = [
       '1 zincirle dön. '+(Math.floor((n-1)/2)%2?'Yeşil':'Krem')+' iple 24 sık iğne ör.',
     end:'İpi sabitle. Uçları aynı renkli sıralarda gizle. Bezi yıkayıp düz kurut.',
     lessons:[6,7,9]
+  },{
+    name:'Bulut Kitap Ayracı',photo:'extra0',type:0,level:'Kolay',time:'50 dk',rows:44,count:10,
+    tools:'İnce pamuk ip, etikete uygun iki şiş, makas ve isteğe bağlı püskül için ek ip.',
+    prep:'10 ilmek at. Ayracı kitabının boyuna göre kısa tut. İlk ve son ilmekler de lastiğe dahil.',
+    work:()=> 'Bir düz, bir ters ör. Bu çifti toplam 5 kez yap. İpi her geçişte şişlerin arasından taşı.',
+    end:'Düzü düz, tersi ters örerek gevşekçe kapat. Beş eşit ipi ortadan katla, kat yerini kısa kenara geçir ve uçları içinden çek. Püskülü eşitle.',
+    lessons:[1,2,3,10,4]
+  },{
+    name:'Orman Fuları',photo:'extra1',type:0,level:'Orta',time:'3 sa',rows:60,count:62,
+    tools:'Orta kalınlıkta yün, uygun iki şiş, mezura, yün iğnesi. Bu tarif küçük bir boyun aksesuarı içindir.',
+    prep:'62 ilmek at. Geniş kenardan uca doğru çalışacaksın. Üst kenarın boyunu ölç. Boynuna rahatça yetmezse uçları bağlamak yerine bir broşla tuttur.',
+    countAt:n=>62-n,
+    work:n=>'İlk iki ilmeği birlikte düz ör. '+(62-n-1)+' ilmeği tek tek düz ör. Çevirmeden önce '+(62-n)+' ilmek say.',
+    end:'Kalan iki ilmeği birlikte düz ör. 15 cm payla ipi kesip tek halkadan geçir. İp uçlarını gizle ve üçgeni düz zeminde kurut.',
+    lessons:[1,2,11]
+  },{
+    name:'Krem Bardak Kılıfı',photo:'extra2',type:1,level:'Kolay',time:'1 sa',rows:24,count:10,
+    tools:'Orta kalınlıkta pamuk ip, uygun tığ, yün iğnesi ve mezura.',
+    prep:'12 zincir çek. Kısa kenar kılıfın yüksekliği olacak. Örgüyü boş bardağın etrafına sararak dene. Uzun kenarı çevreye uyarlamak için hedef sıra sayısını düzenle.',
+    work:n=>n===1?'Tığdan üçüncü zincire bat. Son zincire kadar 10 yarım trabzan yap.':'2 zincir çekip dön. İlk gerçek ilmekten başlayarak 10 yarım trabzan yap. İki dönüş zincirini sayma.',
+    end:'İpi dikiş payı bırakarak sabitle. İki kısa kenarı eşleştir ve dik. Kılıfı boş bardakta dene. Kayarsa dikişi biraz içeri al.',
+    lessons:[5,6,12,9]
+  },{
+    name:'Tarçın Flama',photo:'extra3',type:1,level:'Kolay',time:'40 dk',rows:15,count:2,
+    tools:'Kiremit rengi pamuk ip, uygun tığ, işaretleyici ve asmak için pamuk kordon.',
+    prep:'İki zincir çek. Üçgenin sivri ucundan başlayacaksın. Artırma için aynı yere iki sık iğne yapılır.',
+    countAt:n=>n+1,
+    work:n=>n===1?'Tığdan ikinci zincire iki sık iğne yap. Aynı tabanda iki ilmek olmalı.':'Bir zincir çekip dön. İlk ilmeğe iki sık iğne, kalan '+(n-1)+' ilmeğe birer sık iğne yap. Sıra sonunda '+(n+1)+' ilmek say.',
+    end:'Son ilmeği sabitle ve uçları gizle. Asma kordonunu geniş kenardaki ilmeklerin arasından eşit aralıklarla geçir.',
+    lessons:[5,6,7,13,9]
   }
 ]
+export const stitchGoal=(p,w)=>p.countAt?.(Math.min(w.total,w.row+1))??p.count
+export const adjustable=i=>[1,3,8].includes(i)
 export const lessons = [
-  ['İlk düğüm', 'Yumaktan yaklaşık 20 cm ip bırak. İpi kendi üzerinden geçirerek bir halka yap.',
-   'Yumağa bağlı ipi halkanın arkasına getir. Küçük bir kıvrımını halkanın içinden öne çek.',
-   'Yeni ilmeği şişe geçir. İp uçlarını çekerek ayarla. İlmek şiş üzerinde kolayca kaymalı.',
-   'İlk düğüm nasıl durmalı?', ['Şişe sıkışmalı','Şişte rahatça kaymalı'],1],
-  ['İlmek atma', 'İlk düğüm pasif şişteyken etkin şişi ilmeğin ön bacağından arkaya doğru geçir.',
-   'Yumağa giden ipi etkin şişin ucuna dola. Yeni halkayı öne çek, ilk ilmeği bırakma.',
-   'Yeni halkayı pasif şişin ucuna geçirip hafifçe sık. En yeni ilmeğe batarak tekrarla.',
-   'Yeni ilmeği çekerken eski ilmeği ne yaparsın?', ['Şişte tutarım','Şişten çıkarırım'],0],
-  ['Düz örgü', 'İpi örgünün arkasına al. Etkin şişi ilk ilmeğin ön bacağından arkaya geçir.',
-   'İpi etkin şişin ucuna al. Doladığın ipi iki şişin arasından ilmeğin önüne çek.',
-   'Yeni ilmek etkin şişte kalsın. Eski ilmeği pasif şişten kaydır. Sıra sonunda sayını kontrol et.',
-   'Düz örmeye başlarken ip nerede?', ['Örgünün önünde','Örgünün arkasında'],1],
-  ['Ters örgü', 'İpi iki şişin arasından öne getir. Etkin şişi önden, pasif şişin ucuna doğru ilk ilmeğe batır.',
-   'İpi etkin şişin ucundan dola. Şişi geriye çekerek yeni ilmeği örgünün arkasına çıkar.',
-   'Eski ilmeği pasif şişten bırak. Önde oluşan küçük yatay çıkıntıyı kontrol et.',
-   'Ters ilmeğe geçerken ipi nereye alırsın?', ['İki şiş arasından öne','Şişlerin üzerinden arkaya'],0],
-  ['İlmek kapatma', 'İki ilmeği düz ör. Şimdi etkin şişte iki ilmek var.',
-   'Pasif şişin ucuyla etkin şişin ilk örülen ilmeğini kaldır. İkinci ilmeğin ve şiş ucunun üzerinden aşır.',
-   'Bir ilmek daha örüp aşırmayı tekrarla. Son ilmekte 15 cm ip bırakıp kes, ucu halkadan geçirip sık.',
-   'Her aşırmadan hemen sonra etkin şişte kaç ilmek kalır?', ['İki','Bir'],1],
-  ['Tığa ilk düğüm', 'İp ucundan bir karış bırak. İpi üst üste getirerek halka oluştur.',
-   'Yumağa giden ipten bir kıvrımı bu halkanın içinden çek. Serbest ucu çekip düğümü oturt.',
-   'Tığı yeni ilmeğe geçir. İlmeği tığın gövdesinde rahatça kayacak kadar ayarla.',
-   'Düğümü tığda nasıl ayarlarsın?', ['Kayacak kadar gevşek','Hareketsiz olacak kadar sıkı'],0],
-  ['Zincir çekme', 'Başlangıç ilmeğini tığın gövdesinde tut. Düğümü diğer elinin başparmağı ve orta parmağıyla kavra.',
-   'Tığı yumağa bağlı ipin altından geçirerek ipi yakala. Kancanın ağzını hafifçe aşağı çevir.',
-   'İpi mevcut ilmeğin içinden çek. Her V bir zincirdir. Tığdaki canlı ilmeği sayma.',
-   'Zincir sayarken hangisini dışarıda bırakırsın?', ['İlk V’yi','Tığdaki canlı ilmeği'],1],
-  ['Sık iğne', 'İlk sıra için tığdan ikinci zincire bat. Sonraki sıralarda önceki sıranın V şeklindeki iki kanadının altına gir.',
-   'İpi yakalayıp geri çek. Tığın üzerinde şimdi iki ilmek olmalı.',
-   'İpi yeniden al ve iki ilmekten tek seferde geçir. Sıranın sonunda bir dönüş zinciri çekip çevir.',
-   'Son çekişte kaç ilmekten geçersin?', ['İki','Üç'],0],
-  ['İkili trabzan', 'Tığa bir kez ip dola. Alıştırma için tığdan dördüncü zincire bat.',
-   'İpi yakala ve geri çek. Üç ilmeğin oldu. İpi tekrar alıp ilk iki ilmekten geçir.',
-   'İpi yeniden al, kalan iki ilmekten geçir. Tığında tek canlı ilmek kalmalı.',
-   'İlk iki ilmekten geçmeden önce tığında kaç ilmek var?', ['İki','Üç'],1],
-  ['İpi sabitleme', 'Son sık iğneyi ör. Tığında tek canlı ilmek kaldığını kontrol et.',
-   'Yaklaşık 15 cm pay bırakıp ipi kes. Serbest ucu son ilmeğin içinden tamamen çek.',
-   'Nazikçe sık. Ucu yün iğnesine takıp örgünün tersinde birkaç ilmeğin içinden geçir, yön değiştirerek gizle.',
-   'İp payı neden bırakılır?', ['Ucu dokuya gizlemek için','Yeni ilmek saymak için'],0]
+  {"name":"İlk düğüm","question":"İlk düğüm nasıl durmalı?","answers":["Şişe sıkışmalı","Şişte rahatça kaymalı"],"correct":1},
+  {"name":"İlmek atma","question":"Yeni ilmeği çekerken eski ilmeği ne yaparsın?","answers":["Şişte tutarım","Şişten çıkarırım"],"correct":0},
+  {"name":"Düz örgü","question":"Düz örmeye başlarken ip nerede?","answers":["Örgünün önünde","Örgünün arkasında"],"correct":1},
+  {"name":"Ters örgü","question":"Ters ilmeğe geçerken ipi nereye alırsın?","answers":["İki şiş arasından öne","Şişlerin üzerinden arkaya"],"correct":0},
+  {"name":"İlmek kapatma","question":"Her aşırmadan hemen sonra etkin şişte kaç ilmek kalır?","answers":["İki","Bir"],"correct":1},
+  {"name":"Tığa ilk düğüm","question":"Düğümü tığda nasıl ayarlarsın?","answers":["Kayacak kadar gevşek","Hareketsiz olacak kadar sıkı"],"correct":0},
+  {"name":"Zincir çekme","question":"Zincir sayarken hangisini dışarıda bırakırsın?","answers":["İlk V’yi","Tığdaki canlı ilmeği"],"correct":1},
+  {"name":"Sık iğne","question":"Son çekişte kaç ilmekten geçersin?","answers":["İki","Üç"],"correct":0},
+  {"name":"İkili trabzan","question":"İlk iki ilmekten geçmeden önce tığında kaç ilmek var?","answers":["İki","Üç"],"correct":1},
+  {"name":"İpi sabitleme","question":"İp payı neden bırakılır?","answers":["Ucu dokuya gizlemek için","Yeni ilmek saymak için"],"correct":0},
+  {"name":"Lastik örgü","question":"Bir düzden sonra ters örmek için ip nereden geçer?","answers":["Şişin üzerinden","İki şişin arasından"],"correct":1},
+  {"name":"İki ilmeği birlikte örme","question":"8 ilmeklik bir sırada bir kez iki ilmeği birlikte örersen kaç ilmek kalır?","answers":["7","6"],"correct":0},
+  {"name":"Yarım trabzan","question":"Son çekişte kaç halkadan birden geçersin?","answers":["İki","Üç"],"correct":1},
+  {"name":"Sık iğne artırma","question":"İkinci sık iğneyi nereye yaparsın?","answers":["İlkiyle aynı tabana","Bir sonraki tabana"],"correct":0}
 ]
-

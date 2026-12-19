@@ -1,7 +1,8 @@
 const prefix='yuma-'+self.registration.scope+'-'
-const cacheName=prefix+'v2'
-const files=['./','index.html','app.js','style.css','model.js','catalog.js','art.js','app.webmanifest',
+const cacheName=prefix+'v5'
+const files=['./','index.html','app.js','style.css','model.js','catalog.js','art.js','guides.js','player.js','motion.js','lesson.css','app.webmanifest',
  ...['hero.webp','cat.webp','room.webp','icon.png','small.png',
+ ...[0,1,2,3].map(n=>'extra'+n+'.webp'),
  ...[0,1,2,3,4,5].map(n=>'item'+n+'.webp'),
  ...['Fraunces','DMSans'].flatMap(font=>[font+'_400Regular.woff',font+'_700Bold.woff'])].map(f=>'assets/'+f)]
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files))))

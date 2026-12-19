@@ -1,4 +1,4 @@
-import {projects,lessons} from './catalog.js'
+import {projects,lessons,stitchGoal,adjustable} from './catalog.js'
 export const key='yuma.v1'
 export function stamp(d=new Date()){
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
@@ -71,8 +71,8 @@ export function restore(raw){
     ids(s.placed,decor.length)&&s.placed.every(i=>s.owned.includes(i))&&
     s.work?.constructor===Object && Object.entries(s.work).every(([k,w])=>
       valid(+k,projects.length)&&String(+k)===k&&w&&valid(w.total,10000)&&w.total>0&&
-      ([1,3].includes(+k)||w.total===projects[k].rows)&&
-      valid(w.row,w.total+1)&&valid(w.stitches??0,projects[k].count+1)&&typeof w.ended==='boolean'&&(!w.ended||w.row===w.total)&&
+      (adjustable(+k)||w.total===projects[k].rows)&&
+      valid(w.row,w.total+1)&&valid(w.stitches??0,stitchGoal(projects[k],w)+1)&&typeof w.ended==='boolean'&&(!w.ended||w.row===w.total)&&
       (w.mark===null||valid(w.mark,w.total+1))&&typeof w.note==='string'&&w.note.length<=1500
     )&&s.lessonSteps?.constructor===Object&&Object.entries(s.lessonSteps).every(([k,v])=>valid(+k,lessons.length)&&valid(v,4))&&coins(s)>=0
   if(!ok)throw Error('Geçersiz Yuma kaydı')

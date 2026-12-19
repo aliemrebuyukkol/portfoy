@@ -24,11 +24,25 @@ Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yer
 4. Atölyem bölümünde dekor al, kaldır ve yeniden yerleştir. Puan yalnızca ilk alışta düşer.
 5. Yeni başlangıç için önce örnek profilde saklamak istediğin notları yedekle. Profilim bölümünden kendi atölyeni oluştur. Bu işlem örnek profildeki değişiklikleri sıfırlar.
 
+## Hareketli dersler
+Öğren ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve kısa kontrol bulunur. Derste zaman çubuğunu sürükle, oynatmayı durdur, baştan al, yakınlaştır veya tekrarı aç. Hız düğmesi 1×, 0,5× ve 0,25× arasında geçiş yapar. Hareketi azalt tercihi açıksa oynatıcı son karede bekler. El seçimi gösterim ve açıklamayı birlikte değiştirir. Projede **Hareketi izle** düğmesi uygun derse gider. **Projeye dön** ile aynı sırayı sürdür.
+
+- Yeni şiş projeleri **Bulut Kitap Ayracı** ve **Orman Fuları**. Fuların sıra sonunda beklenen ilmek sayısı her sırada bir azalır.
+- Yeni tığ projeleri **Krem Bardak Kılıfı** ve **Tarçın Flama**. Flamanın sıra sonunda beklenen ilmek sayısı her sırada bir artar.
+- Animasyonlar orijinal temsili çizimlerdir. Harici rehberler kullanıcı tıklarsa yeni sekmede açılır ve internet gerektirir. Gösterimlerin fiziksel teknik doğruluğu için uzman incelemesi gerekir.
+
+### Teknik başvuru kaynakları
+
+- [Purl Soho · Düz örgü](https://www.purlsoho.com/create/knit-stitch/), [ters örgü](https://www.purlsoho.com/create/purl-stitch/), [ilmek kapatma](https://www.purlsoho.com/create/basic-bind-off/) ve [iki ilmeği birlikte örme](https://www.purlsoho.com/create/knit-two-together-k2tog/)
+- [Nimble Needles · Örerek ilmek atma](https://nimble-needles.com/stitches/how-to-do-the-knitted-cast-on/)
+- [The Woobles · Sık iğne](https://thewoobles.com/pages/single-crochet-stitch), [artırma](https://thewoobles.com/pages/how-to-single-crochet-increase) ve [yarım trabzan](https://thewoobles.com/en-ca/pages/how-to-half-double-crochet-stitch-hdc)
+
 ## İçerik ve veri modeli
 
-- `catalog.js` altı proje ve on mini ders içerir. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
+- `catalog.js` on proje ve on dört mini dersin sorularını içerir. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
-- `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` yön değiştiren temsili şemaları ve simgeleri üretir.
+- `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.
+- `guides.js` her hareket için uygulama, sonuç kontrolü ve hata giderme metinlerini içerir. `motion.js` Canvas çizimlerini, `player.js` oynatmayı yönetir. Dersler iki ayrı öğrenme yolunda sıralanır. Eski yedeklerle uyum için ders ve proje indisleri sabit kalmalıdır.
 - Kayıtlar bu tarayıcıdaki `yuma.v1` anahtarına yazılır. Profildeki JSON yedeği notları da içerir. Dosyayı özel tut. Geri yükleme onaydan sonra mevcut kaydı değiştirir. Aynı anda birden fazla sekmede düzenleme önerilmez.
 - `sw.js` ilk başarılı çevrimiçi kurulumda uygulama dosyalarını önbelleğe alır. Dosyalar güncellendiğinde önbellek sürümünü artır. Tüm sekmeleri kapatıp yeniden açarak yeni sürüme geç. İlk açılış, tarayıcı verilerinin silinmesi veya barındırma hizmetinin giriş ekranı internet gerektirebilir.
 - Odak modu uyumlu tarayıcılarda ekranın kapanmasını engellemeyi dener. Sesli yönergeler cihazın Türkçe konuşma desteğine bağlıdır.

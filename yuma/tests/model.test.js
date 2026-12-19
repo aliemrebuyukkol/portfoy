@@ -1,3 +1,4 @@
+import {tracks} from "../dist/guides.js"
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {projects,lessons} from '../dist/catalog.js'
@@ -28,7 +29,7 @@ test('Ders tekrarı puan üretmez, adımlar temizlenir',()=>{
   assert.equal(finishLesson(s,n),0)
  }
  assert.deepEqual(s.lessonSteps,{})
- assert.equal(coins(s),360)
+ assert.equal(coins(s),60+lessons.length*30)
 })
 test('Sayaç sınırları, tamamlama ve tek seferlik puan',()=>{
  const s=initial(),w=s.work[0]
@@ -68,8 +69,8 @@ test('Bozuk ve tutarsız yedekleri reddet',()=>{
 test('Tüm tariflerde her sıranın yönergesi ve geçerli ders var',()=>{
  for(const p of projects){
   for(let row=1;row<=p.rows;row++) assert.ok(p.work(row).length>10)
-  assert.ok(p.lessons.every(i=>lessons[i]&&Number(i>=5)===p.type))
+  assert.ok(p.lessons.every(i=>lessons[i]&&tracks[p.type].includes(i)))
  }
- for(const l of lessons)assert.ok(l[5][l[6]])
+ for(const l of lessons)assert.ok(l.answers[l.correct])
  assert.match(projects[4].work(28),/3 zincir/)
 })
