@@ -157,7 +157,7 @@ function practice(c,b,t,crochet){
   ring(c,209+92*step,145-13*step,41,t)
  }
 }
-export function drawFirst(canvas,kind,t,left=false,crochet=false){
+export function drawFirst(canvas,kind,t,left=false,crochet=false,pin=0){
  const c=canvas.getContext('2d')
  c.setTransform(canvas.width/640,0,0,canvas.height/374,0,0)
  c.clearRect(0,0,640,374)
@@ -165,7 +165,7 @@ export function drawFirst(canvas,kind,t,left=false,crochet=false){
  c.lineCap='round';c.lineJoin='round'
  if(left){c.translate(640,0);c.scale(-1,1)}
  const b=illustration(c)
- if(kind==='welcome')kitten(c,t)
+ if(kind==='welcome')kitten(c,t,pin)
  else if(kind<2)ends(c,b,kind,t)
  else if(kind<6)slip(c,b,kind-2+t)
  else if(kind<8)tool(c,b,kind-6,t,crochet)

@@ -8,7 +8,8 @@ const shaft=(x,y,angle,x2)=>y+(x2-x)*Math.tan(angle)
 
 // The illustrations emphasise contact, not depth. The back half of each
 // loop is drawn first and the near strand passes over the tool.
-function knit(b,t,id){
+function knit(b,t,id,worked){
+ const row=worked!==undefined
  const purl=id===3,cast=id===1,dec=id===11
  const enter=smooth(t,.07,.91),wrap=smooth(t,1,1.49),pull=smooth(t,1.49,1.95)
  const release=smooth(t,2.05,2.89),arc=pulse(wrap)
@@ -24,15 +25,26 @@ function knit(b,t,id){
  b.base(lx,ly+32);b.pad(lx+35,ly-12)
  b.base(gx,gy+32,true);b.pad(gx-14,gy+6,true)
  b.index(gx+144,gy+30,ix,iy,true)
- if(!cast)b.swatch(312,238)
+ // In the first row, the supply needle loses one stitch each cycle.
+ const finished=[]
+ if(row){
+  const start=312-(2-worked)*43-(worked<2?move*.5:0)
+  b.yarn(`M${start-16} ${252+(2-worked)*7} Q${start-90} 321 ${start-94} 402`,0,13)
+  for(let k=0;k<3-worked;k++)b.yarn(`M${296-k*43-(k?move*.5:0)} ${252+k*7} q23 19 ${k?43+(k===1?move*.5:0):30} ${k?-7:0}`,0,14)
+  for(let k=0;k<worked;k++){
+   const u=x+88+42*k,v=shaft(x,y,a,u),base=367+k*50
+   b.yarn(`M${base-48} 253 q33 25 48 0 Q${u-32} ${v-24} ${u} ${v-20}`,1,13)
+   finished.push(`M${u} ${v-20} Q${u+30} ${v-8} ${base+5} 253`)
+  }
+ }else if(!cast)b.swatch(312,238)
  else{
   b.yarn(`M${296-41*release} 243 q16 23 30 -4 q-9 -17 -26 1 Q239 291 212 397`,0,14)
   b.yarn(`M${326-41*release} 243 Q337 269 306 237`,1,13)
  }
  const loops=[]
- for(let k=0;k<(cast?1:5);k++){
+ for(let k=0;k<(row?3-worked:cast?1:5);k++){
   const active=k<(dec?2:1),fall=active&&!cast?release:0
-  const cx=312-k*43-(cast?release*41:0)-fall*6
+  const cx=312-k*43-(cast?release*41:0)-fall*6-(row&&!active?move*.5:0)
   const cy=137+k*7+fall*70
   const tip=pt(cx,cy-21)
   const baseY=cast?244:252+k*7
@@ -49,13 +61,17 @@ function knit(b,t,id){
  }
  if(!purl&&wrap<.01)feedThread()
  if(wrap>0)b.yarn(`M306 244 Q${mix(306,nx-47,wrap)} ${mix(244,ny+29,wrap)} ${bridge}`,1,15)
- const work=()=>b.needle(x,y,a,true)
+ const work=()=>{
+  b.needle(x,y,a,true)
+  for(const strand of finished)b.yarn(strand,1,13)
+ }
  if(!purl&&pull<.55)work()
  b.needle(ox,oy,Math.PI-.16)
  if(purl&&pull>=.55)work()
  for(const l of loops)b.yarn(l,0,16)
  if(purl&&pull<.55||!purl&&pull>=.55)work()
  if(purl||wrap>=.01)feedThread()
+ if(row&&wrap>.01)b.yarn(`M${bridge} Q${nx+32} ${ny-2} ${mix(321,326,wrap)} 245`,1,14)
  if(purl&&release>.13)b.yarn(`M286 226 q21 ${24*release} 45 -4`,1,14*release)
  b.thumb(lx+16,ly+22,false,-.64)
  b.thumb(gx,gy+10,true,-.57)
@@ -146,7 +162,63 @@ function crochet(b,t,id,first){
  }else if(t>1&&t<1.8)b.arrow(293,74,225,68,17)
  else if(t>2&&t<2.85)b.arrow(309,60,405,77,-19)
 }
-export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false){
+// The first two single crochets start in a bare three-chain foundation.
+// Keep each loop attached to the shaft until its own release frame.
+function foundation(b,t,worked){
+ const enter=smooth(t,.04,.94),catch1=smooth(t,1,1.47)
+ const lift=smooth(t,1.5,1.97),catch2=smooth(t,2.01,2.4)
+ const close=smooth(t,2.42,2.88),reset=smooth(t,2.88,3)
+ const x=329-83*enter-28*catch1+57*lift-59*catch2+184*close-110*reset
+ const y=116+102*enter-26*catch1-86*lift-30*catch2+34*close
+ const a=.11-.19*enter+.17*lift+.15*pulse(close)
+ const gx=x+204,gy=shaft(x,y,a,gx)
+ const ix=129+28*catch1-26*lift+16*catch2,iy=79+20*enter-41*lift
+ b.base(145,295);b.pad(208,243)
+ b.index(-27,284,ix,iy)
+ b.base(gx,gy+21,true);b.pad(gx,gy-10,true,-.18)
+ const left=233+worked*102
+ b.yarn(`M${left-99} 230Q${left-175} 254 ${left-186} 389`,0,15)
+ for(let i=0;i<3;i++){
+  const u=left+i*102
+  b.yarn(`M${u} 228 q-2 37 -27 37 q-44 0 -78 -37 q46 -41 78 -37 q26 0 27 37`,0,16)
+ }
+ if(worked)b.yarn('M371 202Q359 147 399 138Q438 139 411 215Q395 177 392 154Q378 132 349 217',1,16)
+ const front=[]
+ function loop(cx,baseX,amount,color){
+  if(amount<=.005)return
+  const top=shaft(x,y,a,cx)-20
+  const base=baseX===358?211:194
+  const u=mix(baseX,cx,amount),v=mix(base,top,amount)
+  b.yarn(`M${baseX-12} ${base} Q${u-29*amount} ${v+7} ${u} ${v}`,color,15)
+  front.push([`M${u} ${v} Q${u+38*amount} ${v+9} ${baseX+12} ${base-5}`,color])
+ }
+ loop(Math.max(x+12,395),358,1-smooth(close,.73,.98),0)
+ loop(Math.max(x+10,328),303,lift*(1-smooth(close,.33,.64)),1)
+ const take=catch1*(1-catch2)
+ const feedX=mix(360,x+12,take+catch2)+56*smooth(close,.78,1)+40*lift*(1-catch2)
+ const feedY=mix(212,y+6,take+catch2)-20*smooth(close,.78,1)-23*lift*(1-catch2)
+ b.yarn(`M-21 93 Q${ix-64} ${iy-44} ${ix} ${iy-25} Q${ix+35} ${iy-19} ${feedX} ${feedY}`,1,16)
+ b.hook(x,y,a,pulse(lift)+pulse(close))
+ if(enter>.32&&lift<.63)b.yarn('M230 228 q46 -41 78 -37 q26 0 27 37',0,16)
+ for(const [path,k] of front)b.yarn(path,k,15)
+ if(catch1>0){
+  const tail=mix(357,315,catch1)
+  const rise=smooth(lift,.02,1)*(1-catch2)
+  const rootX=mix(tail,328,rise),rootY=mix(194,shaft(x,y,a,328)-20,rise)
+  b.yarn(`M${feedX} ${feedY} Q${feedX+31} ${feedY+20} ${rootX} ${rootY}`,1,15)
+ }
+ if(close>.01){
+  b.yarn(`M276 209 Q310 ${203-103*close} 356 202 Q349 ${201-74*close} 312 186 L300 199`,1,15*close)
+ }
+ if(close>.93)b.yarn(`M${feedX} ${feedY} Q${feedX-24} ${feedY+11} 329 187`,1,14*smooth(close,.93,1))
+ b.thumb(207,266,false,-.42);b.thumb(gx,gy+9,true,-.44)
+ if(t<.84)b.arrow(261,110,275,197,-15)
+ else if(t>1&&t<1.41)b.arrow(267,141,190,169,16)
+ else if(t>1.5&&t<1.91)b.arrow(177,210,227,118,-22)
+ else if(t>2&&t<2.38)b.arrow(299,35,220,61,12)
+ else if(t>2.4&&t<2.85)b.arrow(298,38,416,59,-14)
+}
+export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false,worked){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height
  c.setTransform(w/640,0,0,h/374,0,0)
  c.clearRect(0,0,640,374)
@@ -156,7 +228,8 @@ export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false){
  if(zoom){c.translate(320,176);c.scale(1.32,1.32);c.translate(-320,-176)}
  const b=illustration(c)
  if(id===0||id===5)knot(b,step+at,id===5)
+ else if(id===7&&worked!==undefined)foundation(b,step+at,worked)
  else if(id===6||id===7)crochet(b,step+at,id,first)
- else knit(b,step+at,id)
+ else knit(b,step+at,id,worked)
  c.restore()
 }

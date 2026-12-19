@@ -26,6 +26,17 @@ Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yer
 
 Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yol gelir. Bunların 16'sı yeni çizilmiş hareketlerdir, altısı el çizimi motorunu kullanır. Karşılama animasyonu bu sayılara dahil değildir. `first.js` adım metinlerini ve akışı, `first-motion.js` gösterimleri, `kitten.js` kedi ve yumak çizimini içerir. Cihazda hareket azaltma açıksa adımlar son karede bekler.
 
+## İlk sıram
+
+**Öğren** sayfasında şiş veya tığ seçip **İlk sıram** kartını aç. Başlangıç rehberindeki üç ilmeği veya üç zinciri hazırladıktan sonra da bu provaya geçebilirsin. Hazırlığı hatırlamıyorsan ilk seçim ekranındaki yardım bağlantısı rehbere götürür.
+
+- Ahşap şişin ucundan başlayarak üç düz ilmek ör. Her ilmekte seçimden sonra dört hareket var. Sıra bitince üç ilmek de diğer şişte olmalı.
+- Tığdaki halkayı saymadan ikinci zincire geç. İki sık iğne için beşer hareket izle. Son çekişte iki halka tığdan çıkar ve tek halka kalır.
+- Doğrudan çizime veya harfine dokun. **Yerini göster** ipucu verir. Sağ ve sol el görüntüleri aynı ilerlemeyi kullanır. Seçimler ve adımlar her teknik için ayrı kaydedilir.
+- Her tekniğin ilk sırasında 30 puan ve Pati için bir toka kazanırsın. **Atölyem** bölümünde tokayı değiştir. Tekrarlar puanı çoğaltmaz. **Kendini dene** seçeneği ayrı puanlanan teknik sorusunu açar.
+
+`row.js` her sırada hangi ilmeğin seçileceğini, hareketi, ipucunu ve kazanılan ödülü yönetir. `row-art.js` seçimleri ve hareketlerin başlangıç ve bitiş karelerini tanımlar. Oynatıcı başlangıç rehberiyle paylaşılır. Çizimler eğitim amaçlıdır. Uygulama ekrandaki seçimleri değerlendirir, eldeki örgüyü kontrol etmez.
+
 ## Desen provası
 
 Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.

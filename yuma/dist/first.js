@@ -86,14 +86,18 @@ export function firstPage(s,score,audio){
  <div class="wonKnot">${icon('check')} ${score?'+20 yün puanı':'Tamamlandı'}</div>
  <h1>${f.tool?'Üç zincirin hazır!':'Üç ilmek attın!'}</h1>
  <p>${f.tool?'Şimdi tığı ikinci V’ye geçirip ilk sık iğneni yapabilirsin.':'Şimdi ilk sıranı düz örmeyi öğrenebilirsin.'}</p>
- ${button('firstLesson',(f.tool?'Sık iğneyi öğren':'Düz örgüyü öğren')+arrow)}
+ ${button('openRow:'+f.tool,(f.tool?'Sık iğneyi öğren':'Düz örgüyü öğren')+arrow)}
  ${button('firstOptions','Diğer tekniği dene','link')}</div></section>`
  const item=introStep(f,s.left)
  return `<section class="walk">
  <div class="walkTop"><b>${f.at<7?'İlk düğüm':f.tool?'İlk zincir':'İlk ilmek'}</b>
  <span>${item.index+1} / ${item.total}</span></div>
  <div class="walkProgress" aria-hidden="true">${Array.from({length:item.total},(_,n)=>`<i class="${n<=item.index?'past':''}"></i>`).join('')}</div>
- <div class="walkBody"><div class="walkFilm">
+ ${guidedMove(item,audio,'firstNext',item.index+1===item.total?'Tamamladım':'Devam et',f.at===15,f.tool)}
+ </section>`
+}
+export function guidedMove(item,audio,action,label,review=false,crochet=false){
+ return `<div class="walkBody"><div class="walkFilm">
  <canvas width="1152" height="672" role="img" aria-label="${item.how}"></canvas>
  <div class="walkPlayer">
  <button id="walkPlay" type="button"></button>
@@ -101,23 +105,24 @@ export function firstPage(s,score,audio){
  <button id="walkSlow" type="button" aria-pressed="false">Yavaş</button></div></div>
  <div class="walkText"><div id="spoken"><div class="row"><h1>${item.title}</h1>${audio}</div><p>${item.how}</p></div>
  <div class="walkCheck">${icon('check',19)}<span>${item.check}</span></div>
- <details class="walkHelp"><summary>Takıldım</summary><p>${item.fix}</p>${f.at===15?button('firstReview',f.tool?'Zincir çekmeyi yeniden izle':'İlmek atmayı yeniden izle','link'):''}<button id="walkRetry" type="button" class="link">Yavaşça tekrar göster</button></details>
- ${button('firstNext',(item.index+1===item.total?'Tamamladım':'Devam et')+arrow)}
- </div></div></section>`
+ <details class="walkHelp"><summary>Takıldım</summary><p>${item.fix}</p>${review?button('firstReview',crochet?'Zincir çekmeyi yeniden izle':'İlmek atmayı yeniden izle','link'):''}<button id="walkRetry" type="button" class="link">Yavaşça tekrar göster</button></details>
+ ${button(action,label+arrow)}
+ </div></div>`
 }
 let slow=false
 const replay='<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const pause='<svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="4"><path d="M7 4v14M15 4v14"/></svg>'
-export function mountFirst(root,s,resume){
+export function mountFirst(root,s,resume,paint){
  const canvas=root.querySelector('canvas')
  if(!canvas)return ()=>{}
  const media=matchMedia('(prefers-reduced-motion: reduce)')
  const cat=canvas.classList.contains('mascot')
- const item=cat?null:introStep(s.first,s.left)
+ const item=cat||paint?null:introStep(s.first,s.left)
  const play=root.querySelector('#walkPlay'),bar=root.querySelector('input'),speed=root.querySelector('#walkSlow')
  let pos=resume?.pos??(media.matches&&!cat?1:0),running=false,raf=0,last=0
  function draw(){
-  drawFirst(canvas,cat?'welcome':item.kind,pos,!cat&&s.left,!!s.first.tool)
+  if(paint)paint(canvas,pos)
+  else drawFirst(canvas,cat?'welcome':item.kind,pos,!cat&&s.left,!!s.first.tool,s.row?.pin)
   if(bar){bar.value=String(Math.round(pos*1000));bar.setAttribute('aria-valuetext',Math.round(pos*100)+'%')}
  }
  function labels(){

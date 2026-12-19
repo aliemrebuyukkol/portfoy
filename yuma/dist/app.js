@@ -1,3 +1,5 @@
+import {rowStep,rowPage,rowHeader,moveRow,hintRow,mountRow,wardrobe,endAt} from './row.js'
+import {drawPrize} from './row-art.js'
 import {firstHeader,firstPage,mountFirst,advance} from './first.js'
 import {projects,types,lessons,stitchGoal,adjustable} from './catalog.js'
 import {key,stamp,week,initial,blank,completed,coins,move,finish,finishLesson,track,restore,toggle,decor,furnish} from './model.js'
@@ -26,8 +28,11 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify(state));$('#warning').hidden=true}
  catch{warn('Kayıt yapılamadı. Tarayıcı depolamasını kontrol et ve profilinden yedek al.')}
 }
+function resumePage(){
+ return state.row.active?'row':state.first.active?'first':'home'
+}
 let firstEarned=0
-let page=state.first.active?'first':'home',filter='all',query='',lesson=0,step=0,origin='',focusMode=false
+let page=resumePage(),filter='all',query='',lesson=0,step=0,origin='',focusMode=false
 let stitchOpen=false
 let toaster, wake, lastFocus, pending=null
 const btn=(action,label,cls='btn',attrs='')=>`<button type="button" data-act="${action}" class="${cls}" ${attrs}>${label}</button>`
@@ -58,6 +63,10 @@ function close(){
 }
 const tabs=[['home','home','Bugün'],['learn','book','Öğren'],['projects','basket','Projelerim'],['studio','shop','Atölyem']]
 function header(){
+ if(page==='row'){
+  $('#top').innerHTML=rowHeader(state.row,handSwitch())
+  return
+ }
  if(page==='first'){
   $('#top').innerHTML=firstHeader(state.first)
   const at=state.first.at
@@ -99,6 +108,18 @@ function suggestion(){
  }
  return list.find(i=>!state.learned.includes(i))??list[0]
 }
+function rowCard(tool){
+ const r=state.row,n=r.at[tool],done=n===endAt(tool)
+ const title=tool?'Üç zincire iki sık iğne ör':'Üç ilmeği düz ör'
+ return `<button type="button" class="starterCard" data-act="openRow:${tool}"><span class="play">${icon(done?'check':'play',19,true)}</span><span><small>${done?'İLK SIRAM · TEKRAR ET':n?'KALDIĞIN YERDEN':'İLK SIRAM'}</small><strong>${title}</strong></span><span aria-hidden="true">→</span></button>`
+}
+function currentCard(){
+ const t=state.row.tool
+ const pending=[t,1-t].find(i=>state.row.at[i]>0&&state.row.at[i]<endAt(i))
+ if(pending!==undefined)return rowCard(pending)
+ if(state.first.at!==16)return starterCard()
+ return state.row.won.includes(state.first.tool)?'':rowCard(state.first.tool)
+}
 function starterCard(){
  const f=state.first
  const name=f.at===0?'İlk ilmeğini birlikte atalım':f.at===7?'Şiş veya tığ seç':f.at===16?'İlk dersin tamamlandı':f.at<7?'İlk düğüm':f.tool?'İlk zincir':'İlk ilmek'
@@ -113,7 +134,7 @@ function home(){
  const i=id<0?state.current:id,p=projects[i],w=state.work[i]??blank(i),j=suggestion()
  return `<div class="greeting row"><h1>Merhaba${state.name?', '+esc(state.name):''} ${sun}</h1>
  <span class="date">${icon('calendar',18)} ${new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})}</span></div>
- ${state.first.at===16?'':starterCard()}
+ ${currentCard()}
  <div class="overview">
  <section class="hero ${i?'other':''}"><img src="${photo(p)}" alt="" fetchpriority="high">
  <div class="intro"><span class="kicker">${icon('needles',17)} ${w.ended?'Biten projen':state.work[i]?'Devam eden proje':'Proje önerisi'}</span>
@@ -154,6 +175,7 @@ function learn(){
  return `<div class="heading row"><h1>Örgü okulu</h1>${handSwitch()}</div>
  ${starterCard()}
  <div class="split"><section class="panel"><div class="segments">${types.map((x,i)=>btn('track:'+i,x,i===state.track?'chosen':'','aria-pressed="'+(i===state.track)+'"')).join('')}</div>
+ ${rowCard(state.track)}
  <div class="row heading"><h2>Teknikler</h2><b>${n} / ${list.length}</b></div>${progress(Math.round(100*n/list.length))}
  ${list.map((i,k)=>`<button class="list" data-act="lesson:${i}"><span class="num ${state.learned.includes(i)?'yes':''}">${state.learned.includes(i)?icon('check'):k+1}</span>
  <span><strong>${lessons[i].name}</strong><span class="meta">${state.learned.includes(i)?'Tekrar et':state.lessonSteps[i]?'Kaldığın yerden devam et':'3B anlatım · 30 yün puanı'}</span>${hasHands(i)?'<small class="gripProgress">Eller · '+gripCount(state,i)+'/3 görsel soru</small>':''}</span>${icon('play',17)}</button>`).join('')}</section>
@@ -217,6 +239,7 @@ function counter(){
 function studio(){
  const on=i=>state.placed.includes(i)
  return `<div class="heading row"><h1>Atölyem</h1>${btn('points',icon('yarn')+coins(state)+' yün puanı','soft')}</div>
+ ${wardrobe(state.row)}
  <div class="studio">
  <div><div class="room ${on(2)?'dusk':''}"><img src="assets/room.webp" alt="Penceresi bahçeye açılan örgü atölyesinde uyuyan kedi">
  ${on(0)?'<svg viewBox="0 0 600 140" class="lights"><path d="M0 0Q150 150 300 0Q450 150 600 0" stroke="#715035" fill="none" stroke-width="2"/>'+
@@ -248,12 +271,14 @@ function render(top=false){
  const resume=disposePlayer?.();disposePlayer=null
  const focused=document.activeElement?.dataset?.act
  const opened=!top&&page==='counter'?[...main.querySelectorAll('details:not(.stitches)')].map(el=>el.open):null
- document.body.classList.toggle('beginning',page==='first')
+ document.body.classList.toggle('beginning',page==='first'||page==='row')
  document.body.classList.toggle('focus',focusMode)
  document.body.classList.toggle('learning',page==='lesson'&&step<3)
  header()
- main.innerHTML=({first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed)})[page]()
+ main.innerHTML=({row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed)})[page]()
  placed=false;firstEarned=0
+ if(page==='row')disposePlayer=mountRow(main,state,top?null:resume)
+ if(page==='studio')drawPrize(main.querySelector('.wardrobe canvas'),state.row.pin,1)
  if(page==='first')disposePlayer=mountFirst(main,state,top?null:resume)
  if(page==='lesson'&&step<3)disposePlayer=mountPlayer(main.querySelector('.movie'),lesson,step,state.left,top?null:resume,solveGrip)
  if(opened)main.querySelectorAll('details:not(.stitches)').forEach((el,i)=>el.open=opened[i]??el.open)
@@ -289,14 +314,43 @@ function confirmAction(title,message,act,label){
 function act(raw){
  const [action,arg]=raw.split(':'),i=Number(arg),id=state.current,w=state.work[id]
  switch(action){
- case 'first':case 'firstExit':case 'firstLesson':
-  state.first.active=action==='first'
-  if(action==='firstLesson'){
-   state.track=state.first.tool
-   lesson=state.track?7:2;step=0;origin='learn'
-   save();nav('lesson');return
+ case 'wear':
+  if(i===0||state.row.won.includes(i-1))state.row.pin=i
+  break
+ case 'rowPrep':{
+  const r=state.row,f=state.first
+  r.active=false;f.active=true
+  if(f.done.includes(0)){f.tool=r.tool;f.at=8}
+  save();nav('first');return
+ }
+ case 'openRow':
+  if(i!==0&&i!==1)return
+  state.first.active=false;state.row.active=true
+  state.row.tool=i;state.track=i
+  if(state.row.at[i]===endAt(i))moveRow(state.row,'rowReset')
+  save();nav('row');return
+ case 'rowPick':case 'rowHint':case 'rowNext':case 'rowReset':case 'rowBack':{
+  const r=state.row,p=rowStep(r,state.left)
+  if(action==='rowBack'&&r.at[r.tool]===0){
+   r.active=false
+   state.first.active=state.first.at===16&&state.first.tool===r.tool
+   save();nav(state.first.active?'first':'learn');return
   }
-  save();nav(state.first.active?'first':'home');return
+  if(action==='rowHint'||action==='rowPick'&&i!==p.target){
+   hintRow(main,r,state.left,action==='rowHint'?-1:i);return
+  }
+  firstEarned=moveRow(r,action,i)
+  if(rowStep(r,state.left).done)track(state)
+  save();nav('row');return
+ }
+ case 'rowQuiz':
+  state.row.active=false
+  state.track=state.row.tool;lesson=state.track?7:2;step=3;origin='learn'
+  save();nav('lesson');return
+ case 'rowExit':case 'first':case 'firstExit':
+  state.row.active=false
+  state.first.active=action==='first'
+  save();nav(resumePage());return
  case 'firstBack':case 'firstNext':case 'firstChoose':case 'firstRepeat':case 'firstReview':case 'firstOptions':
   firstEarned=advance(state.first,action,i)
   if(firstEarned)track(state)
@@ -321,7 +375,7 @@ function act(raw){
  }
  case 'restore':
   if(!pending)return
-  state=pending;pending=null;locked=false;save();nav(state.first.active?'first':'home');toast('Yedeğin yüklendi.');return
+  state=pending;pending=null;locked=false;save();nav(resumePage());toast('Yedeğin yüklendi.');return
  case 'goal':
   open('Haftalık hedefin',`<p>Bir görsel soruyu çözdüğün veya sıra, desen ya da ders tamamladığın gün işaretlenir. Ara verdiğinde puan kaybetmezsin.</p><form data-form="goal"><label>Haftada kaç gün örmek istersin?<input type="number" name="goal" min="1" max="7" required value="${state.goal}"></label><button class="btn full">Hedefi kaydet</button></form>`);return
  case 'points':
@@ -472,7 +526,7 @@ modal.addEventListener('submit',e=>{
 })
 window.addEventListener('storage',e=>{
  if(e.key!==key||!e.newValue)return
- try{state=restore(e.newValue);nav(state.first.active?'first':'home');toast('Diğer sekmedeki ilerleme yüklendi.')}catch{warn('Diğer sekmedeki kayıt okunamadı.')}
+ try{state=restore(e.newValue);nav(resumePage());toast('Diğer sekmedeki ilerleme yüklendi.')}catch{warn('Diğer sekmedeki kayıt okunamadı.')}
 })
 render()
 if('serviceWorker' in navigator&&location.protocol!=='file:'){

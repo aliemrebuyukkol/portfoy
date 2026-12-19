@@ -44,7 +44,7 @@ function spark(c,x,y,r,color){
  shape(c,'M0 -1 Q.12 -.13 .84 0 Q.12 .12 0 1 Q-.12 .12 -.84 0 Q-.12 -.13 0 -1',color)
  c.restore()
 }
-export function kitten(c,seconds=0){
+export function kitten(c,seconds=0,pin=0){
  const t=seconds,breathe=Math.sin(t*2.1),reach=(1-Math.cos(t*1.6))*.5
  const x=468+32*reach,y=266
  const ink='#633f2d',spot='#59463d',cream='#fff2d8',amber='#df8644'
@@ -91,10 +91,48 @@ export function kitten(c,seconds=0){
  }
  shape(c,'M-3 13Q8 9 19 13Q24 16 8 25Q-8 17 -3 13','#a75742')
  stroke(c,'M8 24Q9 42 -9 32 M8 24Q11 40 25 31','#65432e',3.4)
+ if(pin)hairpin(c,pin,t)
  c.restore()
  stroke(c,`M${x-7} 329 C${x-55} 387 257 318 166 349 C52 382 40 328 78 326 C122 326 90 382 7 358`,'#ab452c',9)
  stroke(c,`M${x-7} 328 C${x-55} 386 257 317 166 348 C52 381 40 327 78 325 C122 325 90 381 7 357`,'#ed895c',5)
  ball(c,x,y,72,reach*32/72-.2)
  spark(c,479,104,16+3*breathe,'#d99539');spark(c,520,141,10-3*breathe,'#e7ab42')
  spark(c,88,94,12-2*breathe,'#cd803a')
+}
+
+// Attach the gift in head coordinates so it follows the ears and tilt.
+function hairpin(c,pin,t){
+ c.save()
+ c.translate(-85,-75)
+ c.rotate(-.38+.05*Math.sin(t*4.8))
+ const k=1-.19*Math.exp(-4*t)*Math.cos(t*11)
+ c.scale(k,k)
+ if(pin===1){
+  for(const side of [-1,1]){
+   c.save();c.scale(side,1)
+   shape(c,'M0 3L28 14L42 47L22 40L13 54L-1 13Z','#b84049','#772c34',3)
+   shape(c,'M2 1Q49 -56 59 -23Q72 22 52 32Q32 39 2 9Z','#e46760','#772c34',3.5)
+   for(let i=0;i<4;i++){
+    const x=14+10*i
+    stroke(c,`M${x} ${-5-i*6} q-5 ${15+i*4} 2 ${21+i*9}`,'#ffac86',4)
+   }
+   stroke(c,'M5 6Q24 1 40 8','#ab3c46',5)
+   c.restore()
+  }
+  shape(c,'M-12 -10Q-3 -16 12 -10Q17 -3 13 15Q1 21 -12 15Q-18 6 -12 -10','#f88676','#792d3b',3)
+  stroke(c,'M-10 -7Q0 -2 10 -7M-11 2Q0 7 11 2M-10 10Q0 15 10 10','#ffd2a0',2.6)
+ }else{
+  shape(c,'M4 12Q16 68 64 37Q43 9 4 12M0 0Q-51 10 -57 -31Q-12 -47 0 0','#638e6b','#345641',3)
+  stroke(c,'M53 35L25 26M-20 -13L-46 -26','#a7c790',4)
+  for(let i=0;i<8;i++){
+   c.rotate(TAU/8)
+   shape(c,'M-6 0C-47 -51 36 -73 11 -7L0 6Z','#fff8d6','#9d5b38',3)
+   stroke(c,'M1 -8Q-8 -22 0 -38Q9 -27 1 -8','#f2ce99',3)
+  }
+  ellipse(c,0,0,20,20,'#994422');ellipse(c,0,-1,17,17,'#ed971f')
+  for(let j=0;j<6;j++){
+   c.rotate(TAU/6);ellipse(c,0,10,3.5,4,'#ffda7a')
+  }
+ }
+ c.restore()
 }

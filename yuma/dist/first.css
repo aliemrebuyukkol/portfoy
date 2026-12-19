@@ -131,3 +131,40 @@
 }
 .movie.asking .player{display:none}
 .walkHelp .link{display:block;text-align:left}
+
+/* First-row diagrams and their tappable stitch labels use one coordinate system. */
+.rowCourse .walkProgress b{display:block;height:100%;background:#478064;border-radius:inherit}
+.rowBoard{position:relative;background:radial-gradient(ellipse,#fffbf4,#f6ead5);container-type:inline-size}
+.rowBoard canvas{display:block;max-width:none;width:100%;height:auto;aspect-ratio:640/374;background:transparent}
+.rowBoard .pinRow{
+ position:absolute;top:0;translate:-50% 0;width:24%;border-radius:14px
+}
+.rowBoard .pinRow:active:not(:disabled){transform:none}
+.rowBoard .pinRow span{
+ position:absolute;display:grid;place-items:center;top:100%;left:50%;translate:-50% -50%;width:clamp(46px,15cqw,74px);aspect-ratio:1;
+ border-radius:50%;background:#fffdf7;color:#204935;border:2px solid #2b5b48;font-weight:700;
+ font-size:clamp(1.15rem,5.4cqw,1.65rem);box-shadow:0 3px 0 #264e41,0 9px 14px #63411b1c
+}
+.pinRow.pointHere span,.pinRow:hover span{color:white;background:var(--pine)}
+.pinRow.pointHere span{outline:3px solid #ce9131;outline-offset:5px}
+.pinRow.retryHere span{background:#f9e1ce;border-color:#994623;color:#994623;box-shadow:0 3px 0 #87351e}
+.pickHint:not(:empty){border-radius:16px;background:#e6efdf;color:#244932;padding:14px 18px;line-height:1.45;margin:9px 0}
+.wardrobe{display:flex;align-items:center;gap:clamp(18px,5vw,66px);margin-bottom:24px;background:#fbf3e4}
+.wardrobe .mascot{width:min(36%,296px);height:auto}
+.wardrobe p{margin:8px 0 12px}
+.wardrobe .soft[aria-pressed=true]{background:#23513e;color:white}
+@media(prefers-reduced-motion:no-preference){
+ .pinRow.pointHere span{animation:markStitch .65s cubic-bezier(.34,1.56,.64,1)}
+ .pinRow.retryHere span{animation:reconsider .37s ease-out}
+ @keyframes markStitch{0%{transform:scale(.92)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+ @keyframes reconsider{25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+}
+@media(max-width:620px){
+ .wardrobe{flex-direction:column;text-align:center}
+ .wardrobe .mascot{width:min(76%,272px)}
+ .wardrobe .chips{justify-content:center}
+ .wardrobe .chips button{padding-inline:13px}
+ .rowCourse .walkTop span{font-size:.84rem}
+ .rowCourse .walkText .row h1{font-size:clamp(1.62rem,6.8vw,1.93rem)}
+}
+.rowCourse .rowPrep{display:flex;color:#725035;font-weight:500}
