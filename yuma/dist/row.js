@@ -117,4 +117,3 @@ export function wardrobe(r){
  <div class="chips">${['Tokasız',...prizes].map((name,i)=>i&&!r.won.includes(i-1)?
  button('openRow:'+(i-1),i===1?'Şişle ör':'Tığla ör','soft'):`<button class="soft" data-act="wear:${i}" aria-pressed="${i===r.pin}">${name}</button>`).join('')}</div></div></section>`
 }
-

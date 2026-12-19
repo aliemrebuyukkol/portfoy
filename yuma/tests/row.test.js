@@ -105,3 +105,22 @@ test('Tüm hareketlerde kareler değişir, araç ve eller adımlar arasında ayn
  }finally{globalThis.Path2D=previous}
 })
 
+test('İki toka kazanıldıktan sonra seçim ve puanlar yedekten geri gelir',()=>{
+ const s=initial(false)
+ const r=s.row
+ for(const tool of [1,0,1]){
+  r.tool=tool
+  if(rowStep(r,false).done)moveRow(r,'rowReset')
+  for(let at=0;at<endAt(tool);at++){
+   const p=rowStep(r,false)
+   moveRow(r,p.phase?'rowNext':'rowPick',p.target)
+  }
+ }
+ assert.deepEqual(r.won,[1,0])
+ for(const pin of [0,1,2]){
+  r.pin=pin
+  const saved=restore(JSON.stringify(s))
+  assert.equal(saved.row.pin,pin)
+  assert.equal(coins(saved),120)
+ }
+})
