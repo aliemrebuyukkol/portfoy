@@ -24,7 +24,16 @@ Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yer
 4. Atölyem bölümünde dekor al, kaldır ve yeniden yerleştir. Puan yalnızca ilk alışta düşer.
 5. Yeni başlangıç için önce örnek profilde saklamak istediğin notları yedekle. Profilim bölümünden kendi atölyeni oluştur. Bu işlem örnek profildeki değişiklikleri sıfırlar.
 
+## Desen provası
+
+Ana sayfadan veya Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
+
+**İpucu** ile hareketi incele, **Hareketi 3B izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Eski yedekler ilk açılışta boş bir desen defteriyle genişletilir.
+
 ## Hareketli dersler
+
+**Ön**, **Çapraz** ve **Üst** düğmeleriyle aynı hareketi farklı açılardan izle. Modeli sürüklediğinde oynatma durur. Klavyede çizime odaklanıp oklarla döndür ve Home ile öne dön. **Şema** aynı adımdaki iki boyutlu çizimi açar. Sağ ve sol el arasında geçerken oynatma konumu korunur.
+
 Öğren ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve kısa kontrol bulunur. Derste zaman çubuğunu sürükle, oynatmayı durdur, baştan al, yakınlaştır veya tekrarı aç. Hız düğmesi 1×, 0,5× ve 0,25× arasında geçiş yapar. Hareketi azalt tercihi açıksa oynatıcı son karede bekler. El seçimi gösterim ve açıklamayı birlikte değiştirir. Projede **Hareketi izle** düğmesi uygun derse gider. **Projeye dön** ile aynı sırayı sürdür.
 
 - Yeni şiş projeleri **Bulut Kitap Ayracı** ve **Orman Fuları**. Fuların sıra sonunda beklenen ilmek sayısı her sırada bir azalır.
@@ -39,6 +48,8 @@ Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yer
 
 ## İçerik ve veri modeli
 
+- `scenes.js` ilmek, ip ve araçların üç boyutlu konumlarını hesaplar. `depth.js` gölgeleme ve örtüşmeyi derinlik tamponuyla çözer. `camera.js` görünüm ve sürüklemeyi yönetir. Hareket sırasında çözünürlük düşürülür.
+- `rehearsal.js` desen dizilerini, sıra yönünü, şema ve prova akışını içerir. Kayıtlarla uyum için desen sırası korunmalıdır.
 - `catalog.js` on proje ve on dört mini dersin sorularını içerir. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
 - `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.

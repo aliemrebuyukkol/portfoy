@@ -3,7 +3,8 @@ import {key,stamp,week,initial,blank,completed,coins,move,finish,finishLesson,tr
 import {icon,logo,sun,wool} from './art.js'
 import {guides,tracks,handed,practice} from './guides.js'
 import {mountPlayer,playerMarkup} from './player.js'
-let disposePlayer
+import {invitation,rehearsal,patterns,attempt,recommended,stitches as techniques} from './rehearsal.js'
+let disposePlayer,pattern=0,placed=false
 
 
 const $=q=>document.querySelector(q)
@@ -54,7 +55,7 @@ function close(){
 }
 const tabs=[['home','home','Bugün'],['learn','book','Öğren'],['projects','basket','Projelerim'],['studio','shop','Atölyem']]
 function header(){
- const active=page==='lesson'?'learn':page==='counter'?'projects':page
+ const active=['drill','lesson'].includes(page)?'learn':page==='counter'?'projects':page
  $('#top').innerHTML=btn('home',logo+'yuma','brand','aria-label="Yuma ana sayfa"')+
  '<nav aria-label="Ana menü">'+tabs.map(([k,s,t])=>btn(k,icon(s,21)+t,'navitem',active===k?'aria-current="page"':'')).join('')+'</nav>'+
  `<div class="right">${btn('points',icon('yarn',23)+coins(state),'points','aria-label="'+coins(state)+' yün puanı"')}
@@ -100,8 +101,9 @@ function home(){
  ${btn((state.work[i]?'start:':'detail:')+i,icon('play',16,true)+(w.ended?'Eserini gör':state.work[i]?'Örmeye devam et':'Projeyi incele'))}
  </div></section>
  <aside>${weekly()}<button class="next" data-act="lesson:${j}">
- <img src="assets/${state.track?'item4':'item5'}.webp" alt=""><span><small>${state.learned.includes(j)?'Tekrar zamanı':'Hareketli ders'}</small>
+ <img src="assets/${state.track?'item4':'item5'}.webp" alt=""><span><small>${state.learned.includes(j)?'Tekrar zamanı':'3B ders'}</small>
  <strong>${lessons[j].name}</strong><span class="meta">${types[state.track]} · 3 adım</span></span><span class="play">${icon('play',16,true)}</span></button></aside></div>
+ ${invitation(state)}
  <div class="heading row"><h2>Sana özel projeler</h2>${link('discover','Tümünü gör')}</div>
  <div class="gallery">${list.map(card).join('')}</div>
  ${state.demo?'<p class="demo">Örnek profil ve ilerleme · '+link('personal','Kendi atölyeni başlat')+'</p>':''}`
@@ -135,13 +137,13 @@ function learn(){
  <div class="split"><section class="panel"><div class="segments">${types.map((x,i)=>btn('track:'+i,x,i===state.track?'chosen':'','aria-pressed="'+(i===state.track)+'"')).join('')}</div>
  <div class="row heading"><h2>Teknikler</h2><b>${n} / ${list.length}</b></div>${progress(Math.round(100*n/list.length))}
  ${list.map((i,k)=>`<button class="list" data-act="lesson:${i}"><span class="num ${state.learned.includes(i)?'yes':''}">${state.learned.includes(i)?icon('check'):k+1}</span>
- <span><strong>${lessons[i].name}</strong><span class="meta">${state.learned.includes(i)?'Tekrar et':state.lessonSteps[i]?'Kaldığın yerden devam et':'3 hareket · 30 yün puanı'}</span></span>${icon('play',17)}</button>`).join('')}</section>
- <section><h2>Uygulayarak öğren</h2><p>İlk projen için ihtiyacın olan teknikleri sırayla dene.</p>${card(state.track?5:0)}</section></div>`
+ <span><strong>${lessons[i].name}</strong><span class="meta">${state.learned.includes(i)?'Tekrar et':state.lessonSteps[i]?'Kaldığın yerden devam et':'3B anlatım · 30 yün puanı'}</span></span>${icon('play',17)}</button>`).join('')}</section>
+ <section>${invitation(state)}<h2>Uygulayarak öğren</h2><p>İlk projen için ihtiyacın olan teknikleri sırayla dene.</p>${card(state.track?5:0)}</section></div>`
 }
 function lessonPage(){
  const l=lessons[lesson],steps=guides[lesson]
  const tabs=[...steps.map(g=>g[0]),'Kontrol']
- const label=origin==='counter'?'Projeye dön':'Derslere dön'
+ const label=origin==='drill'?'Provaya dön':origin==='counter'?'Projeye dön':'Derslere dön'
  return `<div class="classroom">
  <div class="row">${link(origin||'learn',label)}${handSwitch()}</div>
  <h1>${l.name}</h1>
@@ -204,7 +206,7 @@ function studio(){
  <div class="stats"><span><b>${state.learned.length}</b>Teknik</span><span><b>${completed(state)}</b>Eser</span><span><b>${state.days.length}</b>Aktif gün</span></div></div>
  <div class="panel"><h2>Dekorlar</h2><p>Öğrendikçe puan kazan, atölyeni güzelleştir.</p>
  ${decor.map(([name,cost],i)=>`<button class="list" data-act="buy:${i}"><span class="num">${icon(['star','leaf','home'][i])}</span><span><strong>${name}</strong><span class="meta">${state.owned.includes(i)?on(i)?'Kaldır':'Yerleştir':cost+' yün puanı'}</span></span>${icon(on(i)?'check':'plus')}</button>`).join('')}
- <h3>Rozetlerim</h3>${[['İlk ilmek',state.learned.length],['İlk eser',completed(state)],['İki teknik',tracks.every(track=>track.some(i=>state.learned.includes(i)))]].map(([name,done])=>`<p class="meta">${icon(done?'check':'star')} ${name} · ${done?'Kazanıldı':'Bekliyor'}</p>`).join('')}</div></div>`
+ <h3>Rozetlerim</h3>${[['İlk ilmek',state.learned.length],['İlk eser',completed(state)],['İlk desen',state.mastered.length],['Desen ustası',state.mastered.length===patterns.length],['İki teknik',tracks.every(track=>track.some(i=>state.learned.includes(i)))]].map(([name,done])=>`<p class="meta">${icon(done?'check':'star')} ${name} · ${done?'Kazanıldı':'Bekliyor'}</p>`).join('')}</div></div>`
 }
 function profile(){
  open('Profilim',`<form data-form="profile"><label>Adın<input name="name" maxlength="24" value="${esc(state.name)}" placeholder="Adını yaz"></label>
@@ -217,14 +219,15 @@ function profile(){
  ${link('premium','Yuma Plus önizlemesi')}`)
 }
 function render(top=false){
- disposePlayer?.();disposePlayer=null
+ const resume=disposePlayer?.();disposePlayer=null
  const focused=document.activeElement?.dataset?.act
  const opened=!top&&page==='counter'?[...main.querySelectorAll('details:not(.stitches)')].map(el=>el.open):null
  document.body.classList.toggle('focus',focusMode)
  document.body.classList.toggle('learning',page==='lesson'&&step<3)
  header()
- main.innerHTML=({home,learn,projects:library,studio,lesson:lessonPage,counter})[page]()
- if(page==='lesson'&&step<3)disposePlayer=mountPlayer(main.querySelector('.movie'),lesson,step,state.left)
+ main.innerHTML=({home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed)})[page]()
+ placed=false
+ if(page==='lesson'&&step<3)disposePlayer=mountPlayer(main.querySelector('.movie'),lesson,step,state.left,top?null:resume)
  if(opened)main.querySelectorAll('details:not(.stitches)').forEach((el,i)=>el.open=opened[i]??el.open)
  if(top){window.scrollTo(0,0);main.focus({preventScroll:true})}
  else if(focused)document.querySelector('[data-act="'+focused+'"]')?.focus({preventScroll:true})
@@ -279,9 +282,9 @@ function act(raw){
   if(!pending)return
   state=pending;pending=null;locked=false;save();nav('home');toast('Yedeğin yüklendi.');return
  case 'goal':
-  open('Haftalık hedefin',`<p>Bir sırayı ya da dersi tamamladığın gün işaretlenir. Ara verdiğinde puan kaybetmezsin.</p><form data-form="goal"><label>Haftada kaç gün örmek istersin?<input type="number" name="goal" min="1" max="7" required value="${state.goal}"></label><button class="btn full">Hedefi kaydet</button></form>`);return
+  open('Haftalık hedefin',`<p>Bir sırayı, deseni ya da dersi tamamladığın gün işaretlenir. Ara verdiğinde puan kaybetmezsin.</p><form data-form="goal"><label>Haftada kaç gün örmek istersin?<input type="number" name="goal" min="1" max="7" required value="${state.goal}"></label><button class="btn full">Hedefi kaydet</button></form>`);return
  case 'points':
-  open(coins(state)+' yün puanı',`<p>Başlangıç hediyen 60 puan. Her yeni teknik 30, her biten proje 100 puan kazandırır. Tekrarlar puanı değiştirmez.</p>${btn('studio','Atölyeme git')}`);return
+  open(coins(state)+' yün puanı',`<p>Başlangıç hediyen 60 puan. Her yeni teknik 30, her yeni desen 20, her biten proje 100 puan kazandırır. Tekrarlar puanı değiştirmez.</p>${btn('studio','Atölyeme git')}`);return
  case 'buy':
   if(!state.owned.includes(i)){
    const cost=decor[i][1]
@@ -297,11 +300,39 @@ function act(raw){
   state.current=i
   state.work[i]??=blank(i)
   save();nav('counter');return
+ case 'drill':
+  if(arg!==undefined)pattern=i
+  state.track=patterns[pattern].type
+  save();nav('drill');return
+ case 'choose':case 'hintDrill':{
+  const p=patterns[pattern],n=state.drills[pattern]
+  const stitch=techniques[p.order[n]]
+  if(!stitch)return
+  if(action==='choose')placed=attempt(state,pattern,arg)
+  if(!placed){
+   const hint=$('#clue')
+   hint.hidden=false
+   hint.textContent=(action==='choose'?'Yeniden dene. ':'')+(n%6+1)+'. ilmek için “'+stitch[0]+'” seç. '+stitch[2]
+   $('.retry').hidden=false
+   $('.retry').scrollIntoView({block:'nearest'})
+   return
+  }
+  const done=placed!=='next'
+  if(done)track(state)
+  save();render(done)
+  if(!done){
+   const x=state.drills[pattern]
+   if(x%6===0)toast('Sırayı bitirdin. Örgüyü çevir.')
+  }
+  return
+ }
+ case 'resetDrill':state.drills[pattern]=0;save();nav('drill');return
+ case 'undoDrill':state.drills[pattern]=Math.max(0,state.drills[pattern]-1);break
  case 'track':state.track=i;break
  case 'hand':state.left=!!i;break
  case 'lesson':
-  origin=page==='counter'?'counter':'learn'
-  state.track=+tracks[1].includes(i);lesson=i;step=state.lessonSteps[i]??0
+  origin=['counter','drill'].includes(page)?page:'learn'
+  state.track=+tracks[1].includes(i);lesson=i;step=origin==='drill'?0:state.lessonSteps[i]??0
   save();nav('lesson');return
  case 'part':case 'prev':case 'next':
   step=action==='part'?i:Math.min(3,Math.max(0,step+(action==='next'?1:-1)))
@@ -317,7 +348,7 @@ function act(raw){
   const upcoming=tracks[state.track].find(k=>!state.learned.includes(k))
   open('Tekniği tamamladın',`<div class="earned">${icon('yarn',38)} <b>${score?'+30 yün puanı':'Tekrar tamamlandı'}</b></div>
    <h3>Şimdi sen dene</h3><p>${practice[lesson]}</p>
-   <div class="chips">${origin==='counter'?btn('counter','Projeye dön'):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${btn('studio','Atölyem','soft')}</div>`);return
+   <div class="chips">${origin==='drill'?btn('drill','Provaya dön'):origin==='counter'?btn('counter','Projeye dön'):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${origin==='drill'?btn('studio','Atölyem','soft'):btn('drill:'+recommended(state),'Desen provası','soft')}</div>`);return
  case 'speak':{
   speechSynthesis.cancel()
   const speech=new SpeechSynthesisUtterance($('#spoken').innerText)

@@ -1,0 +1,70 @@
+.invite{background:#f6ead5;border:1px solid #eadabc;padding:13px 28px 13px 18px;display:flex;align-items:center;gap:22px;text-align:left;border-radius:24px;width:100%;margin-top:22px;overflow:hidden}
+.invite strong{display:block;font:400 1.82rem/1.2 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:2px 0 4px}
+.invite small{font-weight:700;color:#88522b}
+.invite .play{background:var(--pine);color:white;margin-left:auto}
+.swatches{width:145px;filter:drop-shadow(1px 5px 3px #98552d3d);transition:transform .4s var(--ease)}
+.invite:hover .swatches{transform:rotate(-6deg) scale(1.05)}
+.split .invite{margin:0 0 26px;padding:14px;gap:13px}
+.split .swatches{width:23%}
+.split .invite strong{font-size:1.5rem}
+.sample h1{font-size:clamp(1.85rem,4vw,2.65rem);margin:8px 0 18px}
+.weave{border-radius:19px;padding:22px 8px 14px;background:#f6eddf;box-shadow:inset 0 0 40px #b56f2c0b;margin:0 0 16px}
+.chart{display:flex;gap:6px;flex-direction:column-reverse;max-width:390px;margin:auto}
+.chart .line{display:flex;align-items:center;gap:6px;padding-right:7%}
+.line.rtl{flex-direction:row-reverse;padding-right:0;padding-left:7%}
+.line b{flex:none;width:7%;text-align:center;font-size:.89rem;color:#776e60}
+.line.active b{color:var(--pine);font-weight:bold}
+.line span,.choices button{display:grid;place-items:center;border-radius:13px;font-weight:bold}
+.line span{flex:1;aspect-ratio:1;background:#fffaf1;border:1px dashed #c9baa4}
+.line .target{background:white;border:2px solid var(--pine);color:var(--pine);font-size:1.25rem}
+.line .placed,.choices button{background:var(--wool);border:0;color:white;box-shadow:inset 0 -3px 0 #0002}
+.kD,.kS{--wool:#37755e}
+.kT,.kİ{--wool:#b35032}
+.kY{--wool:#725180}
+.line svg{width:70%}
+.directions{text-align:center;font-size:.91rem;font-weight:bold;margin-top:14px}
+.recipe{text-align:center;font-size:1.07rem;line-height:1.35;font-weight:bold;margin:16px auto 12px;text-wrap:balance}
+.choices{display:flex;gap:10px}
+.choices button{flex:1;min-width:0;min-height:76px;padding:9px;line-height:1.2;gap:3px}
+.choices svg{width:28px}
+.sample .hint{margin:2px 0}
+#clue:not([hidden]){background:#f6eddf;padding:12px 15px;border-radius:12px}
+.retry[hidden]{display:none}
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.book button{display:grid;align-content:center;gap:3px;text-align:left;border:1px solid var(--line);border-radius:15px;background:white;padding:14px}
+.book button[aria-current]{border:2px solid var(--pine);padding:13px;background:var(--sage)}
+.book span{font-size:.87rem}
+@media(prefers-reduced-motion:no-preference){
+ .line .fresh svg{animation:pullThrough .46s cubic-bezier(.24,1.4,.5,1) both}
+ .line .target{animation:threadPulse 1.6s ease-in-out infinite}
+ @keyframes pullThrough{0%{transform:scale(.34,1.5) translateY(-20%) rotate(-8deg)}70%{transform:scale(1.13,.89)}}
+ @keyframes threadPulse{50%{box-shadow:0 0 0 4px #49826830}}
+}
+@media(max-width:935px){.practice .heading{max-width:650px;margin-inline:auto}}
+@media(max-width:600px){
+ .invite,.split .invite{padding:13px;gap:12px;font-size:.88rem;border-radius:20px}
+ .swatches{width:23%}.invite strong,.split .invite strong{font-size:1.38rem}
+ .invite .play{width:36px;height:36px}
+ .sample{padding:15px}
+ .sample h1{margin:6px 0 12px}
+ .weave{padding:13px 5px 9px;margin-bottom:9px}
+ .recipe{font-size:.96rem;margin:10px auto}
+ .directions{font-size:.83rem;margin-top:9px}
+ .choices{gap:6px}.choices button{font-size:.9rem;padding:8px 2px}
+ .chart,.chart .line{gap:4px}.line span{border-radius:10px}
+ .book button{padding:12px 10px}.book button[aria-current]{padding:11px 9px}
+ .practice .heading{gap:5px}.practice .segments button{padding-inline:10px}
+}
+@media(max-width:365px){
+ .invite .play{display:none}
+ .practice .link{font-size:.84rem}
+ .chart .line{gap:3px}
+ .recipe{font-size:.92rem}
+ .practice .segments button{font-size:.84rem;padding-inline:8px}
+}
+
+.recipe{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 10px}
+.recipe span{white-space:nowrap;font-size:.94em;color:#617063}
+.recipe span[aria-current]{color:#80361d;text-decoration:underline 2px;text-underline-offset:3px}
+.sample .retry{scroll-margin-block:12px 100px}
+@media(max-width:510px){.recipe:has(span:nth-child(6)) span{flex:0 0 27%}}

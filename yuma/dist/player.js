@@ -1,4 +1,5 @@
-import {drawFrame} from './motion.js'
+import {camera,views} from './camera.js'
+import {cueText} from './scenes.js'
 import {icon} from './art.js'
 import {guides,handed,reference,practice} from './guides.js'
 
@@ -13,10 +14,12 @@ export function playerMarkup(i,step,left,audio){
  const tool=[5,6,7,8,9,12,13].includes(i)?'Tığ':i===10?'Şiş':'Hareketli şiş'
  return `<div class="lessonLayout">
  <section class="movie" aria-label="Hareket gösterimi">
+ ${views()}
  <div class="stage">
  <div class="key"><span>${knot?"Kısa uç":"Eski ilmek"}</span><span>${knot?"Uzun ip":"Yeni ip"}</span></div>
- <canvas width="960" height="560" role="img" aria-label="${title}. ${how}"></canvas>
- <div class="stageNote">${knot&&step<2?'Kesişimi iki parmağınla tut':tool+' '+(left?'sol':'sağ')+' elde'} · Temsili hareket</div>
+ <canvas width="960" height="560" role="img" aria-describedby="turnHelp" aria-label="${title}. ${how}"></canvas>
+ <div class="stageNote"><b>${cueText(i,step,left)}</b><span class="gesture"></span></div>
+ <span class="offscreen" id="turnHelp">Ok tuşlarıyla döndür. Home tuşuyla öne dön. ${knot&&step<2?'Kesişimi iki parmağınla tut':tool+' '+(left?'sol':'sağ')+' elde'} · Temsili hareket</span>
  </div>
  <div class="player">
  <input type="range" min="0" max="1000" value="0" aria-label="Hareketi ileri veya geri sar">
@@ -41,15 +44,18 @@ export function playerMarkup(i,step,left,audio){
  </section></div>`
 }
 // The player owns one RAF and disposes its listeners on every route change.
-export function mountPlayer(root,i,step,left){
+export function mountPlayer(root,i,step,left,resume){
  const find=s=>root.querySelector(s)
- const canvas=find('canvas')
  const range=find('input'),run=find('#run'),rateButton=find('#rate')
  const media=matchMedia('(prefers-reduced-motion: reduce)')
+ const cue=find('.stageNote b')
  const duration=5400
- let at=media.matches?duration:0,playing=false,id=0,last=0,repeatAt=0
+ let at=resume?.at??(media.matches?duration:0),playing=false,id=0,last=0,repeatAt=0
+ const lens=camera(root,i,step,left,media,stop,draw)
  function draw(){
-  drawFrame(canvas,i,step,at/duration,left,magnified)
+  lens.render(at/duration,playing&&!repeatAt,magnified)
+  const instruction=cueText(i,step,left,at/duration)
+  if(cue.textContent!==instruction)cue.textContent=instruction
   range.value=String(Math.round(1000*at/duration))
   range.setAttribute('aria-valuetext',Math.round(100*at/duration)+'%')
   find('.time').textContent=(at/1000).toFixed(1).replace('.',',')+' / 5,4 sn'
@@ -75,7 +81,7 @@ export function mountPlayer(root,i,step,left){
    last=now;draw()
   }
   if(at>=duration&&looping){repeatAt=now+1050;id=requestAnimationFrame(frame)}
-  else if(at>=duration)stop()
+  else if(at>=duration){stop();draw()}
   else id=requestAnimationFrame(frame)
  }
  function play(){
@@ -84,7 +90,7 @@ export function mountPlayer(root,i,step,left){
   playing=true;last=performance.now();draw();label()
   id=requestAnimationFrame(frame)
  }
- run.onclick=()=>playing?stop():play()
+ run.onclick=()=>{if(playing){stop();draw()}else play()}
  find('#again').onclick=()=>{at=0;play()}
  find('#loop').onclick=e=>{
   looping=!looping
@@ -99,13 +105,15 @@ export function mountPlayer(root,i,step,left){
   draw()
  }
  range.oninput=()=>{at=Number(range.value)*duration/1000;stop();draw()}
- range.onpointerdown=stop
+ range.onpointerdown=()=>{stop();draw()}
  const visibility=()=>{if(document.hidden)stop()}
  document.addEventListener('visibilitychange',visibility)
  media.addEventListener?.('change',stop)
- if(media.matches){label();draw()}else play()
+ if(media.matches||(resume&&!resume.playing)){label();draw()}else play()
  return ()=>{
-  stop();document.removeEventListener('visibilitychange',visibility)
+  const snapshot={at,playing}
+  lens.dispose();stop();document.removeEventListener('visibilitychange',visibility)
   media.removeEventListener?.('change',stop)
+  return snapshot
  }
 }

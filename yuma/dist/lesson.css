@@ -115,3 +115,13 @@
  .stageNote{padding-block:3px 8px}
  .player{padding-bottom:8px}
 }
+.angles{display:flex;padding:5px;gap:4px}
+.angles button{flex:1;border-radius:24px;min-height:44px;font-weight:bold;font-size:.9rem}
+.angles button[aria-pressed=true]{background:var(--pine);color:white}
+.orbit{touch-action:none;cursor:grab;outline-offset:-4px}
+.orbit:active{cursor:grabbing}
+.stageNote b,.gesture{display:block}
+.stageNote b{color:#3b4337;font-size:1.05em}
+.gesture{font-size:.92em;margin-top:2px}
+.offscreen{width:1px;height:1px;clip-path:inset(50%);position:absolute;overflow:hidden}
+@media(max-width:590px){.angles{padding:2px}.angles button{border-radius:16px}.stage canvas{max-width:55vh;margin:auto}}
