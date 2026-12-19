@@ -110,7 +110,7 @@
 @media(min-width:881px) and (max-height:840px){
  .classroom{padding-top:10px}.classroom h1{margin:0 0 9px;font-size:2rem}
  .parts{margin-bottom:14px}
- .stage canvas{width:min(100%,80vh);margin:auto}
+ .stage .frame{width:min(100%,80vh);margin:auto}
  .stage{padding-top:10px}
  .stageNote{padding-block:3px 8px}
  .player{padding-bottom:8px}
@@ -124,4 +124,37 @@
 .stageNote b{color:#3b4337;font-size:1.05em}
 .gesture{font-size:.92em;margin-top:2px}
 .offscreen{width:1px;height:1px;clip-path:inset(50%);position:absolute;overflow:hidden}
-@media(max-width:590px){.angles{padding:2px}.angles button{border-radius:16px}.stage canvas{max-width:55vh;margin:auto}}
+@media(max-width:590px){.angles{padding:2px}.angles button{border-radius:16px}.stage .frame{max-width:55vh;margin:auto}}
+.frame{position:relative}
+.gripProgress{display:block;color:#8b482b;font-weight:bold;margin-top:2px;font-size:.83rem}
+#tryGrip{width:100%;min-height:51px;display:flex;align-items:center;gap:8px;background:#f8ecdc;color:#803d23;border-top:1px solid #ecd6b9;padding:9px 22px;font-size:.94rem;font-weight:bold}
+#tryGrip b{margin-left:auto;color:#6f4629;font-size:.87rem}
+#tryGrip:hover{background:#f3e0c7}
+.movie:not(.asking) :is(.gripTitle,.gripResult,.spots),.asking :is(.player,.angles,.stageNote,#tryGrip){display:none}
+.asking .stage{padding-top:6px}
+.asking canvas{pointer-events:none}
+.gripTitle{font-size:1.14rem;line-height:1.32;margin:0;text-align:center;padding:17px 15px;outline-offset:-3px;text-wrap:balance}
+.spots,.spots svg{position:absolute;inset:0;width:100%;height:100%}
+.spots svg{pointer-events:none}
+.spots button{width:44px;height:44px;position:absolute;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;z-index:1}
+.spots span{display:grid;place-items:center;height:35px;width:35px;border-radius:50%;background:#174e39;color:white;border:2px solid #fffdf9;box-shadow:0 3px 9px #4e391a45;font-weight:bold}
+.spots .rightSpot span{background:#267939}
+.spots .wrongSpot span{background:#a94127}
+.spots [aria-disabled=true]:not(.rightSpot) span{background:#676558}
+.gripResult{padding:16px 21px;display:grid;gap:14px;line-height:1.5}
+.gripResult strong{display:block;color:var(--pine)}
+.gripResult .soft{justify-self:center}
+@media(prefers-reduced-motion:no-preference){
+ .rightSpot span{animation:bump .35s var(--ease)}
+ .wrongSpot span{animation:retryChoice .32s ease}
+ @keyframes retryChoice{30%{transform:translateX(-5px)}65%{transform:translateX(4px)}}
+}
+@media(max-width:590px){
+ .angles{gap:1px}.angles button{font-size:.82rem}
+ #tryGrip{min-height:44px;padding:7px 14px;font-size:.86rem}
+ #tryGrip b{font-size:.8rem}
+ .spots span{width:29px;height:29px;font-size:.84rem}
+ .gripTitle{font-size:1rem;padding:14px 10px}
+ .gripResult{padding:13px;font-size:.95rem}
+}
+@media(max-height:500px){.asking .stage .frame{max-width:100%}}

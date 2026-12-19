@@ -1,4 +1,6 @@
+import {exerciseMarkup,mountExercise} from './exercise.js'
 import {camera,views} from './camera.js'
+import {handCue} from './grips.js'
 import {cueText} from './scenes.js'
 import {icon} from './art.js'
 import {guides,handed,reference,practice} from './guides.js'
@@ -7,17 +9,18 @@ let rate=1, magnified=false, looping=false
 const loopIcon='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V9Q4 6 7 6H20M16 2L20 6 16 10M20 12V15Q20 18 17 18H4M8 14L4 18 8 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const pause='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M6 4v12M14 4v12"/></svg>'
 const back='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-export function playerMarkup(i,step,left,audio){
+export function playerMarkup(i,step,left,audio,done=false){
  const [title,how,check,fix]=guides[i][step].map(t=>handed(t,left))
  const ref=reference(i,left)
  const knot=i===0||i===5
  const tool=[5,6,7,8,9,12,13].includes(i)?'Tığ':i===10?'Şiş':'Hareketli şiş'
  return `<div class="lessonLayout">
  <section class="movie" aria-label="Hareket gösterimi">
- ${views()}
+ ${views(i)}
+ <h3 class="gripTitle" tabindex="-1"></h3>
  <div class="stage">
  <div class="key"><span>${knot?"Kısa uç":"Eski ilmek"}</span><span>${knot?"Uzun ip":"Yeni ip"}</span></div>
- <canvas width="960" height="560" role="img" aria-describedby="turnHelp" aria-label="${title}. ${how}"></canvas>
+ <div class="frame"><canvas width="960" height="560" role="img" aria-describedby="turnHelp" aria-label="${title}. ${how}"></canvas><div class="spots" role="group" aria-label="Noktalar"></div></div>
  <div class="stageNote"><b>${cueText(i,step,left)}</b><span class="gesture"></span></div>
  <span class="offscreen" id="turnHelp">Ok tuşlarıyla döndür. Home tuşuyla öne dön. ${knot&&step<2?'Kesişimi iki parmağınla tut':tool+' '+(left?'sol':'sağ')+' elde'} · Temsili hareket</span>
  </div>
@@ -31,6 +34,7 @@ export function playerMarkup(i,step,left,audio){
  <button id="rate" type="button" aria-label="Oynatma hızını değiştir"></button>
  <button id="zoom" type="button" class="round" aria-label="Yakınlaştır" aria-pressed="${magnified}">${icon('expand')}</button>
  </div></div>
+ ${exerciseMarkup(i,done)}
  </section>
  <section class="lessonCopy">
  <div class="row"><span class="kicker">Adım ${step+1} / 3</span>${audio}</div>
@@ -44,7 +48,7 @@ export function playerMarkup(i,step,left,audio){
  </section></div>`
 }
 // The player owns one RAF and disposes its listeners on every route change.
-export function mountPlayer(root,i,step,left,resume){
+export function mountPlayer(root,i,step,left,resume,onSolve){
  const find=s=>root.querySelector(s)
  const range=find('input'),run=find('#run'),rateButton=find('#rate')
  const media=matchMedia('(prefers-reduced-motion: reduce)')
@@ -54,7 +58,7 @@ export function mountPlayer(root,i,step,left,resume){
  const lens=camera(root,i,step,left,media,stop,draw)
  function draw(){
   lens.render(at/duration,playing&&!repeatAt,magnified)
-  const instruction=cueText(i,step,left,at/duration)
+  const instruction=lens.hands()?handCue(i,step,left,at/duration):cueText(i,step,left,at/duration)
   if(cue.textContent!==instruction)cue.textContent=instruction
   range.value=String(Math.round(1000*at/duration))
   range.setAttribute('aria-valuetext',Math.round(100*at/duration)+'%')
@@ -110,9 +114,10 @@ export function mountPlayer(root,i,step,left,resume){
  document.addEventListener('visibilitychange',visibility)
  media.addEventListener?.('change',stop)
  if(media.matches||(resume&&!resume.playing)){label();draw()}else play()
+ const capture=mountExercise(root,i,step,left,lens,stop,draw,onSolve,resume?.exercise)
  return ()=>{
-  const snapshot={at,playing}
-  lens.dispose();stop();document.removeEventListener('visibilitychange',visibility)
+  const snapshot={at,playing,exercise:capture()}
+  lens.cancel();stop();document.removeEventListener('visibilitychange',visibility)
   media.removeEventListener?.('change',stop)
   return snapshot
  }

@@ -28,7 +28,17 @@ Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yer
 
 Ana sayfadan veya Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
 
-**İpucu** ile hareketi incele, **Hareketi 3B izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Eski yedekler ilk açılışta boş bir desen defteriyle genişletilir.
+**İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Eski yedekler ilk açılışta boş bir desen defteriyle genişletilir.
+
+## Eller ve görsel sorular
+
+**Öğren → Tığ işi → Zincir çekme** yolunu aç. **Eller** görünümünde turuncu ipin işaret parmağının üzerinden geçişini takip et. **Görsel soru** düğmesi kritik bir kareyi gösterir. Harfe dokunarak cevap ver. Yanlış seçimde ipucu alırsın. Doğru seçimde kısa bir açıklama ve ilk seferinde 5 yün puanı kazanırsın. **Harekete dön** düğmesi veya Esc ile önceki bakış açısına ve oynatma konumuna dön.
+
+- Sekiz teknikte 24 çizimli adım ve 24 soru var. Şişle ilk düğüm, ilmek atma, düz ve ters örgü, iki ilmeği birlikte örme, tığa ilk düğüm, zincir çekme ve sık iğne bu kapsamda.
+- Şiş çizimleri İngiliz yöntemini örnekler. Sol el seçimi çizimleri, işaretleri, hareket yönünü ve metni birlikte değiştirir. Diğer altı teknikte 3B model ve şema kullanılır.
+- **Atölyem** ekranında ilerlemeyi görebilirsin. Tüm görsel soruları ilk kez tamamladığında Keskin göz rozeti açılır.
+- Dersleri hazırlarken [Vogue Knitting](https://www.vogueknitting.com/pattern-help/how-to/learn-to-knit/the-knit-stitch/), [Interweave](https://www.interweave.com/wp-content/uploads/BeginningKnittingFinal.pdf) ve [DROPS Design](https://www.youtube.com/watch?v=Osneqv3a67E) anlatımlarıyla tutuşları karşılaştırdık. Özgün çizimler temsili ve iki boyutludur.
+- `illustration.js` ve `hands.js` el, ip ve araçların çizimini yönetir. `grips.js` soru ve hareket metinlerini içerir. `exercise.js` yanıt alanlarını yerleştirir. Yedekler için kazanılmış soru kimliği ders numarasının üç katına adım numarası eklenerek hesaplanır. Her ikisi de sıfırdan başlar.
 
 ## Hareketli dersler
 

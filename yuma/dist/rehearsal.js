@@ -85,7 +85,7 @@ export function rehearsal(s,id,handSwitch,fresh=false){
  <div class="choices">${[...keys].map(k=>`<button data-act="choose:${k}" class="k${k}">${symbol(k)}${stitches[k][0]}</button>`).join('')}</div>
  <div class="row drilltools"><button class="link" data-act="undoDrill" ${n?'':'disabled'}>Geri al</button><button class="link" data-act="hintDrill">İpucu</button></div>
  <div id="clue" role="status" hidden></div>
- <button class="link retry" data-act="lesson:${stitches[current][1]}" hidden>Hareketi 3B izle</button>
+ <button class="link retry" data-act="lesson:${stitches[current][1]}" hidden>Hareketi izle</button>
  <p class="hint">${n===0?'En alt sıradan başla. Okun olduğu kutu için altı çizili gruba bak ve ilmeğini seç.':n%6===0?'Sırayı bitirdin. Örgüyü çevir ve okun gösterdiği yönde devam et.':'Her seçim bir ilmek ekler.'} ${earned?'Bu desenin puanını aldın.':'İlk tamamlamada +20 yün puanı.'}</p>`}
  </section>
  <div><h2>Desen defterin</h2><p>Şema, yaptığın işlemleri örme sırasıyla gösterir. ${p.type?'Dönüş zincirlerini saymıyoruz.':'Arka yüzde de bastığın ilmeğin simgesini görürsün.'}</p>

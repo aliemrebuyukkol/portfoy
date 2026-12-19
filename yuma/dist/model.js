@@ -1,3 +1,4 @@
+import {hasHands,gripTotal} from './grips.js'
 import {patterns} from './rehearsal.js'
 import {projects,lessons,stitchGoal,adjustable} from './catalog.js'
 export const key='yuma.v1'
@@ -20,12 +21,12 @@ export function initial(demo=true){
     demo, name:demo?'Elif':'',left:false,track:0,goal:4,
     days:demo?days.filter((_,i)=>i===0||i===2||i===4):[],
     learned:demo?[0,1]:[], saved:[], owned:[], placed:[],current:0,
-    work:demo?{0:{...blank(0),row:8}}:{}, lessonSteps:{}, drills:patterns.map(()=>0), mastered:[]
+    work:demo?{0:{...blank(0),row:8}}:{}, lessonSteps:{}, drills:patterns.map(()=>0), mastered:[], grips:[]
   }
 }
 export const decor=[['Işık zinciri',80],['Uçuşan kelebekler',120],['Akşam ışığı',150]]
 export const completed=s=>Object.values(s.work).filter(x=>x.ended).length
-export const coins=s=>60+s.mastered.length*20+s.learned.length*30+completed(s)*100-s.owned.reduce((v,i)=>v+decor[i][1],0)
+export const coins=s=>60+s.grips.length*5+s.mastered.length*20+s.learned.length*30+completed(s)*100-s.owned.reduce((v,i)=>v+decor[i][1],0)
 export function track(s){
   if(!s.days.includes(stamp()))s.days.push(stamp())
 }
@@ -68,9 +69,11 @@ export function restore(raw){
   if(s?.constructor===Object&&s.drills===undefined&&s.mastered===undefined){
     s.drills=patterns.map(()=>0);s.mastered=[]
   }
+  if(s?.constructor===Object&&s.grips===undefined)s.grips=[]
   const ok=s && typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
     typeof s.demo==='boolean'&&valid(s.track,2)&&valid(s.goal,8)&&s.goal>0&&
     valid(s.current,projects.length)&&Array.isArray(s.days)&&s.days.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))&&
+    ids(s.grips,lessons.length*3)&&s.grips.length<=gripTotal&&s.grips.every(n=>hasHands(Math.floor(n/3)))&&
     ids(s.mastered,patterns.length)&&Array.isArray(s.drills)&&s.drills.length===patterns.length&&
     s.drills.every((n,i)=>valid(n,patterns[i].order.length+1)&&(n<patterns[i].order.length||s.mastered.includes(i)))&&
     ids(s.saved,projects.length)&&ids(s.learned,lessons.length)&&ids(s.owned,decor.length)&&

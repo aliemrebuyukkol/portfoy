@@ -114,6 +114,6 @@ test('Çevrimdışı paket tüm yeni modülleri içerir',async()=>{
   await import('../dist/sw.js')
   await paths
   for(const path of paths)assert.ok(existsSync(new URL('../dist/'+path,import.meta.url)),path)
-  for(const path of ['camera.js','depth.js','scenes.js','rehearsal.js','rehearsal.css'])assert.ok(paths.includes(path))
+  for(const path of ['camera.js','hands.js','illustration.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css'])assert.ok(paths.includes(path))
  }finally{globalThis.self=original;delete globalThis.caches}
 })
