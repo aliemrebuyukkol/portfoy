@@ -47,11 +47,21 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 - Bitirme onayında proje başına bir kez 100 yün puanı kazanılır. **Kartımı indir** örnek görseli, sıra sayısını ve tarihi kullanarak cihazda 1080 × 1350 piksel PNG oluşturur.
 - Çizimler şematiktir. Uygulama fiziksel parçayı görmez. Ebat ve süre ip, alet ve örgü sıklığına göre değişir. Tarifler fiziksel kullanıcı testinden geçmedi.
 
+## Tarif kitaplığı
+
+**Bugün → Tarifleri keşfet** veya **Projelerim → Tümü** ile 24 şiş ve 24 tığ tarifini aç. İlk iki kart rehberli projelerdir. Diğerlerinde **Tarifi baştan sona incele** seçeneğiyle sayacı değiştirmeden ilerleyebilirsin. Hareketli çubuk klavyenin yön tuşlarıyla da çalışır.
+
+- Kategori, teknik, seviye ve süreyi birlikte seç. Sonuçları süre, seviye veya ada göre sırala. Arama Türkçe klavye gerektirmez. Örneğin `tig canta` veya `sis bere` yaz.
+- **Deseni dene** ilgili örneği açar. Çalışma sırasında **Tarife dön** seçeneği aynı ürünü açar. Prova ve proje ayrı ilerler.
+- Daire, sepet ve altıgen tur sayar. Beş motifte her adım için sayılan birim ayrıca belirtilir. Örneğin papatyada 10 sık iğne ardından 5 yaprak sayılır. File çantada kemerler sayılır.
+- Ölçü verilen modellerde 10 × 10 cm deneme parçası için hedef sıklık belirtilir. Sağlanan süreler tasarım tahminidir. Yeni ürün kartlarındaki görseller yapay zekâ ile üretilmiştir. Doku ve kenar ayrıntıları tarifle birebir örtüşmeyebilir.
+- Yayın öncesinde her örnek gerçek iplikle örülmeli. İp metrajı, alet numarası, bitmiş ölçü, yapım süresi ve takılınan adımlar ölçülerek tarif ve görsel birlikte kontrol edilmeli.
+
 ## Desen provası
 
-Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
+Öğren ekranından **Desen provası** kartını aç. 16 şiş ve 16 tığ örneğinde her sıra 6 veya 8 ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
 
-**İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Eski yedekler ilk açılışta boş bir desen defteriyle genişletilir.
+**İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Sekiz desenli yedekler açılırken ilerleme korunur. Eski Desen ustası rozeti sekiz desende kalır. 32 deseni bitirdiğinde Desen koleksiyoncusu açılır.
 
 ## Eller ve görsel sorular
 
@@ -75,6 +85,10 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 ### Teknik başvuru kaynakları
 
+- [Craft Yarn Council · Tığ işinde terimler](https://craftyarncouncil.com/standards/crochet-abbreviations)
+- [Studio Knit · Çift lastik](https://www.studioknitsf.com/the-2x2-rib-stitch/)
+- [Bethintx1 · Sık iğneyle düz daire](https://www.youtube.com/watch?v=LZiCnCGP_NQ)
+
 - [Purl Soho · İlmek kapatma](https://www.purlsoho.com/create/basic-bind-off/)
 - [Craft Yarn Council · Sık iğne ve dönüş zinciri](https://media.craftyarncouncil.com/files/CIP/CYC_CIP_Crochet_Program_2017.pdf#page=22)
 
@@ -86,7 +100,7 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 - `scenes.js` ilmek, ip ve araçların üç boyutlu konumlarını hesaplar. `depth.js` gölgeleme ve örtüşmeyi derinlik tamponuyla çözer. `camera.js` görünüm ve sürüklemeyi yönetir. Hareket sırasında çözünürlük düşürülür.
 - `rehearsal.js` desen dizilerini, sıra yönünü, şema ve prova akışını içerir. Kayıtlarla uyum için desen sırası korunmalıdır.
-- `catalog.js` on iki proje ve on dört mini dersin sorularını içerir. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
+- `catalog.js` 48 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js` ve `hooks.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
 - `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.
 - `guides.js` her hareket için uygulama, sonuç kontrolü ve hata giderme metinlerini içerir. `motion.js` Canvas çizimlerini, `player.js` oynatmayı yönetir. Dersler iki ayrı öğrenme yolunda sıralanır. Eski yedeklerle uyum için ders ve proje indisleri sabit kalmalıdır.

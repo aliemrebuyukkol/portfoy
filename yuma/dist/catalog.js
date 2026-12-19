@@ -1,3 +1,8 @@
+import {knits} from './knits.js'
+import {hooks} from './hooks.js'
+// Version 8 is a fixed batch. Keep future releases in a separate batch and
+// append it AFTER this one. Existing device data uses the numeric position.
+const release8=[...knits,...hooks]
 export const types = ['Şiş örgüsü', 'Tığ işi']
 export const projects = [
   {
@@ -88,11 +93,26 @@ export const projects = [
     work:n=>n===1?'Tığdan ikinci zincire ve son zincire birer sık iğne ör.':'1 zincir çekip dön. İki ilmeğin de üstündeki iki ipin altına girerek birer sık iğne ör.',
     end:'İpi uzun bırakıp sabitle. Şeridi halkadan geçir, iki kısa kenarı üst üste getirip dik ve uçları gizle.',
     lessons:[5,6,7,9]
-  }
+  },
+  ...release8.map((p,i)=>({...p,photo:'yarn'+i}))
 ]
+const legacy=[
+ ['Ev tekstili',45,'Haroşa',8],['Saç aksesuarı',120,'İnce lastik',0],
+ ['Çanta',180,'Sık iğne',20],['Boyunluk ve şal',300,'Haroşa',8],
+ ['Kılıf ve kese',90,'Düğme deliği',20],['Ev tekstili',60,'Renk geçişi',20],
+ ['Aksesuar',50,'Lastik ve püskül',0],['Boyunluk ve şal',180,'Üçgen ve eksiltme',8],
+ ['Kılıf ve kese',60,'Yarım trabzan',21],['Ev dekoru',40,'Üçgen ve artırma',20],
+ ['Saç aksesuarı',20,'Haroşa',8],['Aksesuar',20,'Sık iğne',20]
+]
+for(const [i,p] of projects.entries()){
+ if(i<legacy.length)[p.group,p.minutes,p.design,p.sample]=legacy[i]
+ p.unit??='sıra'
+ const h=Math.floor(p.minutes/60),m=p.minutes%60
+ p.time??=[h?h+' sa':'',m?m+' dk':''].filter(Boolean).join(' ')
+}
 export const firstProject=tool=>projects.findIndex(p=>p.mini&&p.type===tool)
 export const stitchGoal=(p,w)=>p.countAt?.(Math.min(w.total,w.row+1))??p.count
-export const adjustable=i=>[1,3,8].includes(i)
+export const adjustable=i=>[1,3,8].includes(i)||!!projects[i]?.fit
 export const lessons = [
   {"name":"İlk düğüm","question":"İlk düğüm nasıl durmalı?","answers":["Şişe sıkışmalı","Şişte rahatça kaymalı"],"correct":1},
   {"name":"İlmek atma","question":"Yeni ilmeği çekerken eski ilmeği ne yaparsın?","answers":["Şişte tutarım","Şişten çıkarırım"],"correct":0},

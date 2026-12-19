@@ -1,3 +1,4 @@
+import {samples} from './samples.js'
 import {icon} from './art.js'
 
 // Rows are stored in working order, starting at the bottom of the chart.
@@ -16,8 +17,9 @@ export const patterns=[
  ['İki kat',['SSSSSS','YYYYYY'],'İlk sırada kısa ve sık, ikinci sırada biraz daha yüksek ilmekleri çalış.'],
  ['Dalgacık',['SYİİYS','SSSSSS'],'Ortaya doğru ilmekleri yükselt. En yüksek iki ilmekten sonra simetrik olarak kısalt.'],
  ['Limon kabuğu',['SİSİSİ','SİSİSİ','SİSİSİ'],'Sık iğne ile ikili trabzanı sırayla çalış. Dönünce kısa ilmek uzunun üstüne gelir.'],
- ['Merdiven',['SSYYİİ','İİYYSS','YYSSYY','SSYYSS'],'İkişerli grupları takip et. Dönüşte ilk grubun hangi kenara denk geldiğine dikkat et.']
-].map(([name,rows,tip])=>({name,rows,tip,order:rows.join(''),type:+rows[0].includes('S')}))
+ ['Merdiven',['SSYYİİ','İİYYSS','YYSSYY','SSYYSS'],'İkişerli grupları takip et. Dönüşte ilk grubun hangi kenara denk geldiğine dikkat et.'],
+ ...samples
+].map(([name,rows,tip])=>({name,rows,tip,order:rows.join(''),width:rows[0].length,type:+/[SYİ]/.test(rows[0])}))
 export const reverseRow=(row,left)=>Boolean(row%2)===left
 export function recommended(state,type=state.track){
  const ids=patterns.map((_,i)=>i).filter(i=>patterns[i].type===type)
@@ -55,40 +57,41 @@ function instructions(row,index){
  }).join(' ')
 }
 function chart(p,n,left,fresh){
- return `<div class="chart" aria-hidden="true">${p.rows.map((row,r)=>{
+ return `<div class="chart" style="--rows:${p.rows.length}" aria-hidden="true">${p.rows.map((row,r)=>{
   const rev=reverseRow(r,left)
-  return `<div class="line ${rev?'rtl':''} ${Math.floor(n/6)===r?'active':''}"><b>${r+1}</b>${[...row].map((k,j)=>{
-   const index=r*6+j
+  return `<div class="line ${rev?'rtl':''} ${Math.floor(n/p.width)===r?'active':''}"><b>${r+1}</b>${[...row].map((k,j)=>{
+   const index=r*p.width+j
    return `<span class="${index<n?'placed k'+k:index===n?'target':''} ${index===n-1&&fresh?'fresh':''}">${index<n?symbol(k):index===n?(rev?'←':'→'):''}</span>`
   }).join('')}</div>`
  }).join('')}</div>`
 }
-export function rehearsal(s,id,handSwitch,fresh=false){
+export function rehearsal(s,id,handSwitch,fresh=false,returnTo=null){
  const p=patterns[id],n=s.drills[id],done=n===p.order.length
- const r=Math.floor(n/6),rev=reverseRow(r,s.left)
+ const r=Math.floor(n/p.width),rev=reverseRow(r,s.left)
  const keys=p.type?'SYİ':'DT'
  const current=p.order[n],earned=s.mastered.includes(id)
  const next=patterns.findIndex((q,k)=>!s.mastered.includes(k)&&q.type===p.type)
- const after=next<0?(id+1)%patterns.length:next
+ const peers=patterns.map((q,i)=>q.type===p.type?i:-1).filter(i=>i>=0)
+ const after=next<0?peers[(peers.indexOf(id)+1)%peers.length]:next
  return `<section class="practice">
- <div class="row heading"><button class="link" data-act="learn">Derslere dön</button>${handSwitch}</div>
+ <div class="row heading"><button class="link" data-act="${returnTo===null?'learn':'backRecipe:'+returnTo}">${returnTo===null?'Derslere dön':'Tarife dön'}</button>${handSwitch}</div>
  <div class="split"><section class="panel sample">
  <div class="row"><span class="kicker">${icon(p.type?'hook':'needles',18)} Desen provası</span><b>${n} / ${p.order.length}</b></div>
  <h1>${p.name}</h1>
  <div class="weave">
  ${chart(p,n,s.left,fresh)}
- <div class="directions" role="status">${done?'Tüm sıralar tamamlandı':`${r+1}. sıra · ${n%6+1}. ilmek · ${rev?'Sağdan sola':'Soldan sağa'}`}</div></div>
+ <div class="directions" role="status">${done?'Tüm sıralar tamamlandı':`${r+1}. sıra · ${n%p.width+1}. ilmek · ${rev?'Sağdan sola':'Soldan sağa'}`}</div></div>
  ${done?`<div class="earned">${icon('yarn',34)}<b>${fresh==='first'?'+20 yün puanı':'Desen tamamlandı'}</b></div>
  <p>${p.tip}</p><div class="chips"><button class="btn" data-act="drill:${after}">${patterns[after].name} desenine geç</button>
  <button class="soft" data-act="resetDrill">Tekrar ör</button></div>`:
- `<div class="recipe">${instructions(p.rows[r],n%6)}</div>
+ `<div class="recipe">${instructions(p.rows[r],n%p.width)}</div>
  <div class="choices">${[...keys].map(k=>`<button data-act="choose:${k}" class="k${k}">${symbol(k)}${stitches[k][0]}</button>`).join('')}</div>
  <div class="row drilltools"><button class="link" data-act="undoDrill" ${n?'':'disabled'}>Geri al</button><button class="link" data-act="hintDrill">İpucu</button></div>
  <div id="clue" role="status" hidden></div>
  <button class="link retry" data-act="lesson:${stitches[current][1]}" hidden>Hareketi izle</button>
- <p class="hint">${n===0?'En alt sıradan başla. Okun olduğu kutu için altı çizili gruba bak ve ilmeğini seç.':n%6===0?'Sırayı bitirdin. Örgüyü çevir ve okun gösterdiği yönde devam et.':'Her seçim bir ilmek ekler.'} ${earned?'Bu desenin puanını aldın.':'İlk tamamlamada +20 yün puanı.'}</p>`}
+ <p class="hint">${n===0?'En alt sıradan başla. Okun olduğu kutu için altı çizili gruba bak ve ilmeğini seç.':n%p.width===0?'Sırayı bitirdin. Örgüyü çevir ve okun gösterdiği yönde devam et.':'Her seçim bir ilmek ekler.'} ${earned?'Bu desenin puanını aldın.':'İlk tamamlamada +20 yün puanı.'}</p>`}
  </section>
  <div><h2>Desen defterin</h2><p>Şema, yaptığın işlemleri örme sırasıyla gösterir. ${p.type?'Dönüş zincirlerini saymıyoruz.':'Arka yüzde de bastığın ilmeğin simgesini görürsün.'}</p>
- ${[0,1].map(type=>`<h3>${type?'Tığ işi':'Şiş örgüsü'}</h3><div class="book">${patterns.map((q,i)=>q.type!==type?'':`<button data-act="drill:${i}" ${i===id?'aria-current="true"':''}><strong>${q.name}</strong><span>${s.mastered.includes(i)?icon('check',16)+' Kazanıldı':s.drills[i]?s.drills[i]+' / '+q.order.length+' ilmek':q.rows.length+' sıra'}</span></button>`).join('')}</div>`).join('')}
+ ${[p.type,1-p.type].map(type=>`<details ${type===p.type?'open':''}><summary>${type?'Tığ işi':'Şiş örgüsü'}</summary><div class="book">${patterns.map((q,i)=>q.type!==type?'':`<button data-act="drill:${i}" ${i===id?'aria-current="true"':''}><strong>${q.name}</strong><span>${s.mastered.includes(i)?icon('check',16)+' Kazanıldı':s.drills[i]?s.drills[i]+' / '+q.order.length+' ilmek':q.rows.length+' sıra'}</span></button>`).join('')}</div></details>`).join('')}
  </div></div></section>`
 }

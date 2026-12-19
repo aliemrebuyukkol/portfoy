@@ -76,6 +76,10 @@ export function restore(raw){
   if(s?.constructor===Object&&s.drills===undefined&&s.mastered===undefined){
     s.drills=patterns.map(()=>0);s.mastered=[]
   }
+  // V7 only knew the first eight samples. Validate old IDs before extending.
+  if(Array.isArray(s?.drills)&&s.drills.length===8&&ids(s.mastered,8)){
+    s.drills.push(...Array(patterns.length-8).fill(0))
+  }
   if(s?.constructor===Object&&s.grips===undefined)s.grips=[]
   if(s?.constructor===Object&&s.first===undefined)s.first=firstState()
   if(s?.constructor===Object&&s.row===undefined)s.row=newRow()

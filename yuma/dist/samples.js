@@ -1,0 +1,27 @@
+// Rows read in working order. Keep IDs append-only for saved exercises.
+export const samples=[
+ ['Haroşa',['DDDDDD','DDDDDD'],'Her iki yüzde düz ör. İki sıra bitince önde bir yatay diş oluşur.'],
+ ['Çift lastik',['DDTTDDTT','DDTTDDTT'],'İki düz, iki ters ör. Dört ilmeklik grubu her sırada tekrarla.'],
+ ['Çift pirinç',['DTDTDT','DTDTDT','TDTDTD','TDTDTD'],'İki sırada bir düz ve terslerin yerini değiştir. Küçük kabartılar ikişer sıra uzar.'],
+ ['Dama',['DDDTTT','DDDTTT','DDDTTT','TTTDDD','TTTDDD','TTTDDD'],'Üçer ilmeklik blokları üç sıra sürdür. Sonra düz ve ters blokları değiştir.'],
+ ['Kırık lastik',['DTDTDT','DDDDDD'],'Bir sırada ince lastik, dönüşte yalnızca düz ör. Kabartılı yüzü seç.'],
+ ['Geniş lastik',['DDDTTT','DDDTTT'],'Üç düz, üç ters ör. İki yüzde de görünen sütunları koru.'],
+ ['Yatay fitil',['DDDDDD','TTTTTT','TTTTTT','DDDDDD'],'İki sıra düz yüzeyden sonra iki sıra ters yüzey yap. Yatay şeritleri kontrol et.'],
+ ['Verev yollar',['DDTDDT','DTTDTT','TDDTDD','TTDTTD','DTDDTD','TDTTDT'],'Kabartıların yerini her iki sırada bir kaydır. Altı sıra bitince başa dön.'],
+ ['Sepet örgüsü',['DDTTDDTT','DDTTDDTT','DDTTDDTT','DDTTDDTT','TTDDTTDD','TTDDTTDD','TTDDTTDD','TTDDTTDD'],'İki ilmek genişliğindeki sütunları dört sıra koru. Sonraki dört sırada blokları ters çevir.'],
+ ['Çerçeveli düz',['DDDDDD','DDDDDD','DDDDDD','DTTTTD','DDDDDD','DDDDDD'],'Ortadaki düz yüzeyi haroşa kenarlarla sınırla. Dördüncü sırada yalnızca ortayı ters ör.'],
+ ['Petek kabartı',['DTTDTT','DDTDDT','DDDDDD','DDDDDD'],'İki sıra ince sütun yap. İki düz sırayla araya yatay bir kabartı ekle.'],
+ ['İnce diş',['DDDDDD','TTTTTT','DDDDDD','DDDDDD'],'Dördüncü sırayı da düz örerek düz yüzeyde tek bir haroşa dişi oluştur.'],
+ ['Sık dokuma',['SSSSSS','SSSSSS'],'Her sırada sık iğne yap. Dönüş zincirini saymadan altı ilmek bul.'],
+ ['Yarım trabzan sıraları',['YYYYYY','YYYYYY'],'Tığa bir kez ip al. Üç halkayı birlikte çekerek orta yükseklikte bir doku kur.'],
+ ['Uzun sütunlar',['İİİİİİ','İİİİİİ'],'Her ilmekte ikili trabzan çalış. Son ilmeği atlamamak için kenarı işaretle.'],
+ ['Kum tanesi',['SYSYSY','SYSYSY'],'Bir sık iğne ve bir yarım trabzanı tekrarla. Kısa ilmekler bir önceki sıranın uzunlarına denk gelir.'],
+ ['İkiz dalga',['SİİSİİ','YSSYSS'],'Bir kısa, iki uzun ilmek ör. Dönüşte iki kısa arasında kalan yarım trabzanların yerlerine dikkat et.'],
+ ['Çift sütun',['SSİİSSİİ','İİSSİİSS'],'İkişer kısa ve uzun ilmekten gruplar kur. Dönüşte son çalıştığın grupla başla.'],
+ ['Sahil çizgisi',['YYYYYY','SSSSSS','İİİİİİ','SSSSSS'],'Orta ve yüksek sıraların arasına birer sık iğne sırası yerleştir.'],
+ ['Sırt çizgisi',['SSSSSS','İİİİİİ'],'Bir sıra sık iğne ve bir sıra ikili trabzanı tekrarla. Kenarda yükseklik değişimine dikkat et.'],
+ ['Küçük tepeler',['SYİYSY','YSSSSY'],'Ortaya yaklaşırken ilmeği yükselt. İkinci sırada iki kenarda yarım trabzan yap.'],
+ ['İnci yolu',['SİSİSİ','SSSSSS','İSİSİS','SSSSSS'],'Uzun ilmeklerin yerini üçüncü sırada değiştir. Aradaki sık iğneleri tek tek say.'],
+ ['Alçak vadi',['İYSSYİ','SSSSSS'],'Yüksek uçlardan kısa merkeze in. Çevirince bir sıra sık iğneyle dön.'],
+ ['Basamaklı şerit',['YYSSYY','İİYYİİ','SSYYSS','YYİİYY'],'İkişerli gruplar arasında yüksekliği değiştir. Her sırada altı ilmek kalmalı.']
+]

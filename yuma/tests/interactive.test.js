@@ -62,10 +62,10 @@ test('Derinlik tamponu yakındaki ipi çizim sırasından bağımsız olarak ön
  draw([b,a])
  assert.deepEqual(pixel,rgb)
 })
-test('Sekiz desende yanlış seçim ilerletmez, tekrar puanı çoğaltmaz',()=>{
+test('Tüm desenlerde yanlış seçim ilerletmez, tekrar puanı çoğaltmaz',()=>{
  const s=initial(false)
  for(const [id,p] of patterns.entries()){
-  assert.ok(p.rows.every(row=>row.length===6))
+  assert.ok(p.rows.every(row=>row.length===p.width))
   for(let round=0;round<2;round++){
    const start=coins(s)
    s.drills[id]=0
@@ -81,7 +81,7 @@ test('Sekiz desende yanlış seçim ilerletmez, tekrar puanı çoğaltmaz',()=>{
    assert.equal(coins(s),start+(round?0:20))
   }
  }
- assert.equal(coins(s),220)
+ assert.equal(coins(s),60+patterns.length*20)
 })
 test('Desen seçimi yarım kalan çalışmaya döner, yön el ve sırayla değişir',()=>{
  const s=initial(false)
@@ -97,7 +97,7 @@ test('Eski yedekler taşınır, geçersiz ilmek ve yinelenen ödül reddedilir',
  const s=initial()
  delete s.drills;delete s.mastered
  assert.deepEqual(restore(JSON.stringify(s)),initial())
- for(const patch of [{drills:[]},{drills:[12,0,0,0,0,0,0,0]},{drills:[-1,0,0,0,0,0,0,0]},{mastered:[3,3]},{mastered:[8]}]){
+ for(const patch of [{drills:[]},{drills:[12,0,0,0,0,0,0,0]},{drills:[-1,0,0,0,0,0,0,0]},{mastered:[3,3]},{mastered:[patterns.length]}]){
   assert.throws(()=>restore(JSON.stringify({...initial(),...patch})))
  }
 })
@@ -114,6 +114,7 @@ test('Çevrimdışı paket tüm yeni modülleri içerir',async()=>{
   await import('../dist/sw.js')
   await paths
   for(const path of paths)assert.ok(existsSync(new URL('../dist/'+path,import.meta.url)),path)
-  for(const path of ['mini.js','mini-steps.js','mini-art.js','mini.css','assets/mini0.webp','assets/mini1.webp','row.js','row-art.js','first.js','first-motion.js','kitten.js','first.css','camera.js','hands.js','illustration.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css'])assert.ok(paths.includes(path))
+  for(let i=0;i<36;i++)assert.ok(paths.includes('assets/yarn'+i+'.webp'))
+  for(const path of ['knits.js','hooks.js','shelf.css','shelf.js','samples.js','mini.js','mini-steps.js','mini-art.js','mini.css','assets/mini0.webp','assets/mini1.webp','row.js','row-art.js','first.js','first-motion.js','kitten.js','first.css','camera.js','hands.js','illustration.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css'])assert.ok(paths.includes(path))
  }finally{globalThis.self=original;delete globalThis.caches}
 })
