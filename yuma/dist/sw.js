@@ -1,7 +1,7 @@
 const prefix='yuma-'+self.registration.scope+'-'
-const cacheName=prefix+'v17'
-const files=['./','index.html','app.js','row.js','row-art.js','first.js','first-motion.js','kitten.js','first.css','style.css','model.js','catalog.js','art.js','guides.js','player.js','motion.js','camera.js','illustration.js','hands.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css','lesson.css','app.webmanifest',
- ...['hero.webp','cat.webp','room.webp','icon.png','small.png',
+const cacheName=prefix+'v19'
+const files=['./','index.html','app.js','mini.js','mini-steps.js','mini-art.js','mini.css','row.js','row-art.js','first.js','first-motion.js','kitten.js','first.css','style.css','model.js','catalog.js','art.js','guides.js','player.js','motion.js','camera.js','illustration.js','hands.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css','lesson.css','app.webmanifest',
+ ...['mini0.webp','mini1.webp','hero.webp','cat.webp','room.webp','icon.png','small.png',
  ...[0,1,2,3].map(n=>'extra'+n+'.webp'),
  ...[0,1,2,3,4,5].map(n=>'item'+n+'.webp'),
  ...['Fraunces','DMSans'].flatMap(font=>[font+'_400Regular.woff',font+'_700Bold.woff'])].map(f=>'assets/'+f)]

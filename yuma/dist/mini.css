@@ -1,0 +1,59 @@
+.miniIntro{display:grid;grid-template-columns:1fr 1fr;max-width:1040px;gap:clamp(30px,6vw,92px);align-items:center;margin:0 auto;min-height:calc(94svh - 90px);padding:26px 0 60px}
+.miniPhoto{aspect-ratio:1;width:100%;border-radius:40px;box-shadow:0 10px 30px #79492914}
+.miniIntro h1{font-size:clamp(2.3rem,4.2vw,4rem);line-height:1.05;color:#234b3a;margin-top:12px}
+.miniIntro h2{font:bold 1.1rem DM;letter-spacing:-.01em;margin:20px 0 4px}
+.miniIntro p{margin:6px 0 16px;font-size:1.1rem}
+.miniIntro .kicker{color:#93462d}
+.miniIntro .btn{width:100%;margin-top:8px;min-height:55px;font-size:1.04rem;box-shadow:0 4px 0 #123c2d}
+.miniLinks,.miniTools{display:flex;gap:6px 24px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:8px}
+.miniLinks .link{margin:0;font-size:.95rem}
+.miniIntro .startNote{padding:12px 17px;color:#2e533e;background:#e6efdf;border-radius:16px;font-size:1rem}
+.miniWork .walkTop span{white-space:nowrap}
+.miniWork .walkTop{gap:8px}
+.miniMap{background:#f7ecdb;border:1px solid #ecdfcc;border-radius:24px;overflow:hidden}
+.miniMap canvas{display:block;width:100%;height:auto;background:radial-gradient(ellipse,#fff9ef,#f9efdc)}
+.miniMap .row{padding:4px 19px;min-height:54px;background:#fffcf6}
+.miniMap .link{font-size:.9rem}
+.miniWork .miniTools{justify-content:flex-start;gap:0 16px;margin-top:-10px}
+.miniWork .miniTools .link{font-size:.92rem}
+.miniTally{padding:16px;border-radius:18px;background:#ecf0e2;margin:9px 0 18px}
+.miniTally small{display:block;margin-top:8px;color:#465844}
+.miniTally b{margin-right:auto}
+.miniTally .row{gap:8px;flex-wrap:nowrap}
+.miniDot{font-weight:700;min-height:46px;min-width:46px;border-radius:50%;border:1px solid #809782;background:#fffdf8;color:#204632}
+.miniDot[aria-pressed=true]{background:#22563d;color:white}
+.miniDone .wonKnot{margin-bottom:9px}
+#cardStatus:not(:empty){margin-top:15px;color:var(--pine);text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ .miniDone .miniPhoto{animation:hangCard .68s cubic-bezier(.25,.72,.22,1.18) both;transform-origin:50% 25%}
+ .miniDot[aria-pressed=true] svg{animation:checkStitch .32s cubic-bezier(.17,.8,.37,1.45)}
+ @keyframes hangCard{from{transform:translateY(14px) rotate(-4deg) scale(.91)}to{transform:rotate(-1.6deg)}}
+ @keyframes checkStitch{from{transform:scale(.5)}to{transform:scale(1)}}
+}
+@media(max-width:850px){
+ .miniIntro{display:flex;flex-direction:column;justify-content:center;max-width:520px;gap:20px;min-height:calc(96svh - 72px);padding:8px 0 32px}
+ .miniPhoto{width:min(100%,47svh);aspect-ratio:1.5;border-radius:24px}
+ .miniIntro h1{font-size:clamp(2rem,8vw,2.7rem);margin-top:8px}
+ .miniIntro:not(.miniDone) .miniPhoto[src*="mini1"]{width:min(79%,32svh);aspect-ratio:1}
+ .miniIntro h2{margin-top:12px;font-size:1rem}
+ .miniIntro p{font-size:1rem;line-height:1.46;margin:6px 0 10px}
+ .miniIntro>div{width:100%}
+ .miniDone{text-align:center}
+ .miniDone .miniPhoto{aspect-ratio:1;width:min(80%,37svh)}
+ .miniIntro .startNote{padding:10px 12px;font-size:.96rem}
+ .miniWork .walkBody{gap:18px}
+ .miniMap canvas{max-width:56svh;margin:auto}
+ .miniWork .walkText p{margin-bottom:14px;font-size:1rem}
+ .miniWork .walkProgress{margin-bottom:14px}
+ .miniWork .walkHelp{margin-top:10px}
+ .miniTally{padding:12px}
+ .miniTally .row{gap:6px}
+ .miniWork .miniTools{gap:0 12px}
+ .miniWork .miniTools .link{font-size:.87rem}
+}
+@media(max-width:375px){
+ .miniMap .row{padding:2px 10px;font-size:.86rem}
+ .miniTally b,.miniMap .link{font-size:.84rem}
+ .miniLinks{gap:0 10px}
+ .miniLinks .link{font-size:.85rem}
+}

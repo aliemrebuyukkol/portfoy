@@ -1,7 +1,10 @@
+import {miniPage,miniHeader,mountMini,keepsake} from './mini.js'
+import {updateMini,ROWS,lastStage} from './mini-steps.js'
+let miniHelp=null
 import {rowStep,rowPage,rowHeader,moveRow,hintRow,mountRow,wardrobe,endAt} from './row.js'
 import {drawPrize} from './row-art.js'
 import {firstHeader,firstPage,mountFirst,advance} from './first.js'
-import {projects,types,lessons,stitchGoal,adjustable} from './catalog.js'
+import {projects,firstProject,types,lessons,stitchGoal,adjustable} from './catalog.js'
 import {key,stamp,week,initial,blank,completed,coins,move,finish,finishLesson,track,restore,toggle,decor,furnish} from './model.js'
 import {icon,logo,sun,wool} from './art.js'
 import {guides,tracks,handed,practice} from './guides.js'
@@ -29,7 +32,7 @@ function save(){
  catch{warn('Kayıt yapılamadı. Tarayıcı depolamasını kontrol et ve profilinden yedek al.')}
 }
 function resumePage(){
- return state.row.active?'row':state.first.active?'first':'home'
+ return state.making?'mini':state.row.active?'row':state.first.active?'first':'home'
 }
 let firstEarned=0
 let page=resumePage(),filter='all',query='',lesson=0,step=0,origin='',focusMode=false
@@ -63,6 +66,10 @@ function close(){
 }
 const tabs=[['home','home','Bugün'],['learn','book','Öğren'],['projects','basket','Projelerim'],['studio','shop','Atölyem']]
 function header(){
+ if(page==='mini'){
+  $('#top').innerHTML=miniHeader(state,handSwitch(),miniHelp)
+  return
+ }
  if(page==='row'){
   $('#top').innerHTML=rowHeader(state.row,handSwitch())
   return
@@ -114,6 +121,7 @@ function rowCard(tool){
  return `<button type="button" class="starterCard" data-act="openRow:${tool}"><span class="play">${icon(done?'check':'play',19,true)}</span><span><small>${done?'İLK SIRAM · TEKRAR ET':n?'KALDIĞIN YERDEN':'İLK SIRAM'}</small><strong>${title}</strong></span><span aria-hidden="true">→</span></button>`
 }
 function currentCard(){
+ if(projects[state.current].mini&&state.work[state.current]&&!state.work[state.current].ended)return ''
  const t=state.row.tool
  const pending=[t,1-t].find(i=>state.row.at[i]>0&&state.row.at[i]<endAt(i))
  if(pending!==undefined)return rowCard(pending)
@@ -131,6 +139,7 @@ function home(){
   id=projects.findIndex((_,i)=>state.work[i]&&!state.work[i].ended)
   if(id<0)id=projects.findIndex((_,i)=>!state.work[i])
  }
+ if(!state.work[id]&&state.row.won.includes(state.track)&&!state.work[firstProject(state.track)])id=firstProject(state.track)
  const i=id<0?state.current:id,p=projects[i],w=state.work[i]??blank(i),j=suggestion()
  return `<div class="greeting row"><h1>Merhaba${state.name?', '+esc(state.name):''} ${sun}</h1>
  <span class="date">${icon('calendar',18)} ${new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})}</span></div>
@@ -140,7 +149,7 @@ function home(){
  <div class="intro"><span class="kicker">${icon('needles',17)} ${w.ended?'Biten projen':state.work[i]?'Devam eden proje':'Proje önerisi'}</span>
  <h2>${i?p.name:'Adaçayı<br>Bardak Altlığı'}</h2>
  <div class="meter"><div class="row"><span>${w.row} / ${w.total} sıra</span><b>%${pct(w)}</b></div>${progress(pct(w))}</div>
- ${btn((state.work[i]?'start:':'detail:')+i,icon('play',16,true)+(w.ended?'Eserini gör':state.work[i]?'Örmeye devam et':'Projeyi incele'))}
+ ${btn((state.work[i]||p.mini?'start:':'detail:')+i,icon('play',16,true)+(w.ended?'Eserini gör':state.work[i]?'Örmeye devam et':'Projeyi incele'))}
  </div></section>
  <aside>${weekly()}<button class="next" data-act="lesson:${j}">
  <img src="assets/${state.track?'item4':'item5'}.webp" alt=""><span><small>${state.learned.includes(j)?'Tekrar zamanı':hasHands(j)?'El hareketleri':'3B ders'}</small>
@@ -149,7 +158,7 @@ function home(){
 }
 const filters={all:'Tümü',ongoing:'Devam edenler',knit:'Şiş örgüsü',crochet:'Tığ işi',favorites:'Kaydedilenler',done:'Bitenler'}
 function gallery(){
- const ids=projects.map((p,i)=>i).filter(i=>{
+ const ids=projects.map((p,i)=>i).sort((a,b)=>Number(!!projects[b].mini)-Number(!!projects[a].mini)).filter(i=>{
   const w=state.work[i],p=projects[i]
   return {all:true,ongoing:w&&!w.ended,knit:!p.type,crochet:p.type,favorites:state.saved.includes(i),done:w?.ended}[filter]&&
    (p.name+' '+p.level).toLocaleLowerCase('tr-TR').includes(query.toLocaleLowerCase('tr-TR').trim())
@@ -163,6 +172,7 @@ function library(){
 }
 const lessonLink=i=>btn('lesson:'+i,icon(state.learned.includes(i)?'check':'book')+lessons[i].name,'soft')
 function detail(i){
+ if(projects[i].mini){act('start:'+i);return}
  const p=projects[i],w=state.work[i]
  open(p.name,`<img class="cover ${i?'':'coaster'}" alt="" src="${photo(p)}">
  ${meta(p)}<p>${p.level} · ${p.countAt?p.count+' başlangıç ilmeği':p.count+' ilmek'} × ${w?.total||p.rows} sıra</p>
@@ -179,7 +189,7 @@ function learn(){
  <div class="row heading"><h2>Teknikler</h2><b>${n} / ${list.length}</b></div>${progress(Math.round(100*n/list.length))}
  ${list.map((i,k)=>`<button class="list" data-act="lesson:${i}"><span class="num ${state.learned.includes(i)?'yes':''}">${state.learned.includes(i)?icon('check'):k+1}</span>
  <span><strong>${lessons[i].name}</strong><span class="meta">${state.learned.includes(i)?'Tekrar et':state.lessonSteps[i]?'Kaldığın yerden devam et':'3B anlatım · 30 yün puanı'}</span>${hasHands(i)?'<small class="gripProgress">Eller · '+gripCount(state,i)+'/3 görsel soru</small>':''}</span>${icon('play',17)}</button>`).join('')}</section>
- <section>${invitation(state)}<h2>Uygulayarak öğren</h2><p>İlk projen için ihtiyacın olan teknikleri sırayla dene.</p>${card(state.track?5:0)}</section></div>`
+ <section>${invitation(state)}<h2>Uygulayarak öğren</h2><p>İlk projen için ihtiyacın olan teknikleri sırayla dene.</p>${card(firstProject(state.track))}</section></div>`
 }
 function lessonPage(){
  const l=lessons[lesson],steps=guides[lesson]
@@ -271,12 +281,13 @@ function render(top=false){
  const resume=disposePlayer?.();disposePlayer=null
  const focused=document.activeElement?.dataset?.act
  const opened=!top&&page==='counter'?[...main.querySelectorAll('details:not(.stitches)')].map(el=>el.open):null
- document.body.classList.toggle('beginning',page==='first'||page==='row')
+ document.body.classList.toggle('beginning',page==='first'||page==='row'||page==='mini')
  document.body.classList.toggle('focus',focusMode)
  document.body.classList.toggle('learning',page==='lesson'&&step<3)
  header()
- main.innerHTML=({row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed)})[page]()
+ main.innerHTML=({mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed)})[page]()
  placed=false;firstEarned=0
+ if(page==='mini')disposePlayer=mountMini(main,state,top?null:resume,miniHelp)
  if(page==='row')disposePlayer=mountRow(main,state,top?null:resume)
  if(page==='studio')drawPrize(main.querySelector('.wardrobe canvas'),state.row.pin,1)
  if(page==='first')disposePlayer=mountFirst(main,state,top?null:resume)
@@ -314,6 +325,43 @@ function confirmAction(title,message,act,label){
 function act(raw){
  const [action,arg]=raw.split(':'),i=Number(arg),id=state.current,w=state.work[id]
  switch(action){
+ case 'miniList':case 'miniExit':case 'miniStudio':
+  if(w?.stage===0)delete state.work[id]
+  state.making=false;miniHelp=null;save()
+  if(action==='miniList'){filter='all';query='';nav('projects')}
+  else nav(action==='miniExit'?'home':'studio')
+  return
+ case 'miniHelp':case 'miniReturn':
+  miniHelp=action==='miniReturn'?null:Number.isInteger(i)?i:arg
+  nav('mini');return
+ case 'miniCard':keepsake(main,state);return
+ case 'miniFinish':
+  if(w.stage===lastStage(projects[id]))confirmAction('Son kontrol','İp uçları gizlendi ve parçan hazır mı?','miniComplete','Evet, bitirdim')
+  return
+ case 'miniComplete':
+  if(w.stage===lastStage(projects[id])&&finish(state,id)){
+   save();nav('mini')
+  }
+  return
+ case 'miniUndo':case 'miniBack':case 'miniNext':case 'miniReady':case 'miniPrepare':case 'miniSet':case 'miniStitch':case 'miniRow':{
+  if(page!=='mini'||!w||w.ended)return
+  if(action==='miniBack'&&w.stage===ROWS&&w.row){
+   confirmAction('Son sırayı geri al','Son kaydettiğin sırayı ve bu sıradaki ilmek işaretlerini geri almak istiyor musun?','miniUndo','Geri al');return
+  }
+  if(action==='miniBack'&&w.stage===ROWS+1){
+   confirmAction('Örgüye dön','Son sıra yeniden açık olacak.','miniUndo','Son sırayı aç');return
+  }
+  if(action==='miniBack'&&w.stage===ROWS&&w.stitches){
+   confirmAction('Hazırlığa dön','İlk sıradaki ilmek işaretlerin silinecek.','miniUndo','Hazırlığa dön');return
+  }
+  const change=action==='miniUndo'?'miniBack':action
+  const counted=updateMini(w,projects[id],change,w.stitches===i?i-1:i)
+  if(counted){track(state);navigator.vibrate?.(12)}
+  save()
+  if(action==='miniStitch')render()
+  else nav('mini')
+  return
+ }
  case 'wear':
   if(i===0||state.row.won.includes(i-1))state.row.pin=i
   break
@@ -375,11 +423,11 @@ function act(raw){
  }
  case 'restore':
   if(!pending)return
-  state=pending;pending=null;locked=false;save();nav(resumePage());toast('Yedeğin yüklendi.');return
+  state=pending;pending=null;miniHelp=null;locked=false;save();nav(resumePage());toast('Yedeğin yüklendi.');return
  case 'goal':
   open('Haftalık hedefin',`<p>Bir görsel soruyu çözdüğün veya sıra, desen ya da ders tamamladığın gün işaretlenir. Ara verdiğinde puan kaybetmezsin.</p><form data-form="goal"><label>Haftada kaç gün örmek istersin?<input type="number" name="goal" min="1" max="7" required value="${state.goal}"></label><button class="btn full">Hedefi kaydet</button></form>`);return
  case 'points':
-  open(coins(state)+' yün puanı',`<p>Başlangıç hediyen 60 puan. Her başlangıç bölümü 20, her yeni görsel soru 5, her yeni teknik 30, her yeni desen 20, her biten proje 100 puan kazandırır. Tekrarlar puanı değiştirmez.</p>${btn('studio','Atölyeme git')}`);return
+  open(coins(state)+' yün puanı',`<p>Başlangıç hediyen 60 puan. Her başlangıç bölümü 20, her yeni görsel soru 5, her ilk sıra provası ve yeni teknik 30, her yeni desen 20, her biten proje 100 puan kazandırır. Tekrarlar puanı değiştirmez.</p>${btn('studio','Atölyeme git')}`);return
  case 'buy':
   if(!state.owned.includes(i)){
    const cost=decor[i][1]
@@ -394,6 +442,10 @@ function act(raw){
   stitchOpen=!!state.work[i]?.stitches
   state.current=i
   state.work[i]??=blank(i)
+  if(projects[i].mini){
+   miniHelp=null;state.making=true;state.row.active=false;state.first.active=false
+   state.track=projects[i].type;save();nav('mini');return
+  }
   save();nav('counter');return
  case 'drill':
   if(arg!==undefined)pattern=i
@@ -443,7 +495,7 @@ function act(raw){
   const upcoming=tracks[state.track].every(k=>state.learned.includes(k))?undefined:suggestion()
   open('Tekniği tamamladın',`<div class="earned">${icon('yarn',38)} <b>${score?'+30 yün puanı':'Tekrar tamamlandı'}</b></div>
    <h3>Şimdi sen dene</h3><p>${practice[lesson]}</p>
-   <div class="chips">${origin==='drill'?btn('drill','Provaya dön'):origin==='counter'?btn('counter','Projeye dön'):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${origin==='drill'?btn('studio','Atölyem','soft'):btn('drill:'+recommended(state),'Desen provası','soft')}</div>`);return
+   <div class="chips">${origin==='drill'?btn('drill','Provaya dön'):origin==='counter'?btn('counter','Projeye dön'):[2,7].includes(lesson)?btn('start:'+firstProject(state.track),'İlk projem · '+projects[firstProject(state.track)].name):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${origin==='drill'?btn('studio','Atölyem','soft'):btn('drill:'+recommended(state),'Desen provası','soft')}</div>`);return
  case 'speak':{
   speechSynthesis.cancel()
   const speechText=$('.asking')?[$('.gripTitle').innerText,$('.gripResult [role=status]').innerText].join('. '):$('#spoken').innerText
@@ -526,7 +578,7 @@ modal.addEventListener('submit',e=>{
 })
 window.addEventListener('storage',e=>{
  if(e.key!==key||!e.newValue)return
- try{state=restore(e.newValue);nav(resumePage());toast('Diğer sekmedeki ilerleme yüklendi.')}catch{warn('Diğer sekmedeki kayıt okunamadı.')}
+ try{state=restore(e.newValue);miniHelp=null;nav(resumePage());toast('Diğer sekmedeki ilerleme yüklendi.')}catch{warn('Diğer sekmedeki kayıt okunamadı.')}
 })
 render()
 if('serviceWorker' in navigator&&location.protocol!=='file:'){

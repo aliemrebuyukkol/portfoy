@@ -74,8 +74,23 @@ export const projects = [
     work:n=>n===1?'Tığdan ikinci zincire iki sık iğne yap. Aynı tabanda iki ilmek olmalı.':'Bir zincir çekip dön. İlk ilmeğe iki sık iğne, kalan '+(n-1)+' ilmeğe birer sık iğne yap. Sıra sonunda '+(n+1)+' ilmek say.',
     end:'Son ilmeği sabitle ve uçları gizle. Asma kordonunu geniş kenardaki ilmeklerin arasından eşit aralıklarla geçir.',
     lessons:[5,6,7,13,9]
+  },{
+    name:'Mercan Fiyonk',photo:'mini0',type:0,mini:true,level:'İlk projem',time:'20 dk',rows:12,count:3,
+    tools:'Orta kalınlıkta pamuk ip, ip etiketine uygun iki şiş, yün iğnesi ve makas.',
+    prep:'İlk düğüm dahil 3 ilmek at. Her sırada yalnızca düz ör.',
+    work:n=>n===1?'İp arkadayken 3 ilmeği de düz ör.':'Örgüyü çevir. İp arkadayken 3 ilmeği de düz ör.',
+    end:'Üç ilmeği gevşek kapat. Uçları gizle. Şeridin ortasını ayrı bir iple dört kez sar, arkada bağla ve uçları gizle.',
+    lessons:[0,1,2,4]
+  },{
+    name:'Adaçayı Anahtarlık',photo:'mini1',type:1,mini:true,level:'İlk projem',time:'20 dk',rows:12,count:2,
+    tools:'Orta kalınlıkta pamuk ip, ip etiketine uygun tığ, yün iğnesi, makas ve şeridin geçeceği bir anahtarlık halkası.',
+    prep:'3 zincir çek. Tığdaki halkayı sayma.',
+    work:n=>n===1?'Tığdan ikinci zincire ve son zincire birer sık iğne ör.':'1 zincir çekip dön. İki ilmeğin de üstündeki iki ipin altına girerek birer sık iğne ör.',
+    end:'İpi uzun bırakıp sabitle. Şeridi halkadan geçir, iki kısa kenarı üst üste getirip dik ve uçları gizle.',
+    lessons:[5,6,7,9]
   }
 ]
+export const firstProject=tool=>projects.findIndex(p=>p.mini&&p.type===tool)
 export const stitchGoal=(p,w)=>p.countAt?.(Math.min(w.total,w.row+1))??p.count
 export const adjustable=i=>[1,3,8].includes(i)
 export const lessons = [

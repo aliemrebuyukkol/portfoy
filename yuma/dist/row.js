@@ -1,3 +1,4 @@
+import {firstProject,projects} from './catalog.js'
 import {handed} from './guides.js'
 import {icon} from './art.js'
 import {mountFirst,guidedMove} from './first.js'
@@ -96,7 +97,8 @@ export function rowPage(s,audio,earned){
  if(p.done)return `<section class="helloFirst finishFirst">${cat}<div>
  <div class="wonKnot">${icon('check')}${earned?'+30 yün puanı':'Sıra tamamlandı'}</div>
  <h1>İlk sıran hazır!</h1><p>${tool?'Üç zincirden iki sık iğne yaptın.':'Üç ilmeğin de diğer şişte.'} ${prizes[tool]} artık Pati’nin. Atölyem’den değiştirebilirsin.</p>
- ${button('rowQuiz','Kendini dene')}${button('rowReset','Sırayı yeniden ör','link')}</div></section>`
+ ${button('start:'+firstProject(tool),projects[firstProject(tool)].name+' · '+(s.work[firstProject(tool)]?.ended?'Kartımı gör':s.work[firstProject(tool)]?'Devam et':'Birlikte yapalım'))}
+ <div class="miniLinks">${button('rowQuiz','Kendini dene','link')}${button('rowReset','Sırayı yeniden ör','link')}</div></div></section>`
  const stage=phase?'Hareket '+phase+' / '+count:'Sıra sende'
  return `<section class="walk rowCourse">
  <div class="walkTop"><b>${n+1}. ${tool?'sık iğne':'ilmek'} / ${total}</b><span>${stage}</span></div>

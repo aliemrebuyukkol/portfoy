@@ -8,7 +8,7 @@ const shaft=(x,y,angle,x2)=>y+(x2-x)*Math.tan(angle)
 
 // The illustrations emphasise contact, not depth. The back half of each
 // loop is drawn first and the near strand passes over the tool.
-function knit(b,t,id,worked){
+function knit(b,t,id,worked,rowWidth=3){
  const row=worked!==undefined
  const purl=id===3,cast=id===1,dec=id===11
  const enter=smooth(t,.07,.91),wrap=smooth(t,1,1.49),pull=smooth(t,1.49,1.95)
@@ -28,9 +28,9 @@ function knit(b,t,id,worked){
  // In the first row, the supply needle loses one stitch each cycle.
  const finished=[]
  if(row){
-  const start=312-(2-worked)*43-(worked<2?move*.5:0)
-  b.yarn(`M${start-16} ${252+(2-worked)*7} Q${start-90} 321 ${start-94} 402`,0,13)
-  for(let k=0;k<3-worked;k++)b.yarn(`M${296-k*43-(k?move*.5:0)} ${252+k*7} q23 19 ${k?43+(k===1?move*.5:0):30} ${k?-7:0}`,0,14)
+  const start=312-(rowWidth-1-worked)*43-(worked<rowWidth-1?move*.5:0)
+  b.yarn(`M${start-16} ${252+(rowWidth-1-worked)*7} Q${start-90} 321 ${start-94} 402`,0,13)
+  for(let k=0;k<rowWidth-worked;k++)b.yarn(`M${296-k*43-(k?move*.5:0)} ${252+k*7} q23 19 ${k?43+(k===1?move*.5:0):30} ${k?-7:0}`,0,14)
   for(let k=0;k<worked;k++){
    const u=x+88+42*k,v=shaft(x,y,a,u),base=367+k*50
    b.yarn(`M${base-48} 253 q33 25 48 0 Q${u-32} ${v-24} ${u} ${v-20}`,1,13)
@@ -42,7 +42,7 @@ function knit(b,t,id,worked){
   b.yarn(`M${326-41*release} 243 Q337 269 306 237`,1,13)
  }
  const loops=[]
- for(let k=0;k<(row?3-worked:cast?1:5);k++){
+ for(let k=0;k<(row?rowWidth-worked:cast?1:5);k++){
   const active=k<(dec?2:1),fall=active&&!cast?release:0
   const cx=312-k*43-(cast?release*41:0)-fall*6-(row&&!active?move*.5:0)
   const cy=137+k*7+fall*70
@@ -218,7 +218,7 @@ function foundation(b,t,worked){
  else if(t>2&&t<2.38)b.arrow(299,35,220,61,12)
  else if(t>2.4&&t<2.85)b.arrow(298,38,416,59,-14)
 }
-export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false,worked){
+export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false,worked,rowWidth){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height
  c.setTransform(w/640,0,0,h/374,0,0)
  c.clearRect(0,0,640,374)
@@ -230,6 +230,6 @@ export function drawHands(canvas,id,step,at,left=false,zoom=false,first=false,wo
  if(id===0||id===5)knot(b,step+at,id===5)
  else if(id===7&&worked!==undefined)foundation(b,step+at,worked)
  else if(id===6||id===7)crochet(b,step+at,id,first)
- else knit(b,step+at,id,worked)
+ else knit(b,step+at,id,worked,rowWidth)
  c.restore()
 }

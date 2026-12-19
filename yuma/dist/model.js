@@ -1,3 +1,4 @@
+import {validMini,lastStage} from './mini-steps.js'
 import {newRow,validRow} from './row.js'
 import {firstState,validFirst} from './first.js'
 import {hasHands,gripTotal} from './grips.js'
@@ -15,12 +16,12 @@ export function week(now=new Date()){
   })
 }
 export function blank(i){
-  return {row:0,stitches:0,total:projects[i].rows,note:'',ended:false,mark:null}
+  return {...(projects[i].mini?{stage:0}:{}),row:0,stitches:0,total:projects[i].rows,note:'',ended:false,mark:null}
 }
 export function initial(demo=true){
   const days=week().filter(x=>x<=stamp())
   return {
-    demo, row:newRow(),first:firstState(), name:demo?'Elif':'',left:false,track:0,goal:4,
+    demo,making:false, row:newRow(),first:firstState(), name:demo?'Elif':'',left:false,track:0,goal:4,
     days:demo?days.filter((_,i)=>i===0||i===2||i===4):[],
     learned:demo?[0,1]:[], saved:[], owned:[], placed:[],current:0,
     work:demo?{0:{...blank(0),row:8}}:{}, lessonSteps:{}, drills:patterns.map(()=>0), mastered:[], grips:[]
@@ -48,6 +49,10 @@ export function move(w,n){
 export function finish(s,id){
   const w=s.work[id]
   if(!w||w.ended||w.row!==w.total)return 0
+  if(projects[id].mini){
+    if(w.stage!==lastStage(projects[id]))return 0
+    w.date=stamp()
+  }
   track(s)
   w.ended=true
   return 100
@@ -74,8 +79,10 @@ export function restore(raw){
   if(s?.constructor===Object&&s.grips===undefined)s.grips=[]
   if(s?.constructor===Object&&s.first===undefined)s.first=firstState()
   if(s?.constructor===Object&&s.row===undefined)s.row=newRow()
+  if(s?.constructor===Object&&s.making===undefined)s.making=false
   const ok=s && validRow(s.row)&&validFirst(s.first)&&!(s.row.active&&s.first.active)&& typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
     typeof s.demo==='boolean'&&valid(s.track,2)&&valid(s.goal,8)&&s.goal>0&&
+    typeof s.making==='boolean'&&(!s.making||(!s.row.active&&!s.first.active&&projects[s.current]?.mini&&s.work?.[s.current]))&&
     valid(s.current,projects.length)&&Array.isArray(s.days)&&s.days.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))&&
     ids(s.grips,lessons.length*3)&&s.grips.length<=gripTotal&&s.grips.every(n=>hasHands(Math.floor(n/3)))&&
     ids(s.mastered,patterns.length)&&Array.isArray(s.drills)&&s.drills.length===patterns.length&&
@@ -84,6 +91,7 @@ export function restore(raw){
     ids(s.placed,decor.length)&&s.placed.every(i=>s.owned.includes(i))&&
     s.work?.constructor===Object && Object.entries(s.work).every(([k,w])=>
       valid(+k,projects.length)&&String(+k)===k&&w&&valid(w.total,10000)&&w.total>0&&
+      (!projects[k].mini||validMini(w,projects[k]))&&
       (adjustable(+k)||w.total===projects[k].rows)&&
       valid(w.row,w.total+1)&&valid(w.stitches??0,stitchGoal(projects[k],w)+1)&&typeof w.ended==='boolean'&&(!w.ended||w.row===w.total)&&
       (w.mark===null||valid(w.mark,w.total+1))&&typeof w.note==='string'&&w.note.length<=1500

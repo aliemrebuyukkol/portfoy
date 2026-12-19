@@ -37,6 +37,16 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 `row.js` her sırada hangi ilmeğin seçileceğini, hareketi, ipucunu ve kazanılan ödülü yönetir. `row-art.js` seçimleri ve hareketlerin başlangıç ve bitiş karelerini tanımlar. Oynatıcı başlangıç rehberiyle paylaşılır. Çizimler eğitim amaçlıdır. Uygulama ekrandaki seçimleri değerlendirir, eldeki örgüyü kontrol etmez.
 
+## İlk projem
+
+İlk sıra provasının sonunda veya **Projelerim → Tümü** bölümünden başla. Prova sırasında kendi ipinle ördüysen ilk sırayı tamamlanmış sayabilirsin. Yalnızca izlediysen **Sıfırdan başla** ile düğümden itibaren ilerle.
+
+- **Mercan Fiyonk** için üç ilmekle on iki sıra haraşo ör. Dokuz hareketli adımda ilmekleri kapatıp şeridin ortasını büz ve sar.
+- **Adaçayı Anahtarlık** için üç zincir çek, her sırada iki sık iğne ör. On iki sıradan sonra altı adımda şeridi halkadan geçir, katla ve dik.
+- Bir sırayı tek seferde kaydet veya ilmekleri tek tek işaretle. Yarım kalan sayım tamamlanana veya sıfırlanana kadar yeni sıraya geçilmez. Sayaç ve son adım cihazda saklanır.
+- Bitirme onayında proje başına bir kez 100 yün puanı kazanılır. **Kartımı indir** örnek görseli, sıra sayısını ve tarihi kullanarak cihazda 1080 × 1350 piksel PNG oluşturur.
+- Çizimler şematiktir. Uygulama fiziksel parçayı görmez. Ebat ve süre ip, alet ve örgü sıklığına göre değişir. Tarifler fiziksel kullanıcı testinden geçmedi.
+
 ## Desen provası
 
 Öğren ekranından **Desen provası** kartını aç. Dört şiş ve dört tığ örneğinde her sıra altı ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
@@ -65,6 +75,9 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 ### Teknik başvuru kaynakları
 
+- [Purl Soho · İlmek kapatma](https://www.purlsoho.com/create/basic-bind-off/)
+- [Craft Yarn Council · Sık iğne ve dönüş zinciri](https://media.craftyarncouncil.com/files/CIP/CYC_CIP_Crochet_Program_2017.pdf#page=22)
+
 - [Purl Soho · Düz örgü](https://www.purlsoho.com/create/knit-stitch/), [ters örgü](https://www.purlsoho.com/create/purl-stitch/), [ilmek kapatma](https://www.purlsoho.com/create/basic-bind-off/) ve [iki ilmeği birlikte örme](https://www.purlsoho.com/create/knit-two-together-k2tog/)
 - [Nimble Needles · Örerek ilmek atma](https://nimble-needles.com/stitches/how-to-do-the-knitted-cast-on/)
 - [The Woobles · Sık iğne](https://thewoobles.com/pages/single-crochet-stitch), [artırma](https://thewoobles.com/pages/how-to-single-crochet-increase) ve [yarım trabzan](https://thewoobles.com/en-ca/pages/how-to-half-double-crochet-stitch-hdc)
@@ -73,7 +86,7 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 
 - `scenes.js` ilmek, ip ve araçların üç boyutlu konumlarını hesaplar. `depth.js` gölgeleme ve örtüşmeyi derinlik tamponuyla çözer. `camera.js` görünüm ve sürüklemeyi yönetir. Hareket sırasında çözünürlük düşürülür.
 - `rehearsal.js` desen dizilerini, sıra yönünü, şema ve prova akışını içerir. Kayıtlarla uyum için desen sırası korunmalıdır.
-- `catalog.js` on proje ve on dört mini dersin sorularını içerir. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
+- `catalog.js` on iki proje ve on dört mini dersin sorularını içerir. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
 - `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.
 - `guides.js` her hareket için uygulama, sonuç kontrolü ve hata giderme metinlerini içerir. `motion.js` Canvas çizimlerini, `player.js` oynatmayı yönetir. Dersler iki ayrı öğrenme yolunda sıralanır. Eski yedeklerle uyum için ders ve proje indisleri sabit kalmalıdır.
