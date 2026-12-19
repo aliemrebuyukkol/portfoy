@@ -1,0 +1,20 @@
+const prefix='yuma-'+self.registration.scope+'-'
+const cacheName=prefix+'v2'
+const files=['./','index.html','app.js','style.css','model.js','catalog.js','art.js','app.webmanifest',
+ ...['hero.webp','cat.webp','room.webp','icon.png','small.png',
+ ...[0,1,2,3,4,5].map(n=>'item'+n+'.webp'),
+ ...['Fraunces','DMSans'].flatMap(font=>[font+'_400Regular.woff',font+'_700Bold.woff'])].map(f=>'assets/'+f)]
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files))))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const name of await caches.keys()){
+  if(name.startsWith(prefix)&&name!==cacheName)await caches.delete(name)
+ }
+ await self.clients.claim()
+})()))
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
+ e.respondWith((async()=>{
+  const cache=await caches.open(cacheName)
+  return await cache.match(e.request,{ignoreSearch:true})||fetch(e.request)
+ })())
+})

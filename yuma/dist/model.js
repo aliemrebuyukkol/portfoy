@@ -1,0 +1,80 @@
+import {projects,lessons} from './catalog.js'
+export const key='yuma.v1'
+export function stamp(d=new Date()){
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+export function week(now=new Date()){
+  return Array.from({length:7},(_,i)=>{
+    const d=new Date(now)
+    d.setDate(now.getDate()-(now.getDay()+6)%7+i)
+    return stamp(d)
+  })
+}
+export function blank(i){
+  return {row:0,stitches:0,total:projects[i].rows,note:'',ended:false,mark:null}
+}
+export function initial(demo=true){
+  const days=week().filter(x=>x<=stamp())
+  return {
+    demo, name:demo?'Elif':'',left:false,track:0,goal:4,
+    days:demo?days.filter((_,i)=>i===0||i===2||i===4):[],
+    learned:demo?[0,1]:[], saved:[], owned:[], placed:[],current:0,
+    work:demo?{0:{...blank(0),row:8}}:{}, lessonSteps:{}
+  }
+}
+export const decor=[['Işık zinciri',80],['Uçuşan kelebekler',120],['Akşam ışığı',150]]
+export const completed=s=>Object.values(s.work).filter(x=>x.ended).length
+export const coins=s=>60+s.learned.length*30+completed(s)*100-s.owned.reduce((v,i)=>v+decor[i][1],0)
+export function track(s){
+  if(!s.days.includes(stamp()))s.days.push(stamp())
+}
+export function finishLesson(s,i){
+  track(s)
+  delete s.lessonSteps[i]
+  if(s.learned.includes(i))return 0
+  s.learned.push(i)
+  return 30
+}
+export function move(w,n){
+  if(w.ended||!Number.isInteger(n))return
+  const next=Math.max(0,Math.min(n,w.total))
+  if(w.row!==next)w.stitches=0
+  w.row=next
+}
+export function finish(s,id){
+  const w=s.work[id]
+  if(!w||w.ended||w.row!==w.total)return 0
+  track(s)
+  w.ended=true
+  return 100
+}
+export function toggle(list,id){
+  if(list.includes(id))list.splice(list.indexOf(id),1)
+  else list.push(id)
+}
+export function furnish(s,i){
+  if(!s.owned.includes(i)){
+    if(coins(s)<decor[i][1])return false
+    s.owned.push(i)
+  }
+  toggle(s.placed,i)
+  return true
+}
+const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
+const ids=(a,max)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(i=>valid(i,max))
+export function restore(raw){
+  const s=JSON.parse(raw)
+  const ok=s && typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
+    typeof s.demo==='boolean'&&valid(s.track,2)&&valid(s.goal,8)&&s.goal>0&&
+    valid(s.current,projects.length)&&Array.isArray(s.days)&&s.days.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))&&
+    ids(s.saved,projects.length)&&ids(s.learned,lessons.length)&&ids(s.owned,decor.length)&&
+    ids(s.placed,decor.length)&&s.placed.every(i=>s.owned.includes(i))&&
+    s.work?.constructor===Object && Object.entries(s.work).every(([k,w])=>
+      valid(+k,projects.length)&&String(+k)===k&&w&&valid(w.total,10000)&&w.total>0&&
+      ([1,3].includes(+k)||w.total===projects[k].rows)&&
+      valid(w.row,w.total+1)&&valid(w.stitches??0,projects[k].count+1)&&typeof w.ended==='boolean'&&(!w.ended||w.row===w.total)&&
+      (w.mark===null||valid(w.mark,w.total+1))&&typeof w.note==='string'&&w.note.length<=1500
+    )&&s.lessonSteps?.constructor===Object&&Object.entries(s.lessonSteps).every(([k,v])=>valid(+k,lessons.length)&&valid(v,4))&&coins(s)>=0
+  if(!ok)throw Error('Geçersiz Yuma kaydı')
+  return s
+}
