@@ -24,7 +24,7 @@ const paths={
 export function icon(name,n=20,fill=false){
  return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 }
-export const logo=`<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><circle cx="20" cy="26" r="16.8"/><path d="M4 21q17 0 27 17M6 17q17 0 28 17M10 13Q27 14 36 29M10 39q2-8 10-13M15 42q1-7 9-13M21 42q1-5 6-9M6 35q2-7 9-11M32 14l6-8m-11 5 2-7M28 41c8-4 12 5 18-2"/><circle cx="39" cy="5" r="2" fill="currentColor"/><circle cx="29" cy="4" r="2" fill="currentColor"/></svg>`
+export const logo='<img class="yumaMark" src="assets/yuma.svg" alt="Yuma" width="146" height="47">'
 export const sun=`<svg aria-hidden="true" viewBox="0 0 46 45" width="44" height="44" fill="none" stroke="#d28b31" stroke-width="2.5" stroke-linecap="round"><path d="M5 33q15-4 36 0M11 31C8 13 34 9 35 31M4 19l3 2m5-11 3 4m7-10v6m11-3-3 5m11 5-4 3m-26 18h20m-13 4h6"/></svg>`
 export const wool=`<svg aria-hidden="true" viewBox="0 0 160 110" class="wool">
 <path stroke="#b57650" stroke-width="4" stroke-linecap="round" d="M69 64 96 8M88 58l43-40"/><g fill="#b57650"><circle cx="96" cy="8" r="5"/><circle cx="131" cy="18" r="5"/></g>

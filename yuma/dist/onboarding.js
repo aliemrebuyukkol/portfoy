@@ -28,7 +28,7 @@ const tools=[
 const pace=['Tek bir hareketi deneyeyim.','Kısa bir prova yapayım.','Birkaç sıraya zaman ayırayım.','Bir parçaya odaklanayım.']
 const title=(heading,lead)=>`<h1>${heading}</h1><p class="obLead">${lead}</p>`
 export function welcomeHeader(d){
- if(!d.at)return `<span class="brand">${logo}yuma</span>${action('obSkip','Şimdilik geç','skipFirst')}`
+ if(!d.at)return `<span class="brand">${logo}</span>${action('obSkip','Şimdilik geç','skipFirst')}`
  return `${action('obBack',arrow+'Geri','walkBack')}<span class="obCount" aria-label="8 adımdan ${d.at}. adım">${d.at} / 8</span>${action('obSkip','Vazgeç','skipFirst')}`
 }
 function choice(label,desc,visual,v,selected){

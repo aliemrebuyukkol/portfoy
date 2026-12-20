@@ -9,7 +9,7 @@ import {smooth} from './depth.js'
 
 const button=(action,text,cls='btn',attrs='')=>`<button type="button" data-act="${action}" class="${cls}" ${attrs}>${text}</button>`
 const link=(act,text)=>button(act,text,'link')
-const preview=p=>`<img class="miniPhoto" alt="${p.name} örneği" src="assets/${p.photo}.webp">`
+const preview=p=>`<img class="miniPhoto" alt="${p.name} örneği" src="${globalThis.__yumaCards?.[p.photo]||'assets/'+p.photo+'.webp'}">`
 function info(s){
  const p=projects[s.current],w=s.work[s.current]
  return {p,w,tool:p.type}
@@ -137,6 +137,13 @@ export async function keepsake(root,s){
   await Promise.all([img.decode(),document.fonts.ready])
   const c=document.createElement('canvas')
   paintCard(c,img,p,w)
+  const ios=location.protocol==='file:'?window.webkit?.messageHandlers?.yuma:null
+  if(ios){
+   if(!root.contains(status))return
+   ios.postMessage({event:'card',body:c.toDataURL('image/png').split(',')[1]})
+   status.textContent='Kartın hazır.'
+   return
+  }
   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
   if(!blob||!root.contains(status))throw Error()
   const a=document.createElement('a')

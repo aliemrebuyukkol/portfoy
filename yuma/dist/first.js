@@ -60,7 +60,7 @@ export function introStep(f,left){
 const arrow='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg>'
 const button=(act,label,cls='btn')=>`<button type="button" data-act="${act}" class="${cls}">${label}</button>`
 export function firstHeader(f){
- return `${f.at?button('firstBack',arrow+'Geri','walkBack'):'<span class="brand">'+logo+'yuma</span>'}
+ return `${f.at?button('firstBack',arrow+'Geri','walkBack'):'<span class="brand">'+logo+'</span>'}
  ${button('firstExit',f.at?'Kaydet ve çık':'Atölyeye geç','skipFirst')}`
 }
 const cat='<canvas class="mascot" aria-hidden="true" width="1152" height="672"></canvas>'

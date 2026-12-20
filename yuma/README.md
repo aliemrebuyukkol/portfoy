@@ -1,6 +1,8 @@
 # Yuma · Örgü atölyen
 
-Türkçe, mobil öncelikli örgü eğitimi ve proje takibi için çalışan bir PWA örneği. Kaynak dosyaları doğrudan `dist/` içinde. Uygulamanın derleme aşaması, sunucu veritabanı veya çalışma zamanı bağımlılığı yok.
+![Yuma](dist/assets/yuma.svg)
+
+Türkçe örgü eğitimi ve proje takibi için web uygulaması ve [iPhone ve iPad projesi](ios/README.md). Web sürümü doğrudan `dist/` içinden çalışır. iOS sürümü aynı içeriği cihazda saklar. [Xcode kurulumu, cihaz testleri ve TestFlight yükleme adımları](ios/README.md) için iOS kılavuzuna bak.
 
 ![Yuma · İlk ders](dist/assets/welcome.webp)
 

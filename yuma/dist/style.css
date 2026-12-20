@@ -259,3 +259,10 @@ summary{font-weight:bold;cursor:pointer}
  @keyframes bump{0%{transform:translateY(5px) scale(.97)}55%{transform:translateY(-2px) scale(1.025)}}
 }
 
+
+/* Keep the full yarn loop visible when the hand switch is beside the mark. */
+#top .brand{min-height:44px;padding-block:0}
+.brand .yumaMark{display:block;width:146px;height:auto}
+@media(max-width:935px){.brand .yumaMark{width:119px}}
+@media(max-width:360px){.brand .yumaMark{width:100px}}
+.learning .brand .yumaMark{width:96px}

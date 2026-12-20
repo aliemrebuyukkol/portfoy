@@ -27,10 +27,11 @@ let disposePlayer,pattern=0,placed=false
 const $=q=>document.querySelector(q)
 const main=$('main'), modal=$('dialog')
 const esc=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const ios=location.protocol==='file:'?window.webkit?.messageHandlers?.yuma:null
 let state=initial(false), locked=false
 const warn=text=>{ $('#warning').hidden=false; $('#warning').textContent=text }
 try{
- const raw=localStorage.getItem(key)
+ const raw=ios?window.__yumaSave:localStorage.getItem(key)
  if(raw)state=restore(raw)
  else state.onboard=newDraft(state)
 }catch{
@@ -39,8 +40,13 @@ try{
 }
 function save(){
  if(locked)return
- try{localStorage.setItem(key,JSON.stringify(state));$('#warning').hidden=true}
- catch{warn('Kayıt yapılamadı. Tarayıcı depolamasını kontrol et ve profilinden yedek al.')}
+ try{
+  const body=JSON.stringify(state)
+  if(ios)ios.postMessage({event:'save',body})
+  else localStorage.setItem(key,body)
+  $('#warning').hidden=true
+ }
+ catch{warn('Kayıt yapılamadı. Boş alanı kontrol et ve profilinden yedek al.')}
 }
 function resumePage(){
  return state.onboard?'onboard':state.making?'mini':state.row.active?'row':state.first.active&&state.first.at?'first':'home'
@@ -106,11 +112,11 @@ function header(){
   return
  }
  if(page==='lesson'){
-  $('#top').innerHTML=btn('home',logo+'yuma','brand','aria-label="Yuma ana sayfa"')+handSwitch()
+  $('#top').innerHTML=btn('home',logo,'brand','aria-label="Yuma ana sayfa"')+handSwitch()
   return
  }
  const active=['drill','lesson'].includes(page)?'learn':page==='counter'?'projects':page
- $('#top').innerHTML=btn('home',logo+'yuma','brand','aria-label="Yuma ana sayfa"')+
+ $('#top').innerHTML=btn('home',logo,'brand','aria-label="Yuma ana sayfa"')+
  '<nav aria-label="Ana menü">'+tabs.map(([k,s,t])=>btn(k,icon(s,21)+t,'navitem',active===k?'aria-current="page"':'')).join('')+'</nav>'+
  `<div class="right"> ${round('favorites','heart','Favorilerim')}${btn('profile','<img src="assets/cat.webp" alt="">','avatar','aria-label="Profilim"')}</div>`
 }
@@ -245,9 +251,9 @@ function profile(){
  <button class="btn full">Tercihleri kaydet</button></form>
  ${state.demo?'<p>Örnek profille deniyorsun.</p>'+link('personal','Kendi atölyeni başlat'):''}
  <hr><h3>Öğrenme planım</h3><div class="chips">${state.plan?btn('plan','Planı gör','soft'):''}${link('newPlan',state.plan?'Planımı değiştir':'Plan oluştur')}</div>
- <hr><h3>İlerleme ve yedekleme</h3><p>Veriler yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini temizlemeden önce yedek al.</p>
- <div class="chips">${btn('export','Yedek indir','soft')}<label class="soft file">Yedek yükle<input type="file" id="import" accept=".json,application/json"></label></div><p id="error" role="alert"></p>
- ${link('premium','Yuma Plus önizlemesi')}`)
+ <hr><h3>İlerleme ve yedekleme</h3><p>İlerlemen bu cihazda saklanır. Uygulamayı silmeden veya cihaz değiştirmeden önce yedek al.</p>
+ <div class="chips">${btn('export',ios?'Yedeği paylaş':'Yedek indir','soft')}<label class="soft file">Yedek yükle<input type="file" id="import" accept=".json,application/json"></label></div><p id="error" role="alert"></p>
+ ${ios?'':link('premium','Yuma Plus önizlemesi')}`)
 }
 function solveGrip(){
  const score=completeGrip(state,lesson,step)
@@ -286,6 +292,7 @@ function nav(next){
 }
 async function setFocus(on){
  focusMode=on
+ if(ios){ios.postMessage({event:'focus',on});return}
  if(!on){wake?.release().catch(()=>{});wake=null;return}
  try{
   if(!navigator.wakeLock)throw Error()
@@ -520,6 +527,7 @@ function act(raw){
   open('Yuma Plus',`<img class="cover" src="assets/room.webp" alt=""><p>Planlanan içeriklerle daha fazla desen, ileri teknik ve sezonluk dekor keşfet.</p><p>Fiyat denemesi · Satın alma ve abonelik yok.</p>
   <label class="option"><input type="radio" name="plan" checked> Yıllık · 799,99 TL</label><label class="option"><input type="radio" name="plan"> Aylık · 129,99 TL</label>${btn('close','Ücretsiz devam et','btn full')}`);return
  case 'export':{
+  if(ios){ios.postMessage({event:'backup',body:JSON.stringify(state)});return}
   const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}))
   const a=document.createElement('a');a.download='yuma-'+stamp()+'.json';a.href=url;a.click()
   setTimeout(()=>URL.revokeObjectURL(url),1500);return
@@ -660,6 +668,7 @@ function act(raw){
   }
   stitchOpen=!!$('.stitches')?.open
   move(w,w.row+(action==='plus'?1:-1))
+  ios?.postMessage({event:'row'})
   window.speechSynthesis?.cancel()
   save();render()
   window.scrollTo(0,0);main.focus({preventScroll:true})
@@ -725,7 +734,7 @@ modal.addEventListener('change',async e=>{
  try{
   if(file.size>500000)throw Error()
   pending=restore(await file.text())
-  if(modal.open&&e.target.isConnected)confirmAction('Yedeği yükle','Bu tarayıcıdaki mevcut ilerlemenin yerini seçtiğin yedek alacak.','restore','Yedeği yükle')
+  if(modal.open&&e.target.isConnected)confirmAction('Yedeği yükle','Bu cihazdaki mevcut ilerlemenin yerini seçtiğin yedek alacak.','restore','Yedeği yükle')
  }catch{if($('#error'))$('#error').textContent='Dosya geçerli bir Yuma yedeği değil.'}
 })
 modal.addEventListener('submit',e=>{
