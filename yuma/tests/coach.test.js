@@ -39,7 +39,7 @@ test('Her spiralde tüm girişler bir kez kullanılır, tam sayıda ilmek üreti
   }
  }
 })
-test('64 sayaçlı tarifin hazırlık, her sıra, bitirme ve tamamlanma ekranları',()=>{
+test('76 sayaçlı tarifin hazırlık, her sıra, bitirme ve tamamlanma ekranları',()=>{
  const s=initial(false)
  for(const [i,p] of projects.entries()){
   if(p.mini)continue

@@ -1,3 +1,4 @@
+import {choicesFor,planTask} from './plan.js'
 import {setupLabel} from './foundation.js'
 import {projects,firstProject,types,stitchGoal} from './catalog.js'
 import {endAt} from './row.js'
@@ -17,11 +18,13 @@ export function nextTask(s){
   else if(w.ready===false)how=setupLabel(p,id,w)
   return {tag:'Kaldığın yer',title:p.name,how,button:'Örmeye devam et',act:'start:'+id,photo:p.photo}
  }
+ if(s.plan&&s.plan.level===2&&s.plan.tool!==3)return planTask(s)
  const row=[r.tool,1-r.tool].find(i=>r.at[i]>0&&r.at[i]<endAt(i))
  if(row!==undefined||f.at===16&&!r.won.includes(t)){
   const tool=row??t
   return {tag:'İlk sıram · '+types[tool],title:tool?'İlk sık iğneni ör.':'Üç ilmeği düz ör.',how:'İşaretli yerleri takip et. Önce ekranda deneyebilirsin.',button:row===undefined?'Birlikte deneyelim':'Provaya devam et',act:'openRow:'+tool}
  }
+ if(s.plan)return planTask(s)
  const won=r.won.find(x=>!s.work[firstProject(x)]?.ended)
  if(won!==undefined){
   const i=firstProject(won),p=projects[i]
@@ -39,7 +42,9 @@ export function nextTask(s){
 const arrow='<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 11h16m-6-6 6 6-6 6"/></svg>'
 export function landing(s,card){
  const task=nextTask(s)
- const picks=[10,11,61,64,60,63,62,65,48,53,58,30,54,50].filter(i=>!s.work[i]).slice(0,4)
+ const saved=s.plan
+ const catalog=saved?choicesFor(saved):[68,74,75,71,10,11,61,64,60,63,62,65]
+ const picks=catalog.filter(i=>!s.work[i]&&i!==saved?.project).slice(0,4)
  const intro=task.act==='begin'
  return `<section class="todayHero ${task.photo?'isProject':''}">
  <img class="todayPhoto" src="assets/${task.photo||'welcome'}.webp" fetchpriority="high" alt="">
@@ -47,6 +52,7 @@ export function landing(s,card){
  <span class="eyebrow">${icon(intro?'play':'yarn',16,intro)} ${task.tag}</span>
  <h1>${task.title}</h1><p>${task.how}</p>
  <button class="btn mainAction" data-act="${task.act}">${task.button} ${arrow}</button></div></section>
+ <button class="planStrip" data-act="${saved?'plan':'newPlan'}">${icon('calendar',22)}<span>${saved?'Öğrenme planım':'Öğrenme planı oluştur'}<small>${saved?projects[saved.project].name+' · Haftada '+s.goal+' gün':'Seviyene ve zamanına uygun bir yol seç.'}</small></span>${arrow}</button>
  ${picks.length?`<div class="pickTitle"><h2>${intro?'İlk projeni seç':'Senin için seçtik'}</h2>
  <button data-act="discover">Tüm tarifler ${arrow}</button></div><div class="gallery picks">${picks.map(card).join('')}</div>`:''}
  ${s.demo?'<p class="demo">Örnek profil · <button class="link" data-act="personal">Kendi atölyeni başlat</button></p>':''}`

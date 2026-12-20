@@ -1,3 +1,5 @@
+import {newDraft,selectOption,applyPlan,canContinue,planTask} from './plan.js'
+import {welcomeHeader,onboarding,paintTrial,planView} from './onboarding.js'
 import {foundation,setSetup,joinRing} from './foundation.js'
 import {checkV,setupEdit} from './setup.js'
 import {correction,countHint,usingThread,setCount} from './thread.js'
@@ -30,6 +32,7 @@ const warn=text=>{ $('#warning').hidden=false; $('#warning').textContent=text }
 try{
  const raw=localStorage.getItem(key)
  if(raw)state=restore(raw)
+ else state.onboard=newDraft(state)
 }catch{
  locked=true
  warn('Kayıt okunamadı. Eski veriyi korumak için bu oturum geçici. Profilinden yedek yükleyebilirsin.')
@@ -40,7 +43,7 @@ function save(){
  catch{warn('Kayıt yapılamadı. Tarayıcı depolamasını kontrol et ve profilinden yedek al.')}
 }
 function resumePage(){
- return state.making?'mini':state.row.active?'row':state.first.active&&state.first.at?'first':'home'
+ return state.onboard?'onboard':state.making?'mini':state.row.active?'row':state.first.active&&state.first.at?'first':'home'
 }
 let firstEarned=0
 let page=resumePage(),filter='all',query='',lesson=0,step=0,origin='',focusMode=false
@@ -74,6 +77,14 @@ function close(){
 }
 const tabs=[['home','home','Ana sayfa'],['learn','book','Dersler'],['projects','basket','Tarifler'],['studio','shop','Atölyem']]
 function header(){
+ if(page==='onboard'){
+  $('#top').innerHTML=welcomeHeader(state.onboard)
+  return
+ }
+ if(page==='plan'){
+  $('#top').innerHTML=btn('home','‹ Ana sayfa','walkBack')+btn('newPlan','Düzenle','skipFirst')
+  return
+ }
  if(page==='counter'||page==='how'){
   const how=page==='how'
   $('#top').innerHTML=btn(how?'counter':'home',how?'‹ Örgüme dön':'‹ Ana sayfa','walkBack')+
@@ -180,7 +191,7 @@ function learn(){
 function lessonPage(){
  const l=lessons[lesson],steps=guides[lesson]
  const tabs=[...steps.map(g=>g[0]),'Kontrol']
- const label=origin==='drill'?'Provaya dön':origin==='counter'?'Projeye dön':'Derslere dön'
+ const label=origin==='plan'?'Planıma dön':origin==='drill'?'Provaya dön':origin==='counter'?'Projeye dön':'Derslere dön'
  return `<div class="classroom">
  <div class="row">${link(origin||'learn',label)}</div>
  <h1>${l.name}</h1>
@@ -233,6 +244,7 @@ function profile(){
  <label class="check"><input name="left" type="checkbox" ${state.left?'checked':''}> Sol elle örüyorum</label>
  <button class="btn full">Tercihleri kaydet</button></form>
  ${state.demo?'<p>Örnek profille deniyorsun.</p>'+link('personal','Kendi atölyeni başlat'):''}
+ <hr><h3>Öğrenme planım</h3><div class="chips">${state.plan?btn('plan','Planı gör','soft'):''}${link('newPlan',state.plan?'Planımı değiştir':'Plan oluştur')}</div>
  <hr><h3>İlerleme ve yedekleme</h3><p>Veriler yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini temizlemeden önce yedek al.</p>
  <div class="chips">${btn('export','Yedek indir','soft')}<label class="soft file">Yedek yükle<input type="file" id="import" accept=".json,application/json"></label></div><p id="error" role="alert"></p>
  ${link('premium','Yuma Plus önizlemesi')}`)
@@ -247,12 +259,13 @@ function render(top=false){
  const focused=document.activeElement?.dataset?.act
  const opened=!top&&page==='counter'?[...main.querySelectorAll('details:not(.stitches)')].map(el=>el.open):null
  document.body.dataset.page=page
- document.body.classList.toggle('beginning',page==='counter'||page==='how'||page==='first'||page==='row'||page==='mini')
+ document.body.classList.toggle('beginning',page==='onboard'||page==='plan'||page==='counter'||page==='how'||page==='first'||page==='row'||page==='mini')
  document.body.classList.toggle('focus',focusMode)
  document.body.classList.toggle('learning',page==='lesson'&&step<3)
  header()
- main.innerHTML=({how:()=>quickLesson(state,howId,howStep,speechButton()),mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed,returnTo)})[page]()
+ main.innerHTML=({onboard:()=>onboarding(state),plan:()=>planView(state),how:()=>quickLesson(state,howId,howStep,speechButton()),mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed,returnTo)})[page]()
  placed=false;firstEarned=0
+ if(page==='onboard'){paintTrial(main,state.onboard);if(top)$('.obFlow')?.classList.add('enterStep')}
  if(page==='how')disposePlayer=mountQuick(main,state,howId,howStep,top?null:resume)
  if(page==='mini')disposePlayer=mountMini(main,state,top?null:resume,miniHelp)
  if(page==='row')disposePlayer=mountRow(main,state,top?null:resume)
@@ -292,7 +305,40 @@ function confirmAction(title,message,act,label){
 }
 function act(raw){
  const [action,arg]=raw.split(':'),i=Number(arg),id=state.current,w=state.work[id]
+ const d=state.onboard
  switch(action){
+ case 'plan':
+  if(state.plan)nav('plan')
+  return
+ case 'newPlan':
+  state.onboard=newDraft(state)
+  save();nav('onboard');return
+ case 'obSkip':
+  delete state.onboard
+  save();nav('home');return
+ case 'obPick':
+  if(!d||!selectOption(d,i))return
+  break
+ case 'obBack':
+  if(!d||!d.at)return
+  d.at--;save();nav('onboard');return
+ case 'obHand':
+  if(d?.at!==6||![0,1].includes(i))return
+  d.left=!!i;d.answer=null;break
+ case 'obAnswer':
+  if(d?.at!==6||![0,1,2].includes(i))return
+  d.answer=i;break
+ case 'obGoal':
+  if(d?.at!==7||!Number.isInteger(i)||i<1||i>7)return
+  d.goal=i;break
+ case 'obNext':case 'obHome':
+  if(!d||!canContinue(d))return
+  if(d.at<8){d.at++;save();nav('onboard');return}
+  if(!applyPlan(state))return
+  save()
+  if(action==='obHome'||state.work[state.plan.project]?.ended)nav('home')
+  else act(planTask(state).act)
+  return
  case 'begin':case 'basics':
   state.row.active=false;state.first.active=true
   if(action==='basics'&&state.first.done.includes(0)){
@@ -400,6 +446,7 @@ function act(raw){
  case 'rowPrep':{
   const r=state.row,f=state.first
   r.active=false;f.active=true
+  if(!f.done.includes(0))f.at=1
   if(f.done.includes(0)){f.tool=r.tool;f.at=8}
   save();nav('first');return
  }
@@ -468,7 +515,7 @@ function act(raw){
  case 'profile':profile();return
  case 'personal':
   confirmAction('Kendi atölyen','Örnek ilerleme ve bu profilde yaptığın değişiklikler silinecek. Yeni atölyene 60 yün puanıyla başlayacaksın.','fresh','Yeni profil oluştur');return
- case 'fresh':state=initial(false);locked=false;save();nav('home');return
+ case 'fresh':state=initial(false);state.onboard=newDraft(state);locked=false;save();nav('onboard');return
  case 'premium':
   open('Yuma Plus',`<img class="cover" src="assets/room.webp" alt=""><p>Planlanan içeriklerle daha fazla desen, ileri teknik ve sezonluk dekor keşfet.</p><p>Fiyat denemesi · Satın alma ve abonelik yok.</p>
   <label class="option"><input type="radio" name="plan" checked> Yıllık · 799,99 TL</label><label class="option"><input type="radio" name="plan"> Aylık · 129,99 TL</label>${btn('close','Ücretsiz devam et','btn full')}`);return
@@ -534,8 +581,8 @@ function act(raw){
  case 'undoDrill':state.drills[pattern]=Math.max(0,state.drills[pattern]-1);break
  case 'track':state.track=i;break
  case 'hand':window.speechSynthesis?.cancel();state.left=!!i;break
- case 'lesson':
-  origin=['counter','drill'].includes(page)?page:'learn'
+ case 'planLesson':case 'lesson':
+  origin=action==='planLesson'?'plan':['counter','drill'].includes(page)?page:'learn'
   state.track=+tracks[1].includes(i);lesson=i;step=origin==='drill'?0:state.lessonSteps[i]??0
   save();nav('lesson');return
  case 'part':case 'prev':case 'next':
@@ -552,7 +599,7 @@ function act(raw){
   const upcoming=tracks[state.track].every(k=>state.learned.includes(k))?undefined:suggestion()
   open('Tekniği tamamladın',`<div class="earned">${icon('yarn',38)} <b>${score?'+30 yün puanı':'Tekrar tamamlandı'}</b></div>
    <h3>Şimdi sen dene</h3><p>${practice[lesson]}</p>
-   <div class="chips">${origin==='drill'?btn('drill','Provaya dön'):origin==='counter'?btn('counter','Projeye dön'):[2,7].includes(lesson)?btn('start:'+firstProject(state.track),'İlk projem · '+projects[firstProject(state.track)].name):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${origin==='drill'?btn('studio','Atölyem','soft'):btn('drill:'+recommended(state),'Desen provası','soft')}</div>`);return
+   <div class="chips">${origin==='plan'?btn('plan','Planıma dön'):origin==='drill'?btn('drill','Provaya dön'):origin==='counter'?btn('counter','Projeye dön'):[2,7].includes(lesson)?btn('start:'+firstProject(state.track),'İlk projem · '+projects[firstProject(state.track)].name):upcoming!==undefined?btn('lesson:'+upcoming,'Sıradaki ders · '+lessons[upcoming].name):btn('learn','Derslere dön')}${origin==='drill'?btn('studio','Atölyem','soft'):btn('drill:'+recommended(state),'Desen provası','soft')}</div>`);return
  case 'speak':{
   speechSynthesis.cancel()
   const speechText=$('.asking')?[$('.gripTitle').innerText,$('.gripResult [role=status]').innerText].join('. '):$('#spoken').innerText+($('.orbit strong')?' '+$('.orbit strong').innerText:'')

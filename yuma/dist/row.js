@@ -1,3 +1,4 @@
+import {milestones} from './plan.js'
 import {firstProject,projects} from './catalog.js'
 import {handed} from './guides.js'
 import {icon} from './art.js'
@@ -94,10 +95,12 @@ export function hintRow(root,r,left,wrong){
 export function rowPage(s,audio,earned){
  const r=s.row,p=rowStep(r,s.left)
  const {tool,phase,n,total,count}=p
+ const goal=s.plan&&projects[s.plan.project].type===tool?s.plan.project:firstProject(tool)
+ const extra=p.done&&s.plan&&goal===s.plan.project&&!s.work[goal]?milestones(s).find(l=>l.act.startsWith('planLesson:')&&!l.done):null
  if(p.done)return `<section class="helloFirst finishFirst">${cat}<div>
  <div class="wonKnot">${icon('check')}${earned?'+30 yün puanı':'Sıra tamamlandı'}</div>
  <h1>İlk sıran hazır!</h1><p>${tool?'Üç zincirden iki sık iğne yaptın.':'Üç ilmeğin de diğer şişte.'} ${prizes[tool]} artık Pati’nin. Atölyem’den değiştirebilirsin.</p>
- ${button('start:'+firstProject(tool),projects[firstProject(tool)].name+' · '+(s.work[firstProject(tool)]?.ended?'Kartımı gör':s.work[firstProject(tool)]?'Devam et':'Birlikte yapalım'))}
+ ${extra?button(extra.act,extra.title+' · Tekniği çalış'):button('start:'+goal,projects[goal].name+' · '+(s.work[goal]?.ended?'Projeyi gör':s.work[goal]?'Devam et':'Birlikte yapalım'))}
  <div class="miniLinks">${button('rowQuiz','Kendini dene','link')}${button('rowReset','Sırayı yeniden ör','link')}</div></div></section>`
  const stage=phase?'Hareket '+phase+' / '+count:'Sıra sende'
  return `<section class="walk rowCourse">

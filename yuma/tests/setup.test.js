@@ -14,7 +14,7 @@ function project(i){
  const w=s.work[i]={...blank(i),ready:false}
  return {s,w,p:projects[i],screen:()=>counterScreen(s,false,'','','')}
 }
-test('64 başlangıç uzunluğu, tarifte yazan sayıyla tutarlı',()=>{
+test('76 başlangıç uzunluğu, tarifte yazan sayıyla tutarlı',()=>{
  let sum=0
  for(const [i,p] of projects.entries()){
   if(p.mini)continue
@@ -25,7 +25,7 @@ test('64 başlangıç uzunluğu, tarifte yazan sayıyla tutarlı',()=>{
   if(a.hook)assert.ok(a.entry>=2&&a.entry<=a.target)
   assert.equal(a.ring,a.hook&&/halka yap|ilk zincire kaydır/.test(p.prep))
  }
- assert.equal(sum,64)
+ assert.equal(sum,76)
 })
 test('Her tarifte iki elde tüm sayılar görüntülenir, gerçek sıra ve ilmekler değişmez',()=>{
  for(const [i,p] of projects.entries()){

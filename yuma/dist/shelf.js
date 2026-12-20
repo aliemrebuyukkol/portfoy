@@ -8,10 +8,10 @@ export const groups=[...new Set(projects.map(p=>p.group))].sort((a,b)=>a.localeC
 export const choices=()=>({type:'',group:'',level:'',time:'',order:'',guided:false})
 const folds=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim()
 // Include the unsuffixed noun when a Turkish possessive changes its final consonant.
-const aliases={'çileği':'çilek','armudu':'armut','kabağı':'kabak balkabağı balkabak','yaprağı':'yaprak','bandı':'bant','ayracı':'ayraç','altlığı':'altlık','cebi':'cep'}
+const aliases={'çileği':'çilek','armudu':'armut','kabağı':'kabak balkabağı balkabak','yaprağı':'yaprak','bandı':'bant','ayracı':'ayraç','altlığı':'altlık','cebi':'cep','atkısı':'atkı','yastığı':'yastık','kesesi':'kese','zarfı':'zarf'}
 const roots=name=>name.toLocaleLowerCase('tr-TR').split(' ').map(word=>aliases[word]??'').join(' ')
 const keywords=projects.map(p=>folds([p.name,roots(p.name),p.group.includes(' ve ')?'':p.group,p.design,p.level,types[p.type],p.tools,patterns[p.sample]?.name,...p.lessons.map(i=>lessons[i].name)].join(' ')))
-const featured=[10,11,60,63,61,64,62,65,48,58,54,12,53,55,56,34,30,14,39,21,0,6,38,31]
+const featured=[10,11,68,75,74,71,60,63,61,64,62,65,48,58,54,12,53,55,56,34,30,14,39,21,0,6,38,31]
 const ordered=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))]
 export function results(s,filter,q,options){
  const normalized=folds(q).replaceAll('haraso','harosa')

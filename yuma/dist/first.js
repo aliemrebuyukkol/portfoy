@@ -1,3 +1,4 @@
+import {projects} from './catalog.js'
 import {icon,logo} from './art.js'
 import {drawFirst} from './first-motion.js'
 import {handed} from './guides.js'
@@ -63,7 +64,7 @@ export function firstHeader(f){
  ${button('firstExit',f.at?'Kaydet ve çık':'Atölyeye geç','skipFirst')}`
 }
 const cat='<canvas class="mascot" aria-hidden="true" width="1152" height="672"></canvas>'
-function toolIcon(t){
+export function toolIcon(t){
  return `<svg aria-hidden="true" viewBox="0 0 80 68" width="72" height="61" stroke-linecap="round" stroke-linejoin="round">${t?
  '<path d="M14 23Q0 8 25 15L69 56" stroke="#935329" fill="none" stroke-width="9"/><path d="M14 23Q0 8 25 15L69 56" stroke="#f1b958" fill="none" stroke-width="6"/><path d="M42 31L68 56" stroke="#356452" stroke-width="14"/><path d="M43 28L69 52" stroke="#62957b" stroke-width="3"/>':
  '<path d="M14 13L20 11L66 58L54 52Z" fill="#e8af61" stroke="#9c5a33" stroke-width="2"/><circle cx="16" cy="12" r="7" fill="#bc683e"/><path d="M58 9L65 16L13 59L22 46Z" fill="#7eb598" stroke="#235944" stroke-width="2"/><circle cx="63" cy="12" r="7" fill="#235944"/>'}</svg>`
@@ -76,6 +77,13 @@ export function firstPage(s,score,audio){
  <p>Başlamak için bir parça ip yeter.<br>İpin yoksa sadece izleyebilirsin.</p>
  ${button('firstNext','Sıfırdan başla '+arrow)}
  </div></section>`
+ if(f.at===7&&s.plan){
+  const p=projects[s.plan.project]
+  return `<section class="chooseTool"><div class="wonKnot">${icon('check')} İlk düğüm ${score?'+20 yün puanı':'tamamlandı'}</div>
+  <h1>${p.type?'Tığını al':'Şişlerini al'}</h1><p>${p.name} için ${p.type?'zincir çekmeyi':'ilmek atmayı'} öğrenelim. Malzemen yoksa hareketi izle.</p>
+  ${button('firstChoose:'+p.type,toolIcon(p.type)+'<strong>'+(p.type?'Tığ ile devam et':'Şiş ile devam et')+'</strong>'+arrow,'selectTool')}
+  ${button('firstChoose:'+(1-p.type),p.type?'Şişe geç':'Tığa geç','link')} ${button('firstRepeat','Düğümü tekrar dene','link')}</section>`
+ }
  if(f.at===7)return `<section class="chooseTool">
  <div class="wonKnot">${icon('check',22)} İlk düğüm ${score?'· +20 yün puanı':'tamamlandı'}</div>
  <h1>Elinde ne var?</h1><p>Birini seç. Malzemen yoksa izlemek istediğin hareketi seçebilirsin.</p>

@@ -75,7 +75,7 @@ export function nextStitch(p,id,w){
  const n=w.row+1,order=p.sequence(n),count=order.length,k=w.stitches??0
  const done=k===count,code=order[k]
  const countTip=p.type?'Üst kenardaki V’leri say. Tığdaki halka sayılmaz.':'Dolu şişteki halkaları say. Kenarlar da dahil.'
- const tip=done?[checkpoints[id]?.[n],n===w.total?p.measure:''].filter(Boolean).join(' ')||countTip:
+ const tip=done?[p.checks?.[n]??checkpoints[id]?.[n],n===w.total?p.measure:''].filter(Boolean).join(' ')||countTip:
   p.type?crochetTip(id,n,k,code,count):knitTip(id,n,k,code,order[k-1])
  const marker=id===5?(stripe(n)==='yeşil'?'Yeşil ip':'Krem ip'):id===33?Math.ceil(n/12)+'. flama':
   p.parts?Math.ceil(n/(w.total/p.parts))+'. parça':''

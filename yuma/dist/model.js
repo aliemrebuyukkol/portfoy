@@ -1,3 +1,4 @@
+import {validPlan} from './plan.js'
 import {validSetup} from './foundation.js'
 import {validMini,lastStage} from './mini-steps.js'
 import {newRow,validRow} from './row.js'
@@ -87,7 +88,7 @@ export function restore(raw){
   if(s?.constructor===Object&&s.first===undefined)s.first=firstState()
   if(s?.constructor===Object&&s.row===undefined)s.row=newRow()
   if(s?.constructor===Object&&s.making===undefined)s.making=false
-  const ok=s && validRow(s.row)&&validFirst(s.first)&&!(s.row.active&&s.first.active)&& typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
+  const ok=s && validPlan(s)&&validRow(s.row)&&validFirst(s.first)&&!(s.row.active&&s.first.active)&& typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
     typeof s.demo==='boolean'&&valid(s.track,2)&&valid(s.goal,8)&&s.goal>0&&
     typeof s.making==='boolean'&&(!s.making||(!s.row.active&&!s.first.active&&projects[s.current]?.mini&&s.work?.[s.current]))&&
     valid(s.current,projects.length)&&Array.isArray(s.days)&&s.days.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))&&

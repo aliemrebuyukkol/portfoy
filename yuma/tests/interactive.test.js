@@ -117,6 +117,7 @@ test('Çevrimdışı paket tüm yeni modülleri içerir',async()=>{
   for(let i=0;i<36;i++)assert.ok(paths.includes('assets/yarn'+i+'.webp'))
   for(let i=0;i<12;i++)assert.ok(paths.includes('assets/garden'+i+'.webp'))
   for(let i=0;i<6;i++)assert.ok(paths.includes('assets/pocket'+i+'.webp'))
-  for(const path of ['changes.js','sequence.js','thread.js','thread.css','pockets.js','path.js','coach.js','garden.js','decrease.js','calm.css','assets/welcome.webp','knits.js','hooks.js','shelf.css','shelf.js','samples.js','mini.js','mini-steps.js','mini-art.js','mini.css','assets/mini0.webp','assets/mini1.webp','row.js','row-art.js','first.js','first-motion.js','kitten.js','first.css','camera.js','hands.js','illustration.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css'])assert.ok(paths.includes(path))
+  for(let i=0;i<12;i++)assert.ok(paths.includes('assets/gift'+i+'.webp'))
+  for(const path of ['plan.js','onboarding.js','onboarding.css','gifts.js','changes.js','sequence.js','thread.js','thread.css','pockets.js','path.js','coach.js','garden.js','decrease.js','calm.css','assets/welcome.webp','knits.js','hooks.js','shelf.css','shelf.js','samples.js','mini.js','mini-steps.js','mini-art.js','mini.css','assets/mini0.webp','assets/mini1.webp','row.js','row-art.js','first.js','first-motion.js','kitten.js','first.css','camera.js','hands.js','illustration.js','grips.js','exercise.js','depth.js','scenes.js','rehearsal.js','rehearsal.css'])assert.ok(paths.includes(path))
  }finally{globalThis.self=original;delete globalThis.caches}
 })

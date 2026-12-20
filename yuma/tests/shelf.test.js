@@ -7,17 +7,17 @@ import {results,choices,groups,levels,target,lessonFor,browseRow,controls,previe
 
 const search=(q='',options={},state=initial(false),section='all')=>results(state,section,q,{...choices(),...options})
 
-test('66 farklı ürün, 32 farklı desen ve 11 kategori',()=>{
- assert.equal(projects.length,66)
- assert.equal(new Set(projects.map(p=>p.name)).size,66)
- assert.equal(new Set(projects.map(p=>p.photo)).size,66)
+test('78 farklı ürün, 32 farklı desen ve 12 kategori',()=>{
+ assert.equal(projects.length,78)
+ assert.equal(new Set(projects.map(p=>p.name)).size,78)
+ assert.equal(new Set(projects.map(p=>p.photo)).size,78)
  assert.equal(new Set(patterns.map(p=>p.rows.join('/'))).size,32)
  for(const type of [0,1]){
-  assert.equal(projects.filter(p=>p.type===type).length,33)
+  assert.equal(projects.filter(p=>p.type===type).length,39)
   assert.equal(patterns.filter(p=>p.type===type).length,16)
  }
- assert.equal(groups.length,11)
- assert.equal(new Set(search()).size,66)
+ assert.equal(groups.length,12)
+ assert.equal(new Set(search()).size,78)
  for(const p of projects){
   assert.ok(levels.includes(p.level)&&p.group&&p.design&&p.minutes>0,p.name)
   assert.ok(['sıra','tur','adım'].includes(p.unit))
@@ -128,9 +128,9 @@ test('54 yeni projede son adımı yedekleme ve tek ödül',()=>{
  }
 })
 
-test('Tek tek filtresi ve arama aynı 42 anlatımı gösterir',()=>{
+test('Tek tek filtresi ve arama aynı 54 anlatımı gösterir',()=>{
  const all=search('',{guided:true})
- assert.equal(all.length,42)
+ assert.equal(all.length,54)
  assert.deepEqual(search('tek   tek'),all)
  assert.deepEqual(search('İLMEK İLMEK'),all)
  assert.deepEqual(search('tek tek ör tığ'),all.filter(i=>projects[i].type))
