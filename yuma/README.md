@@ -16,6 +16,14 @@ npm start
 
 Testler Node.js 20+ ile çalışır. Başlatma komutu Python 3 ile yalnızca yerel makinede bir statik sunucu açar. Tarayıcıda [Yuma’yı aç](http://127.0.0.1:8080/). Alternatif olarak `dist/` dizinini herhangi bir HTTPS statik sunucusuna yerleştir. ES modülleri nedeniyle dosyayı çift tıklayarak açmak yeterli olmaz.
 
+## V11 · İlk sıradan önce
+
+- **Deniz Kitap Ayracı** tarifinde **Adım adım başla** ve **Birlikte başla** seçeneklerini izle. Düğümü takınca sayaç sıfır gösterir. Altı zinciri tamamla, tığa en yakın V’den sayıp ikinciye dokun. İlk sıra beş sık iğneyle başlar.
+- **Papatya Bardak Altlığı** için düğüm ilk ilmek sayılır. **Sayıyı düzelt** ile şişteki sayıyı gir. Yarıda bıraktığın hazırlığa aynı tarayıcıda kaldığın sayıdan dönebilirsin. **Hazırım, başlayalım** seçeneği ipi ve başlangıcı hazır olanlar için sayacı atlar.
+- **Bakır Yuvarlak Altlık** için dört zincirden sonra **Birleştirmeyi izle** seçeneğiyle ilk zincire ilmek kaydırmayı dene. **Kiraz Kalp** beş zincirle aynı hareketi kullanır. Altı amigurumi tarifinde ise iki zinciri açık bırak.
+- 64 standart tarifin başlangıç sayısı ve ilk batış yeri `foundation.js` içinde. İki mini proje kendi akışını korur. `setup.js` şematik çizimleri, `join.js` üç aşamalı halka animasyonunu üretir. Hazırlık ilerlemesi isteğe bağlı `work[id].setup` alanında saklanır. Sıra sayaçları ve puanlar hazırlıkta değişmez.
+- Şemalar sayı ve yön öğretir. Kullanıcı gerçek örgüsünü kendi sayar. Yönergeler ve çizimler henüz fiziksel örgü denemesiyle doğrulanmadı.
+
 ## V10 · İlmek ilmek örme
 
 - **Tarifler** ekranında **Tek tek anlatım** seçeneği 42 tarifi süzer. Aramaya `tek tek` veya `ilmek ilmek` yazmak da aynı işi yapar. 6 amigurumi tarifinin dairesel sayacı ayrı çalışır.

@@ -1,3 +1,5 @@
+import {foundation,setSetup,joinRing} from './foundation.js'
+import {checkV,setupEdit} from './setup.js'
 import {correction,countHint,usingThread,setCount} from './thread.js'
 import {landing,roadmap} from './path.js'
 import {counterScreen,quickLesson,mountQuick,endings,updateSpiral} from './coach.js'
@@ -75,7 +77,7 @@ function header(){
  if(page==='counter'||page==='how'){
   const how=page==='how'
   $('#top').innerHTML=btn(how?'counter':'home',how?'‹ Örgüme dön':'‹ Ana sayfa','walkBack')+
-  (how?handSwitch():btn('projects','Tarifler','skipFirst'))
+  (how||state.work[state.current]?.setup!==undefined?handSwitch():btn('projects','Tarifler','skipFirst'))
   return
  }
  if(page==='mini'){
@@ -298,12 +300,50 @@ function act(raw){
   }else {state.first.at=1;if(action==='basics')toast('Önce başlangıç düğümünü birlikte atalım.')}
   save();nav('first');return
  case 'showHow':
-  if(page!=='counter'||i<0||i>17||!Number.isInteger(i))return
+  if(page!=='counter'||i<0||i>18||!Number.isInteger(i)||i===18&&!joinRing(id))return
   howId=i;howStep=0;nav('how');return
  case 'howNext':
   howStep=Math.min(2,howStep+1);nav('how');return
+ case 'setupStart':
+  if(page!=='counter'||!w||w.setup!==undefined||!setSetup(projects[id],id,w,0))return
+  save();nav('counter');return
+ case 'setupNext':case 'setupBack':{
+  if(page!=='counter'||w?.setup===undefined)return
+  const step=w.setup+(action==='setupNext'?1:-1)
+  if(step<0){delete w.setup;save();nav('counter');return}
+  if(!setSetup(projects[id],id,w,step))return
+  window.speechSynthesis?.cancel()
+  save();render()
+  if(action==='setupNext'){
+   $('.startBoard').classList.add('advanced')
+   navigator.vibrate?.(9)
+  }
+  if($('.startArt button')&&document.activeElement===document.body)main.focus({preventScroll:true})
+  else if(!step||$('.startPaper [data-act=setupDone]'))$('.startPaper .btn').focus({preventScroll:true})
+  return
+ }
+ case 'findV':{
+  if(page!=='counter'||w?.setup===undefined)return
+  const a=foundation(projects[id],id)
+  if(!a.hook||w.setup!==a.target+a.offset||!Number.isInteger(i)||i<1||i>Math.min(5,a.target))return
+  for(const b of main.querySelectorAll('.startArt button'))delete b.dataset.hit
+  $('.startArt [data-act="findV:'+i+'"]').dataset.hit=i===a.entry?'yes':'no'
+  $('.startHint').textContent=checkV(a,i)
+  return
+ }
+ case 'setupEdit':
+  if(page!=='counter'||!w?.setup)return
+  open('Başlangıç sayısını düzelt',setupEdit(projects[id],id,w))
+  modal.querySelector('[name=base]').select()
+  return
+ case 'setupDone':{
+  if(page!=='counter'||w?.setup===undefined)return
+  const a=foundation(projects[id],id)
+  if(w.setup!==a.target+a.offset)return
+  delete w.setup;w.ready=true;save();nav('counter');return
+ }
  case 'prepared':case 'prepareAgain':
-  if(page!=='counter'||w.ended||w.row)return
+  if(page!=='counter'||w.ended||w.row||w.setup!==undefined)return
   if(action==='prepareAgain'&&w.stitches){
    confirmAction('Hazırlığa dön','Bu sırada saydığın '+w.stitches+' ilmek sıfırlanacak. Hazırlığa dönmek istiyor musun?','prepConfirmed','Hazırlığa dön');return
   }
@@ -604,7 +644,8 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space'||e.key==='-'||e.key==='+'){
   e.preventDefault();if(!e.repeat){
    const w=state.work[state.current],p=projects[state.current]
-   if(usingThread(p,w))act(e.key==='-'?'undoOne':w.stitches===stitchGoal(p,w)?'plus':'addOne')
+   if(w.setup!==undefined)act(e.key==='-'?'setupBack':'setupNext')
+   else if(usingThread(p,w))act(e.key==='-'?'undoOne':w.stitches===stitchGoal(p,w)?'plus':'addOne')
    else act(e.key==='-'?'minus':'plus')
   }
  }else if(e.key==='Escape'&&focusMode)act('focus')
@@ -648,6 +689,11 @@ modal.addEventListener('submit',e=>{
   state.left=data.has('left')
  }
  if(data.has('goal'))state.goal=Number(data.get('goal'))
+ if(form==='setup'){
+  const i=state.current,w=state.work[i],p=projects[i],value=e.target.elements.base.valueAsNumber
+  if(page!=='counter'||!w?.setup||!Number.isInteger(value)||value<1-p.type||!setSetup(p,i,w,value+p.type))return
+  save();nav('counter');toast('Başlangıç sayısı güncellendi.');return
+ }
  if(form==='correct'){
   if(page!=='counter')return
   const w=state.work[state.current],p=projects[state.current],k=e.target.elements.actual.valueAsNumber

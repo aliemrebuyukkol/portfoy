@@ -1,3 +1,4 @@
+import {validSetup} from './foundation.js'
 import {validMini,lastStage} from './mini-steps.js'
 import {newRow,validRow} from './row.js'
 import {firstState,validFirst} from './first.js'
@@ -99,6 +100,7 @@ export function restore(raw){
       valid(+k,projects.length)&&String(+k)===k&&w&&valid(w.total,10000)&&w.total>0&&
       (!projects[k].mini||validMini(w,projects[k]))&&
       (w.byOne===undefined||!!projects[k].sequence&&typeof w.byOne==='boolean')&&
+      validSetup(projects[k],+k,w)&&
       (w.ready===undefined||!projects[k].mini&&typeof w.ready==='boolean'&&(w.ready||w.row===0&&!w.stitches))&&
       (w.finishAt===undefined||!projects[k].mini&&w.row===w.total&&valid(w.finishAt,endingCount(projects[k])))&&
       (adjustable(+k)||w.total===projects[k].rows)&&

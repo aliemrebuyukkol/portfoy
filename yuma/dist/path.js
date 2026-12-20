@@ -1,3 +1,4 @@
+import {setupLabel} from './foundation.js'
 import {projects,firstProject,types,stitchGoal} from './catalog.js'
 import {endAt} from './row.js'
 import {introStep} from './first.js'
@@ -13,7 +14,7 @@ export function nextTask(s){
   let how=w.row===w.total?'Son dokunuşları yapalım.':(w.row+1)+'. '+p.unit+' · '+(w.total-w.row)+' '+p.unit+' kaldı'
   if(w.stitches&&(p.counts||p.sequence))how=(w.row+1)+'. '+p.unit+' · '+w.stitches+' / '+stitchGoal(p,w)+' ilmek tamam'
   if(p.mini&&w.stage!==ROWS)how=w.stage?miniStep(w,p,s.left).title:'Malzemeni hazırla.'
-  else if(w.ready===false)how='Önce malzemelerini hazırla.'
+  else if(w.ready===false)how=setupLabel(p,id,w)
   return {tag:'Kaldığın yer',title:p.name,how,button:'Örmeye devam et',act:'start:'+id,photo:p.photo}
  }
  const row=[r.tool,1-r.tool].find(i=>r.at[i]>0&&r.at[i]<endAt(i))

@@ -1,0 +1,30 @@
+.stepPaper.startPaper{padding:14px clamp(14px,4vw,30px) 6px}
+.startPaper #spoken{text-align:center}
+.startPaper h1{font-size:clamp(1.73rem,5.5vw,2.38rem);margin:5px auto 10px}
+.startPaper #spoken p{max-width:415px;margin:0 auto;font-size:1.075rem;line-height:1.44;color:var(--ink);text-wrap:pretty}
+.startPaper .threadTop b{font-variant-numeric:tabular-nums}
+.startBoard{margin:14px auto 16px;background:linear-gradient(145deg,#f6f0e5,#fcf7ef);border-radius:22px;overflow:hidden;padding:6px 0 10px}
+.startArt{position:relative;max-width:402px;margin:auto}
+.startArt svg{display:block;width:100%}
+.startArt button{position:absolute;top:38%;bottom:0;transform:translateX(-50%);width:18.25%;display:flex;align-items:flex-end;justify-content:center;border-radius:18px;padding-bottom:1%}
+.startArt button span{display:grid;place-items:center;font-size:clamp(.94rem,4.6vw,1.13rem);font-weight:bold;width:1.72em;aspect-ratio:1;border:1px solid #c9d3bd;color:var(--pine);border-radius:50%;background:#fffef9}
+.startArt button[data-hit=yes] span{background:var(--pine);color:white}
+.startArt button[data-hit=no] span{background:#ffeadb;color:#8e3b1d;border-style:dashed;border-color:#b05429}
+.startHint{min-height:2.95em;display:grid;place-items:center;font-size:.96rem;color:#68452d;padding:2px 10px;line-height:1.35;text-wrap:balance}
+.startPaper>.showMotion{margin:0 auto 16px}
+.startEdit{display:flex;align-items:center;justify-content:space-around;gap:6px;margin:8px 0 0}
+.startEdit button{min-height:46px;font-size:.96rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--pine)}
+.stepPaper>.link.alreadyReady{min-height:48px}
+@media(max-width:365px){
+ .startPaper #spoken p{font-size:1rem}
+ .startHint{font-size:.9rem}
+ .startPaper h1{font-size:1.55rem}
+ .stepPaper.startPaper{padding:8px 12px 4px}
+ .startPaper .stepDo .btn{font-size:1rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .advanced .newLoop{transform-box:fill-box;transform-origin:center top;animation:placeLoop .44s cubic-bezier(.21,.79,.29,1)}
+ .startArt button[data-hit=yes] span{animation:placeLoop .32s ease-out}
+ @keyframes placeLoop{0%{transform:translate(8px,-13px) scale(.76,1.2)}68%{transform:translate(-1px,2px) scale(1.06,.9)}100%{transform:none}}
+}
+.startArt button:active:not(:disabled){transform:translateX(-50%) scale(.97)}

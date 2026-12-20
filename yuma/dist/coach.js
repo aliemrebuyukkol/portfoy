@@ -1,3 +1,6 @@
+import {setupScreen} from './setup.js'
+import {joinRing,foundation} from './foundation.js'
+import {joinSteps,drawJoin} from './join.js'
 import {shortMoves} from './changes.js'
 import {nextStitch} from './sequence.js'
 import {threadCard,switcher,usingThread} from './thread.js'
@@ -104,12 +107,13 @@ function spiral(p,w,left){
 const decrease='İlk ilmeğe batıp bir halka çıkar. Kapatmadan yanındakine batıp bir halka daha çıkar. Tığdaki üç halkayı tek seferde kapat. İki eski ilmek yerine bir yeni ilmek var.'
 export function counterScreen(s,focus,audio,stitchList,notes){
  const i=s.current,p=projects[i],w=s.work[i]
+ if(w.ready===false&&w.setup!==undefined)return setupScreen(s,p,audio)
  const ready=w.ready===false,full=w.row===w.total,done=w.ended,n=w.row+1
  const finish=endings(p),j=w.finishAt??0,last=j===finish.length-1
  const heading=done?'Ellerine sağlık!':ready?'İlk hazırlık':full?'Son dokunuşlar':chapter(p,n)
  const subtitle=done?'Tamamlandı':ready?'Başlangıç':full?(j+1)+' / '+finish.length:n+' / '+w.total
  const how=done?p.name+' tamamlandı.':ready?p.prep:full?finish[j]:p.work(n)
- const main=done?button('discover','Yeni tarif seç'):ready?button('prepared','Hazırım, başlayalım'):full?
+ const main=done?button('discover','Yeni tarif seç'):ready?button('setupStart','Birlikte başla'):full?
   button(last?'finish':'finishNext',last?'Projeyi bitir':'Devam et'):button('plus',icon('check')+({sıra:'Sırayı ördüm',tur:'Turu ördüm',adım:'Yaptım'}[p.unit]),p.counts&&(w.stitches||0)<p.countAt(n)?'btn secondaryStep':'btn')
  const one=usingThread(p,w)
  const current=one&&nextStitch(p,i,w)
@@ -117,13 +121,12 @@ export function counterScreen(s,focus,audio,stitchList,notes){
  const shaping=body&&p.counts&&plan(p.counts,n)
  const check=ready?p.tools:full?'':'Hedefin '+target(p,n)+'.'
  const visual=body&&p.counts?spiral(p,w,s.left):''
- const back=ready||done?'':full&&j>0?link('finishPrev','Önceki adım'):w.row?link('minus','Bir adım geri'):link('prepareAgain','Hazırlığa dön')
+ const back=ready?button('prepared','Hazırım, başlayalım','link alreadyReady'):done?'':full&&j>0?link('finishPrev','Önceki adım'):w.row?link('minus','Bir adım geri'):link('prepareAgain','Hazırlığa dön')
  let help=''
- if(ready)help=watch(p.type?5:0,'İlk düğüm')+watch(id)
- else if(full&&j>0){
+ if(full&&j>0){
   if(how.includes('zincir'))help+=watch(6)
   if(/gizle|yürüt/.test(how))help+=watch(16,'Ucu gizlemeyi izle')
- }else if(!one)help=shaping?.mode==='dec'?watch(14,'Eksiltmeyi izle'):watch(id)
+ }else if(!ready&&!one)help=shaping?.mode==='dec'?watch(14,'Eksiltmeyi izle'):watch(id)
  const actions=body||full?`<details class="toolsFold"><summary>Sayaç ve notlar</summary>
  <div class="row">${shaping?link('correct','İlmek sayısını düzelt'):''}${link('adjust','Sayacı düzelt')}${link('mark',w.mark===w.row?'İşareti kaldır':'İşaret koy')}
  ${w.mark!==null?link('revert','İşarete dön · '+w.mark):''}${link('focus',focus?'Odaktan çık':'Ekranı açık tut')}</div>
@@ -163,7 +166,14 @@ export function quickLesson(s,id,step,audio){
    ${guidedMove({title,how,check,fix},audio,'counter','Örgüme dön')}</section>`
  }
  const stitch=usingThread(p,w)?nextStitch(p,s.current,w):null
- let line=(id===14?decreaseSteps:guides[id])[step]
+ let line=(id===18?joinSteps:id===14?decreaseSteps:guides[id])[step]
+ if(!step&&w.setup>0&&id===6)line=['Halkayı tut','Tığda kalan halkayı koru. Hemen altını parmaklarınla tut.','Tığın gövdesinde tek halka var.','Yeni bir düğüm atma. Son halkayla devam et.']
+ if(!step&&w.setup>1&&id===1)line=['Uçtaki ilmeğe gir','İpi arkada tut. {A} şişi en son eklediğin ilmeğin ön bacağının altından arkaya geçir.',...line.slice(2)]
+ if(step===2&&w.setup>1&&id===1)line=[...line.slice(0,2),'{B} şişte bir ilmek daha var. En uçtakinden tekrarla.',line[3]]
+ if(!w.row&&joinRing(s.current)){
+  if(!step&&(id===7||id===8))line=['Halkanın ortasına bat',(id===8?'Tığa bir kez ip dola. ':'')+'Tığı çemberin ortasındaki boşluğa sok.'+(id===8?' İpi yakalayıp boşluktan geri çek.':''),id===8?'Tığda üç halka var.':'Tığın ucu çemberin içinde.','Tek bir zincire batma. Bütün turu ortadaki büyük boşluğa ör.']
+  if(step===2&&id===7)line=[line[0],'İpi tekrar yakala. İki halkadan birlikte çek. Sıradaki sık iğne için yine ortaya bat.',...line.slice(2)]
+ }
  if(id===7&&w&&w.row<w.total){
   if(!step&&w.row>0)line=['V’nin altına gir','Sıradaki ilmeğin üstündeki V’yi bul. Tığı V’nin iki telinin altından geçir.','İki tel de tığın üzerinde. Daha ip çekmedin.','İlmek atlama. Bir önceki sırada ördüğün ilk ilmeği bul.']
   if(!step&&p.counts&&!w.row)line=['Ortayı bul','Tığdaki halkayı sayma. Tığdan ikinci zincire gir. Bu turun tamamını aynı boşluğa öreceksin.','Tığın ucu ikinci zincirin içinden geçti.','İlk sık iğneyi işaretle. Tur tamamlanana kadar zincirdeki aynı deliği kullan.']
@@ -182,13 +192,14 @@ export function quickLesson(s,id,step,audio){
   if(id===13&&stitch.code==='A'&&step===0)line=['İlk sık iğneyi bul','İlk sık iğneyi zaten ördün. Son battığın boşluğu parmağınla işaretle.','İlk sık iğnenin tabanını görüyorsun.','Henüz sıradaki boşluğa geçme.']
  }
  const [title,how,check,fix]=line.map(t=>handed(t,s.left))
- return `<section class="walk"><div class="walkTop"><b>${id===14?'Sık iğne eksiltme':lessons[id].name}</b><span>${step+1} / 3</span></div>
+ return `<section class="walk"><div class="walkTop"><b>${id===18?'İlmek kaydırma':id===14?'Sık iğne eksiltme':lessons[id].name}</b><span>${step+1} / 3</span></div>
  <div class="walkProgress">${[0,1,2].map(k=>'<i class="'+(k<=step?'past':'')+'"></i>').join('')}</div>
  ${guidedMove({title,how,check,fix},audio,step===2?'counter':'howNext',step===2?'Örgüme dön':'Sonraki hareket')}
  </section>`
 }
 export function mountQuick(root,s,id,step,resume){
  if(shortMoves[id])return mountFirst(root,s,resume,(canvas,t)=>shortMoves[id].draw(canvas,t,s.left,projects[s.current].type,s.work[s.current].row+1))
+ if(id===18)return mountFirst(root,s,resume,(canvas,t)=>drawJoin(canvas,step,t,s.left,foundation(projects[s.current],s.current).target))
  if(id===14)return mountFirst(root,s,resume,(canvas,t)=>drawDecrease(canvas,step,t,s.left))
  const draw=hasHands(id)?drawHands:drawFrame
  return mountFirst(root,s,resume,(canvas,t)=>draw(canvas,id,step,t,s.left,false,false,id===7&&s.work[s.current]?.row===0?0:undefined))
