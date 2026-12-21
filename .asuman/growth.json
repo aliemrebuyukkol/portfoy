@@ -1,0 +1,49 @@
+{
+  "tool": "growth_audit",
+  "summary": {
+    "isReady": true,
+    "stores": [
+      "ios"
+    ],
+    "hasReviewPrompt": true,
+    "trackingSdks": [],
+    "consentSdks": [],
+    "hasConsentSdk": false,
+    "hasAgeSignals": false,
+    "growthPlan": {
+      "path": "/Users/buyukkol/projects/Yuma/yuma/.asuman/growth-plan.json",
+      "state": "ok",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "errors": 0,
+    "warnings": 0
+  },
+  "evidence": {
+    "reviewPromptHits": [
+      "ios/Yuma/Workshop.swift"
+    ],
+    "ageSignalHits": [],
+    "trackingSdks": {},
+    "consentSdks": {},
+    "consentCalls": []
+  },
+  "issues": [
+    {
+      "store": "both",
+      "severity": "info",
+      "code": "US_AGE_SIGNAL_INFO",
+      "path": "/Users/buyukkol/projects/Yuma/yuma",
+      "message": "No age-signal API usage found (Declared Age Range on iOS, Play Age Signals on Android).",
+      "fix": "Check live whether US state app-store age laws apply to this app; this is the user's legal decision."
+    }
+  ],
+  "manualChecks": [
+    "First impression: the first 3 screenshots, the icon and the subtitle / short description carry the hook on their own, in en-US and in en-GB, as they appear in search results",
+    "Review prompt fires after a completed success moment, never on first launch or mid-task",
+    "Experiments, custom pages and featuring nominations are opened only after the listing is live and has traffic; record the console evidence in the ledger",
+    "Consent dialog appears before any ad or attribution call for users in the EEA, the UK and Switzerland"
+  ],
+  "nextCommands": []
+}

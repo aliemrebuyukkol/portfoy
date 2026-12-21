@@ -1,0 +1,143 @@
+{
+  "identifier": "BB4D8A18",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "991AC2A2",
+      "localizations": [
+        {
+          "description": "Local fixture for an existing lifetime purchase.",
+          "displayName": "Legacy Plus · Restore test",
+          "locale": "en_US"
+        },
+        {
+          "description": "Eski süresiz satın alımları sınamak için yerel ürün.",
+          "displayName": "Eski Plus · Geri yükleme testi",
+          "locale": "tr_TR"
+        }
+      ],
+      "productID": "com.buyukkol.yuma.plus.lifetime",
+      "referenceName": "Legacy lifetime — restore fixture only",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6849840799",
+    "_developerTeamID": "HZYW292BTJ",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "97E48D2D",
+      "localizations": [],
+      "name": "Yuma Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "24.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "0851DAD0",
+          "introductoryOffer": {
+            "displayPrice": "0.99",
+            "internalID": "298AA5AE",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1M"
+          },
+          "localizations": [
+            {
+              "description": "Track up to 24 projects and plan two-color stripes.",
+              "displayName": "Yuma Plus Annual",
+              "locale": "en_US"
+            },
+            {
+              "description": "24 projeyi takip et, iki renkli şeritler tasarla.",
+              "displayName": "Yuma Plus Yıllık",
+              "locale": "tr_TR"
+            }
+          ],
+          "productID": "com.buyukkol.yuma.plus.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Yuma Plus Annual",
+          "subscriptionGroupID": "97E48D2D",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "7345284E",
+          "introductoryOffer": {
+            "displayPrice": "0.99",
+            "internalID": "001B92DD",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1M"
+          },
+          "localizations": [
+            {
+              "description": "Track up to 24 projects and plan two-color stripes.",
+              "displayName": "Yuma Plus Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "24 projeyi takip et, iki renkli şeritler tasarla.",
+              "displayName": "Yuma Plus Aylık",
+              "locale": "tr_TR"
+            }
+          ],
+          "productID": "com.buyukkol.yuma.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Yuma Plus Monthly",
+          "subscriptionGroupID": "97E48D2D",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "F81A56E8",
+          "introductoryOffer": {
+            "displayPrice": "0.99",
+            "internalID": "695B2973",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1M"
+          },
+          "localizations": [
+            {
+              "description": "Track up to 24 projects and plan two-color stripes.",
+              "displayName": "Yuma Plus Weekly",
+              "locale": "en_US"
+            },
+            {
+              "description": "24 projeyi takip et, iki renkli şeritler tasarla.",
+              "displayName": "Yuma Plus Haftalık",
+              "locale": "tr_TR"
+            }
+          ],
+          "productID": "com.buyukkol.yuma.plus.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Yuma Plus Weekly",
+          "subscriptionGroupID": "97E48D2D",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

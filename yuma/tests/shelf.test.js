@@ -7,17 +7,17 @@ import {results,choices,groups,levels,target,lessonFor,browseRow,controls,previe
 
 const search=(q='',options={},state=initial(false),section='all')=>results(state,section,q,{...choices(),...options})
 
-test('78 farklı ürün, 32 farklı desen ve 12 kategori',()=>{
- assert.equal(projects.length,78)
- assert.equal(new Set(projects.map(p=>p.name)).size,78)
- assert.equal(new Set(projects.map(p=>p.photo)).size,78)
- assert.equal(new Set(patterns.map(p=>p.rows.join('/'))).size,32)
+test('150 farklı ürün, 104 farklı desen ve 18 kategori',()=>{
+ assert.equal(projects.length,150)
+ assert.equal(new Set(projects.map(p=>p.name)).size,150)
+ assert.equal(new Set(projects.map(p=>p.photo)).size,150)
+ assert.equal(new Set(patterns.map(p=>p.rows.join('/'))).size,104)
  for(const type of [0,1]){
-  assert.equal(projects.filter(p=>p.type===type).length,39)
-  assert.equal(patterns.filter(p=>p.type===type).length,16)
+  assert.equal(projects.filter(p=>p.type===type).length,75)
+  assert.equal(patterns.filter(p=>p.type===type).length,52)
  }
- assert.equal(groups.length,12)
- assert.equal(new Set(search()).size,78)
+ assert.equal(groups.length,18)
+ assert.equal(new Set(search()).size,150)
  for(const p of projects){
   assert.ok(levels.includes(p.level)&&p.group&&p.design&&p.minutes>0,p.name)
   assert.ok(['sıra','tur','adım'].includes(p.unit))
@@ -32,7 +32,7 @@ test('Tarif araması Türkçe harfleri, kategori ile ürün adını ayırır',()
  assert.deepEqual(search('ŞİŞ BERE'),[14])
  assert.deepEqual(search(' sis   Bere  '),[14])
  assert.deepEqual(search('tığ çanta'),search('tig canta'))
- assert.equal(search('tig canta').length,3)
+ assert.equal(search('tig canta').length,4)
  assert.deepEqual(search('haraso'),search('haroşa'))
  assert.ok(search('pirinc').includes(12))
  assert.deepEqual(search('pr0je-999'),[])
@@ -96,7 +96,7 @@ test('Eski profilin sekiz desenindeki puanlar, favoriler ve kısmi ilerleme koru
  attempt(old,7,patterns[7].order[0])
  const s=restore(JSON.stringify(old))
  assert.deepEqual(s.drills.slice(0,8),old.drills)
- assert.deepEqual(s.drills.slice(8),Array(24).fill(0))
+ assert.deepEqual(s.drills.slice(8),Array(patterns.length-8).fill(0))
  assert.deepEqual(s.work,old.work)
  assert.deepEqual(s.saved,old.saved)
  assert.equal(coins(s),coins(old))
@@ -112,7 +112,7 @@ test('Sekiz ilmekli örnekte dönüş, tarife geri dönme ve iki el',()=>{
  s.left=true
  assert.match(rehearsal(s,id,''),/2. sıra · 1. ilmek · Sağdan sola/)
 })
-test('54 yeni projede son adımı yedekleme ve tek ödül',()=>{
+test('Eklenen projelerde son adımı yedekleme ve tek ödül',()=>{
  const s=initial(false)
  for(let i=12;i<projects.length;i++){
   const w=s.work[i]=blank(i)
@@ -128,9 +128,9 @@ test('54 yeni projede son adımı yedekleme ve tek ödül',()=>{
  }
 })
 
-test('Tek tek filtresi ve arama aynı 54 anlatımı gösterir',()=>{
+test('Tek tek filtresi ve arama aynı 126 anlatımı gösterir',()=>{
  const all=search('',{guided:true})
- assert.equal(all.length,54)
+ assert.equal(all.length,126)
  assert.deepEqual(search('tek   tek'),all)
  assert.deepEqual(search('İLMEK İLMEK'),all)
  assert.deepEqual(search('tek tek ör tığ'),all.filter(i=>projects[i].type))

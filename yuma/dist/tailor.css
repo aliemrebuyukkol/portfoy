@@ -1,0 +1,62 @@
+.bookCard{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:#f3eddf;padding:15px;border-radius:22px;margin:16px 0;overflow-wrap:anywhere}
+.bookCard img{width:76px;height:86px;border-radius:15px}
+.bookCard span{flex:1;min-width:0}
+.bookCard b{display:block;font:1.4rem/1.2 Fraunces,serif;letter-spacing:-.035em;margin:4px 0}
+.bookCard small,.tailor small{display:block;color:#4f6153}
+.tailor select{display:block;width:100%;font:inherit;color:inherit;border:1px solid #cbd1c6;border-radius:14px;background:#fff;padding:12px;margin:8px 0}
+.tailor .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.tailor input{min-width:0}
+.tailor p{font-size:.93rem}
+.tailor output,.swatchInfo{display:flow-root;margin:16px 0;background:#f3eddf;padding:16px;border-radius:18px;overflow-wrap:anywhere}
+.swatch{float:right;margin:3px 0 8px 10px;width:68px;height:82px;border-radius:9px;transform:rotate(5deg);background:repeating-linear-gradient(120deg,#fff2 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,var(--a) 0 var(--h),var(--b) var(--h) calc(2 * var(--h)));box-shadow:inset 0 0 0 3px #30201015,0 4px 6px #30201020}
+.tailor .countLine{font:2rem Fraunces,serif;font-variant-numeric:tabular-nums}
+.tailor .rowStep{min-height:65px;font-size:1.12rem}
+.bookList{display:grid;gap:10px;margin-bottom:18px}
+.bookList button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere}
+.bookList small{display:block}
+.plusHero{display:block;width:100%;height:clamp(110px,23vh,200px);border-radius:18px}
+#tailorError{color:#993924}
+.tailor .chips{gap:6px;margin-bottom:14px}
+.tailor .chips button{font-size:.87rem;padding:9px 13px}
+#tailorError:not(:empty){margin:12px 0}
+#tailorError:has(.plusHero){color:var(--ink)}
+#purchaseBox .link{display:flex;margin:6px auto}
+.loom{max-width:580px;margin:auto;padding:8px 0 40px;overflow-wrap:anywhere}
+.loom h1{margin:8px 0 20px;font-size:clamp(2rem,7vw,2.7rem)}
+.loom>.row small{letter-spacing:.09em;font-size:.77rem;font-weight:700}
+.loomPanel{padding:clamp(18px,5vw,28px);background:#f0eadd;border:1px solid #e6dcc8;border-radius:28px;position:relative;overflow:hidden}
+.loomPanel.finished{background:#e5eddf}
+.loomPanel>.row:first-child{min-height:44px;font-weight:700;color:#6f4937}
+.loomPanel .round{background:#fffaf3}
+.loomNumber{font:4.5rem/1.1 Fraunces,Georgia,serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.loomNumber span{font-size:1.9rem;letter-spacing:-.04em}
+.loomNumber svg{margin-right:10px}
+.loomPanel p{font-size:1.17rem;color:var(--ink);line-height:1.45;font-weight:700;margin:12px 0 18px}
+.loomPanel progress{display:block;width:100%;margin:7px 0 0;height:8px;accent-color:var(--pine)}
+.loomPanel small,.following{color:#505b50}
+.following{border-top:1px solid #d9cebc;padding:12px 0 18px;font-size:.95rem}
+.cueNow{margin-top:12px;display:flex;align-items:center;gap:9px;color:#77381e;background:#f8d9bf;border-radius:14px;padding:12px 14px;font-weight:700}
+.loomActions{display:grid;grid-template-columns:64px 1fr;gap:10px;margin-top:14px}
+.loomActions button{min-height:64px}
+.loomActions .btn{font-size:1.05rem}
+.loomNotes{margin-top:12px}
+.loomNotes details{margin-top:18px}
+.loomNotes summary{font-weight:700;cursor:pointer}
+.loomNotes textarea{resize:vertical}
+.cueItem{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;min-height:50px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cueItem b{color:#874727}
+.focus .loomNotes{display:none}
+.focus .loom{padding-top:max(20px,env(safe-area-inset-top))}
+.focus .loomActions button{min-height:92px}
+.focus .loomPanel p{font-size:1.45rem}
+#repeatPreview:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .cueNow{animation:showCue .26s var(--ease)}
+ @keyframes showCue{from{transform:translateY(5px) scale(.98)}}
+}
+@media(max-width:360px){
+ .loomPanel{padding:15px}.loomActions{grid-template-columns:54px 1fr}
+ .loomActions .btn{padding:12px}.loomNumber{font-size:3.65rem}
+}
+.pdfBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.pdfBar .soft{background:#eee4d5;color:#67422e}

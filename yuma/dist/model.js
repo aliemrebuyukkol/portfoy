@@ -1,3 +1,5 @@
+import {validSupplies} from './supplies.js'
+import {validNotebook} from './tailor.js'
 import {validPlan} from './plan.js'
 import {validSetup} from './foundation.js'
 import {validMini,lastStage} from './mini-steps.js'
@@ -80,15 +82,15 @@ export function restore(raw){
   if(s?.constructor===Object&&s.drills===undefined&&s.mastered===undefined){
     s.drills=patterns.map(()=>0);s.mastered=[]
   }
-  // V7 only knew the first eight samples. Validate old IDs before extending.
-  if(Array.isArray(s?.drills)&&s.drills.length===8&&ids(s.mastered,8)){
-    s.drills.push(...Array(patterns.length-8).fill(0))
+  // Previous releases had eight or thirty-two samples. Validate old IDs before extending.
+  if(Array.isArray(s?.drills)&&[8,32].includes(s.drills.length)&&ids(s.mastered,s.drills.length)){
+    s.drills.push(...Array(patterns.length-s.drills.length).fill(0))
   }
   if(s?.constructor===Object&&s.grips===undefined)s.grips=[]
   if(s?.constructor===Object&&s.first===undefined)s.first=firstState()
   if(s?.constructor===Object&&s.row===undefined)s.row=newRow()
   if(s?.constructor===Object&&s.making===undefined)s.making=false
-  const ok=s && validPlan(s)&&validRow(s.row)&&validFirst(s.first)&&!(s.row.active&&s.first.active)&& typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
+  const ok=s && (s.notebook===undefined||validNotebook(s.notebook))&&validSupplies(s)&&validPlan(s)&&validRow(s.row)&&validFirst(s.first)&&!(s.row.active&&s.first.active)&& typeof s.name==='string'&&s.name.length<=24 && typeof s.left==='boolean' &&
     typeof s.demo==='boolean'&&valid(s.track,2)&&valid(s.goal,8)&&s.goal>0&&
     typeof s.making==='boolean'&&(!s.making||(!s.row.active&&!s.first.active&&projects[s.current]?.mini&&s.work?.[s.current]))&&
     valid(s.current,projects.length)&&Array.isArray(s.days)&&s.days.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))&&

@@ -1,3 +1,6 @@
+import {explore,totals} from './explore.js'
+import {recommended} from './rehearsal.js'
+import {week} from './model.js'
 import {choicesFor,planTask} from './plan.js'
 import {setupLabel} from './foundation.js'
 import {projects,firstProject,types,stitchGoal} from './catalog.js'
@@ -16,7 +19,7 @@ export function nextTask(s){
   if(w.stitches&&(p.counts||p.sequence))how=(w.row+1)+'. '+p.unit+' · '+w.stitches+' / '+stitchGoal(p,w)+' ilmek tamam'
   if(p.mini&&w.stage!==ROWS)how=w.stage?miniStep(w,p,s.left).title:'Malzemeni hazırla.'
   else if(w.ready===false)how=setupLabel(p,id,w)
-  return {tag:'Kaldığın yer',title:p.name,how,button:'Örmeye devam et',act:'start:'+id,photo:p.photo}
+  return {tag:'Kaldığın yer',work:w,title:p.name,how,button:'Örmeye devam et',act:'start:'+id,photo:p.photo}
  }
  if(s.plan&&s.plan.level===2&&s.plan.tool!==3)return planTask(s)
  const row=[r.tool,1-r.tool].find(i=>r.at[i]>0&&r.at[i]<endAt(i))
@@ -39,19 +42,36 @@ export function nextTask(s){
  }
  return {tag:'İlk dersin · 2 dk',title:'İlk düğümünü<br>birlikte atalım.',how:'Bir parça ip yeter. İstersen önce sadece izle.',button:'Sıfırdan başla',act:'begin'}
 }
+const esc=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const arrow='<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 11h16m-6-6 6 6-6 6"/></svg>'
-export function landing(s,card){
+function affirm(s,plus){
+ const name=s.name?.trim()
+ const n=week().filter(date=>s.days.includes(date)).length
+ const heading=name?'Merhaba, '+esc(name):n>=s.goal?'Hedefin tamam!':'Bugün ne örelim?'
+ return `<section class="affirmBar" aria-label="Atölye selamlaması">
+ <div class="affirmCopy"><span class="affirmKicker">${icon('calendar',15)} Bu hafta · ${n} / ${s.goal} gün<span class="goalMarks" aria-hidden="true">${Array.from({length:s.goal},(_,i)=>i<n?'<i class="filled"></i>':'<i></i>').join('')}</span></span><strong>${heading}</strong></div>
+ ${plus?'<span class="plusRibbon">Yuma Plus</span>':'<button type="button" class="soft affirmCta" data-act="premium">'+icon('star',15)+' Plus</button>'}
+ </section>`
+}
+function shortcuts(s){
+ return `<div class="quickBar" role="navigation" aria-label="Hızlı erişim">
+ ${[['book','book','Defterim'],['inventory','yarn','İpliklerim'],['drill:'+recommended(s),'play','Prova'],['goal','calendar','Hedefim']].map(([key,sym,label])=>`<button class="quickPill" data-act="${key}">${icon(sym,21)} ${label}</button>`).join('')}
+ </div>`
+}
+export function landing(s,card,plus=false,personal=''){
  const task=nextTask(s)
  const saved=s.plan
  const catalog=saved?choicesFor(saved):[68,74,75,71,10,11,61,64,60,63,62,65]
  const picks=catalog.filter(i=>!s.work[i]&&i!==saved?.project).slice(0,4)
  const intro=task.act==='begin'
- return `<section class="todayHero ${task.photo?'isProject':''}">
+ return `${affirm(s,plus)}${totals(true)}${personal}<section class="todayHero ${task.photo?'isProject':''}">
  <img class="todayPhoto" src="assets/${task.photo||'welcome'}.webp" fetchpriority="high" alt="">
  <div class="todayCopy">
  <span class="eyebrow">${icon(intro?'play':'yarn',16,intro)} ${task.tag}</span>
  <h1>${task.title}</h1><p>${task.how}</p>
- <button class="btn mainAction" data-act="${task.act}">${task.button} ${arrow}</button></div></section>
+ ${task.work?`<progress class="todayGauge" aria-label="Örülen sıra" value="${task.work.row}" max="${task.work.total}"></progress>`:''}
+ <button class="btn mainAction"  data-act="${task.act}">${task.button} ${arrow}</button></div></section>
+ ${shortcuts(s)}${explore()}
  <button class="planStrip" data-act="${saved?'plan':'newPlan'}">${icon('calendar',22)}<span>${saved?'Öğrenme planım':'Öğrenme planı oluştur'}<small>${saved?projects[saved.project].name+' · Haftada '+s.goal+' gün':'Seviyene ve zamanına uygun bir yol seç.'}</small></span>${arrow}</button>
  ${picks.length?`<div class="pickTitle"><h2>${intro?'İlk projeni seç':'Senin için seçtik'}</h2>
  <button data-act="discover">Tüm tarifler ${arrow}</button></div><div class="gallery picks">${picks.map(card).join('')}</div>`:''}

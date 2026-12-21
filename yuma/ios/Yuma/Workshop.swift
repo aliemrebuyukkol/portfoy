@@ -1,8 +1,14 @@
 import UIKit
 import WebKit
+import StoreKit
 
 /// Only the bundled entry point can send events to the app.
 final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
+    private let photos = JournalPhotos()
+    private var photoIDs: Set<UUID> = []
+    private var patternIDs: Set<UUID> = []
+    private let patterns = PatternPicker()
+    private let store = PlusStore()
     private let storeKey = "yuma.v1"
     private let entry = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
     private let guides: Set<String> = ["www.purlsoho.com", "thewoobles.com", "nimble-needles.com"]
@@ -12,6 +18,28 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        photos.host = self
+        photos.result = { [weak self] kind, id, image in
+            self?.web?.callAsyncJavaScript("window.yumaPhoto(kind, id, image)",
+                arguments: ["kind": kind, "id": id, "image": image],
+                in: nil, in: .page, completionHandler: nil)
+        }
+        if let raw = UserDefaults.standard.string(forKey: storeKey) {
+            let stored = try? JSONSerialization.jsonObject(with: Data(raw.utf8))
+            photoIDs = JournalFiles.ids(stored)
+            patternIDs = PatternFiles.ids(stored)
+        }
+        patterns.host = self
+        patterns.update = { [weak self] index, id, page, row in
+            self?.web?.callAsyncJavaScript("window.yumaPattern(index, id, page, row)",
+                arguments: ["index": index, "id": id.uuidString, "page": page, "row": row],
+                in: nil, in: .page, completionHandler: nil)
+        }
+        store.notify = { [weak self] owned, offers, message in
+            self?.web?.callAsyncJavaScript("window.yumaStore(owned, offers, message)",
+                arguments: ["owned": owned, "offers": offers, "message": message],
+                in: nil, in: .page, completionHandler: nil)
+        }
         view.backgroundColor = UIColor(red: 252/255, green: 250/255, blue: 246/255, alpha: 1)
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(syncIdleTimer), name: UIApplication.didBecomeActiveNotification, object: nil)
@@ -20,7 +48,9 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     @objc private func syncIdleTimer(_ note: Notification) {
-        UIApplication.shared.isIdleTimerDisabled = focusing && note.name == UIApplication.didBecomeActiveNotification
+        let active = note.name == UIApplication.didBecomeActiveNotification
+        UIApplication.shared.isIdleTimerDisabled = focusing && active
+        if active { Task { await store.refresh() } }
     }
 
     func stop() {
@@ -38,8 +68,16 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
         view.subviews.forEach { $0.removeFromSuperview() }
         guard let entry else { showRecovery(); return }
         let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = [.audio]
         let content = config.userContentController
         content.add(self, name: "yuma")
+        // Inject preferred app localization so the offline workshop renders in the user's language.
+        let preferredLang = Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first ?? "tr"
+        if let langData = try? JSONEncoder().encode(preferredLang) {
+            let langScript = "window.__yumaLang = " + String(decoding: langData, as: UTF8.self) + ";"
+            content.addUserScript(WKUserScript(source: langScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         // JSON encoding keeps notes and names out of executable syntax.
         if let raw = UserDefaults.standard.string(forKey: storeKey),
            let data = try? JSONEncoder().encode(raw) {
@@ -77,6 +115,7 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        Task { await store.refresh() }
         webView.evaluateJavaScript("!!document.querySelector('#top > *')") { [weak self, weak webView] result, _ in
             guard let self, let webView, self.web === webView else { return }
             if result as? Bool != true { self.showRecovery() }
@@ -101,7 +140,7 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
         stop()
         let retry = UIButton(type: .system)
         retry.configuration = .tinted()
-        retry.configuration?.title = "Atölye açılamadı. Tekrar dene"
+        retry.configuration?.title = NSLocalizedString("recovery.retry", comment: "")
         retry.configuration?.buttonSize = .large
         retry.titleLabel?.numberOfLines = 0
         retry.tintColor = UIColor(red: 16/255, green: 63/255, blue: 53/255, alpha: 1)
@@ -124,17 +163,54 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
               isEntry(message.frameInfo.request.url), let request = message.body as? [String: Any],
               let event = request["event"] as? String else { return }
         switch event {
+        case "pickMemory":
+            photos.pick()
+        case "readMemory":
+            guard let key = request["id"] as? String, let id = UUID(uuidString: key), photoIDs.contains(id) else { return }
+            photos.read(id, large: request["large"] as? Bool == true)
+        case "pattern":
+            guard let input = PatternRequest(request) else { return }
+            patterns.start(input, pick: request["pick"] as? Bool == true)
+        case "products", "purchase", "syncPlus":
+            let plan = request["plan"] as? String
+            let price = request["price"] as? String
+            let intro = request["intro"] as? String
+            Task { await store.handle(event, plan: plan, price: price, intro: intro) }
+        case "legal":
+            let destination: String
+            switch request["page"] as? String {
+            case "terms": destination = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+            case "privacy": destination = "https://buyukkol.com/yuma/privacy/"
+            case "support": destination = "https://buyukkol.com/yuma/support/"
+            case "manage": destination = "https://apps.apple.com/account/subscriptions"
+            default: return
+            }
+            if let url = URL(string: destination) { UIApplication.shared.open(url) }
+        case "requestReview":
+            if let scene = view.window?.windowScene {
+                AppStore.requestReview(in: scene)
+            }
         case "focus":
             focusing = request["on"] as? Bool == true
             UIApplication.shared.isIdleTimerDisabled = focusing && UIApplication.shared.applicationState == .active
         case "row":
             UISelectionFeedbackGenerator().selectionChanged()
         case "save", "backup":
-            guard let text = request["body"] as? String, text.utf8.count <= 500_000,
+            guard let text = request["body"] as? String, text.utf8.count <= 2_000_000,
                   let json = try? JSONSerialization.jsonObject(with: Data(text.utf8)),
                   json is [String: Any] else { reportFailure(); return }
             if event == "save" {
                 UserDefaults.standard.set(text, forKey: storeKey)
+                let newPhotos = JournalFiles.ids(json)
+                for id in photoIDs.subtracting(newPhotos) {
+                    try? FileManager.default.removeItem(at: JournalFiles.url(id))
+                }
+                photoIDs = newPhotos
+                let newPatterns = PatternFiles.ids(json)
+                for id in patternIDs.subtracting(newPatterns) {
+                    try? FileManager.default.removeItem(at: PatternFiles.url(id))
+                }
+                patternIDs = newPatterns
             } else {
                 share(Data(text.utf8), as: "Yuma-Yedek.json")
             }
@@ -171,8 +247,12 @@ final class Workshop: UIViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     private func reportFailure() {
-        let alert = UIAlertController(title: "İşlem tamamlanamadı", message: "Cihazda yeterli alan olduğunu kontrol edip tekrar dene.", preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Tamam", style: .default))
+        let alert = UIAlertController(
+            title: NSLocalizedString("error.title", comment: ""),
+            message: NSLocalizedString("error.storage", comment: ""),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: NSLocalizedString("common.ok", comment: ""), style: .default))
         present(alert, animated: true)
     }
 }

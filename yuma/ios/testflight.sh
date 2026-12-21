@@ -31,6 +31,7 @@ cat > "$dir/ExportOptions.plist" <<PLIST
 PLIST
 plutil -lint "$dir/ExportOptions.plist"
 xcodebuild -project Yuma.xcodeproj -scheme Yuma -configuration Release \
+  -derivedDataPath "$dir/DerivedData" \
   -destination 'generic/platform=iOS' -archivePath "$dir/Yuma.xcarchive" \
   -allowProvisioningUpdates DEVELOPMENT_TEAM="$team" PRODUCT_BUNDLE_IDENTIFIER="$bundle" \
   CURRENT_PROJECT_VERSION="$build" archive

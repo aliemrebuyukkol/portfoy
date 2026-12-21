@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "targetStorefronts": ["US", "GB", "DE", "AT", "CH", "FR", "ES", "IT", "NL", "SE", "PL", "TR", "JP", "KR"],
+  "experiments": [
+    {
+      "store": "ios",
+      "hypothesis": "Leading the first three US/UK screenshots with animated 3D stitch coaching and left-handed mode increases product page conversion over pattern-library-first framing.",
+      "variants": [
+        "Control: Pattern library + row counter lead",
+        "Treatment A: Animated 3D stitch coach + left-handed mirror lead",
+        "Treatment B: PDF pattern reader with row ruler + 150 patterns lead"
+      ],
+      "metric": "App Store Product Page Conversion Rate (Downloads / Product Page Views)",
+      "storefronts": ["US", "GB"],
+      "startAfter": "2027-01-20"
+    },
+    {
+      "store": "ios",
+      "hypothesis": "Short scannable German and Dutch benefit headlines without truncation improve tap-through from search impressions in DACH and Benelux.",
+      "variants": [
+        "Control: Descriptive two-line headlines",
+        "Treatment A: Concise 4-word benefit headlines with larger UI device frames"
+      ],
+      "metric": "App Store Search Conversion Rate",
+      "storefronts": ["DE", "AT", "CH", "NL"],
+      "startAfter": "2027-02-10"
+    }
+  ],
+  "customPages": [
+    {
+      "store": "ios",
+      "name": "Crochet & Amigurumi Beginners",
+      "intent": "Users searching for crochet hook tutorials, amigurumi counters, and beginner stitch animations.",
+      "keywords": ["crochet", "amigurumi", "hook", "chain", "beginner", "stitch"],
+      "storefronts": ["US", "GB", "DE", "FR"]
+    },
+    {
+      "store": "ios",
+      "name": "PDF Knitting Pattern & Row Counter",
+      "intent": "Experienced knitters searching for a private offline PDF pattern reader, row ruler, and yarn stash cost tracker.",
+      "keywords": ["knitting", "row counter", "pdf pattern", "yarn stash", "gauge", "notebook"],
+      "storefronts": ["US", "GB", "DE", "NL", "SE"]
+    }
+  ],
+  "featuring": [
+    {
+      "store": "ios",
+      "moment": "New Year Mindful Craft & Hobby Goals (Learn a Tactile Skill Offline)",
+      "storefronts": ["US", "GB", "DE", "FR", "ES", "IT", "NL"],
+      "submitBy": "2027-01-05"
+    },
+    {
+      "store": "ios",
+      "moment": "Cozy Autumn Knitting Season & Handmade Holiday Gifts Workshop",
+      "storefronts": ["US", "GB", "DE", "SE", "PL"],
+      "submitBy": "2027-09-15"
+    }
+  ],
+  "reviewReplies": {
+    "owner": "Ali Emre Büyükkol (aliemrebuyukkol@gmail.com)",
+    "cadence": "Weekly review sweep; respond within 48 hours to all 1-3 star reviews and bug reports",
+    "languages": ["tr", "en", "de", "fr", "es", "it", "nl", "ja", "ko", "zh-Hans", "ar", "pl", "sv", "ru"]
+  }
+}

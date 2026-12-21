@@ -1,3 +1,4 @@
+import {chartGuide} from './studio-collection.js'
 import {setupScreen} from './setup.js'
 import {joinRing,foundation} from './foundation.js'
 import {joinSteps,drawJoin} from './join.js'
@@ -128,13 +129,15 @@ export function counterScreen(s,focus,audio,stitchList,notes){
   if(/gizle|yürüt/.test(how))help+=watch(16,'Ucu gizlemeyi izle')
  }else if(!ready&&!one)help=shaping?.mode==='dec'?watch(14,'Eksiltmeyi izle'):watch(id)
  const actions=body||full?`<details class="toolsFold"><summary>Sayaç ve notlar</summary>
- <div class="row">${shaping?link('correct','İlmek sayısını düzelt'):''}${link('adjust','Sayacı düzelt')}${link('mark',w.mark===w.row?'İşareti kaldır':'İşaret koy')}
- ${w.mark!==null?link('revert','İşarete dön · '+w.mark):''}${link('focus',focus?'Odaktan çık':'Ekranı açık tut')}</div>
+ <div class="row">${shaping?link('correct','İlmek sayısını düzelt'):''}${link('adjust','Sayacı düzelt')}${body?'':link('mark',w.mark===w.row?'İşareti kaldır':'İşaret koy')}
+ ${w.mark!==null?link('revert','İşarete dön · '+w.mark):''}${body?'':link('focus',focus?'Odaktan çık':'Ekranı açık tut')}</div>
  ${notes}</details>`:''
  return `<div class="guidePage ${focus?'quiet':''}">
  <div class="guideHead"><img src="assets/${p.photo}.webp" alt=""><strong>${p.name}</strong><b>${subtitle}</b></div>
  <progress aria-label="Tamamlanan ${p.unit}" max="${w.total}" value="${w.row}"></progress>
+ ${body?`<div class="workStatus"><span>%${Math.floor(100*w.row/w.total)} tamam</span>${link('mark',w.mark===w.row?'İşareti kaldır':w.mark===null?'İşaret koy':'İşareti taşı · '+w.mark)}${link('focus',focus?'Odaktan çık':'Ekranı açık tut')}</div>`:''}
  ${body&&p.sequence?switcher(one):''}
+ ${body?chartGuide(p,n,s.left):''}
  ${one?threadCard(s,audio):`<section class="stepPaper">
  ${ready||done?`<img class="guideCover" src="assets/${p.photo}.webp" alt="${p.name} örneği">`:''}
  <div id="spoken"><div class="row"><h1>${heading}</h1>${audio}</div>

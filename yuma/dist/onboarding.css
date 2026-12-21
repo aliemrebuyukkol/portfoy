@@ -154,3 +154,43 @@ body[data-page=plan] .obPlan{padding:14px 0 48px}
  .obBottom{padding-top:16px}
  .obSummary small{font-size:.85rem}
 }
+
+/* A visible record of the choices that shape the session. */
+.obPace,.obCadence{display:flex;align-items:center;gap:14px;color:var(--pine);font-weight:700}
+.obPace{margin:0 0 18px;padding-left:2px;font-size:.93rem}
+.obPace img{width:clamp(38px,11vw,54px);aspect-ratio:1;object-fit:cover;border:2px solid #fffdf7;border-radius:30%;box-shadow:0 3px 7px #5f3d2429;rotate:-8deg}
+.obPace img+img{margin-left:-25px;rotate:4deg}
+.obPace img:nth-child(3){rotate:12deg}
+.obSessions{display:flex;gap:4px;align-items:center;color:var(--pine);font-weight:700;padding-top:4px}
+.obCadence{background:#e8efe4;padding:12px;border-radius:22px;margin-top:12px}
+.obCadence img{width:64px;aspect-ratio:1;object-fit:cover;border-radius:15px}
+.obCadence small{display:block;font-weight:500;line-height:1.3;margin-top:3px}
+.obTrialTop{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between;max-width:430px;margin:0 auto}
+.obTry .obTrialTop strong{font-size:1rem}
+.obTrialTop b{font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--pine)}
+.obMeter{display:flex;gap:4px;margin-left:auto}
+.obMeter i{display:grid;place-items:center;border-radius:50%;width:24px;height:24px;font-size:.78rem;font-weight:700;font-style:normal;background:#ece7d9;color:#55483a}
+.obMeter .hit{background:var(--pine);color:white}
+.obTry .pinRow.obHit span{background:var(--pine);color:white;border-color:var(--pine);box-shadow:0 2px 0 #123427}
+.obTry .pinRow.obHit{cursor:default}
+.obTry .obReply{line-height:1.38;margin:10px 0 4px}
+.obTry .link,.obBottom .obTrialSkip{min-height:44px}
+.obBottom .obTrialSkip{display:inline-flex;gap:8px;align-items:center}
+.obWon .rowBoard{overflow:hidden}
+.obWon p{margin:6px 0}
+.obMedal{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px;padding:12px 10px;background:#faebce;color:#74401f;font-weight:700;line-height:1.3}
+.obMedal svg{flex-shrink:0}
+.obPlan .obMedal{margin-bottom:18px;font-size:.93rem}
+@media(max-height:760px){
+ .obFlow[data-step="6"] .obLead{margin:4px 0 10px}
+ .obFlow[data-step="6"] .obHands{margin-bottom:10px}
+ .obTry .rowBoard{max-width:340px;margin-block:8px}
+ .obFlow[data-step="6"] .obBottom{padding-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .obTry .obMeter .hit:last-of-type,.obTry .obMeter .hit:has(+ i:not(.hit)),.obWon .obMedal svg{animation:obSeal .46s cubic-bezier(.2,.8,.26,1.35)}
+ .obWon .rowBoard canvas{animation:obPeek .58s cubic-bezier(.24,.8,.24,1.1) both}
+ .obWon .obMedal{animation:obPeek .36s .18s cubic-bezier(.22,.86,.3,1.22) both}
+ @keyframes obPeek{from{opacity:0;transform:translateY(16px)}}
+ @keyframes obSeal{from{transform:scale(.55) rotate(-28deg)}}
+}

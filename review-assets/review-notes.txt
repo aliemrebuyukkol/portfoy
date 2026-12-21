@@ -1,0 +1,24 @@
+Yuma – Knitting & Crochet Studio (v1.0) — App Review Walkthrough & Testing Notes
+
+1. ACCOUNT & PRIVACY
+- No sign-in or account creation is required. All data (progress, counters, yarn stash, photos, PDFs) is stored locally on device.
+- Zero ads, zero analytics, zero tracking (NSPrivacyTracking = false).
+
+2. IN-APP PURCHASE / SUBSCRIPTION TESTING (STOREKIT 2)
+- Subscription Group: Yuma Plus (com.buyukkol.yuma.plus.annual, .monthly, .weekly; 1-month Pay Up Front intro offer).
+- Free tier includes all 150 built-in patterns, 104 stitch charts, 14 animated 3D lessons, and the first personal notebook project.
+- How to reach the Yuma Plus paywall:
+  a) Complete the 8-step onboarding plan ("Build my plan") -> Yuma Plus screen opens automatically (with a "Continue free" option at top right), OR
+  b) Tap the "Plus" button in the top-right header on Home, OR
+  c) Open Patterns -> Notebook -> create a second personal project.
+- Restore Purchases: Tap "Restore Purchases" at the bottom of the Yuma Plus screen (calls AppStore.sync() + refreshes Transaction.currentEntitlements).
+- Legal links: Clickable "Privacy Policy" (https://buyukkol.com/yuma/privacy/) and "Terms of Use (EULA)" (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) buttons are displayed on the paywall and inside Profile.
+
+3. LANGUAGE & RTL SUPPORT (14 LANGUAGES)
+- Yuma follows the iOS device language automatically (tr, en, de, fr, es, it, nl, ja, ko, zh-Hans, ar [RTL], pl, sv, ru) and also includes an in-app language picker in Profile.
+
+4. REVIEW USAGE WALKTHROUGH VIDEO (review-assets/ios-review-usage-video.mp4)
+- 0:00–0:07 Cold launch in English (animated knitting reel, 150 patterns / 104 charts / 14 lessons stats, Build my plan)
+- 0:07–0:13 German localization runtime verification
+- 0:13–0:19 Arabic localization & full RTL layout mirroring verification
+- 0:19–0:28 Turkish primary localization workshop walkthrough

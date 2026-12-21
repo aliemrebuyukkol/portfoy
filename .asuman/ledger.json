@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 4,
+  "skill": "oruspu-asuman",
+  "skillVersion": "0.5.0",
+  "releaseId": "R-d3efa4196706",
+  "appType": "app",
+  "stores": [
+    "ios"
+  ],
+  "scopeReason": "User confirmed iOS App Store only on 2026-12-21",
+  "primaryLocale": "tr",
+  "extraLocales": [
+    "ja",
+    "ko",
+    "zh-Hans",
+    "ar",
+    "pl",
+    "sv",
+    "ru"
+  ],
+  "appName": "Yuma",
+  "createdAt": "2026-12-21T15:22:31Z",
+  "updatedAt": "2026-12-21T17:55:49Z",
+  "lessons": {
+    "L-2b12c04e": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "L-6c104cef": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "unused"
+    },
+    "L-400ac86c": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "L-7fe85ae5": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "deliberate-territory-exclusions-are-complete": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "unused"
+    },
+    "L-38347fb8": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "ask-for-the-store-scope-first": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "L-05bd2bac": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "unused"
+    },
+    "L-102bc16e": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "L-7fce02b1": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "check-store-logins-at-kickoff": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    },
+    "collect-user-decisions-in-one-round": {
+      "recalledAt": "2026-12-21T15:22:31Z",
+      "verdict": "helped"
+    }
+  },
+  "tasks": [
+    {
+      "id": "I18N_APP_UI",
+      "phase": 1,
+      "agent": "i18n-name-agent",
+      "store": "both",
+      "title": "In-app i18n implemented for primary + 6 US/EU release languages (+ existing/requested markets)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "preflight: 0 findings",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:15:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "script",
+          "evidence": "preflight: 0 findings"
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "script"
+    },
+    {
+      "id": "I18N_NAME_LOCALIZATION",
+      "phase": 1,
+      "agent": "i18n-name-agent",
+      "store": "both",
+      "title": "App/game name localized across all target locales (store name/title + in-app CFBundleDisplayName & app_name)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "preflight: 0 findings",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:15:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "script",
+          "evidence": "preflight: 0 findings"
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "script"
+    },
+    {
+      "id": "I18N_RTL_RUNTIME",
+      "phase": 1,
+      "agent": "i18n-name-agent",
+      "store": "both",
+      "title": "Right-to-left runtime verification (mirrored layout, bidirectional text, icons) for the requested RTL locales",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified visually in booted iOS Simulator (sim_ar_v2.png) and ar-SA store screenshots: dir=\"rtl\", mirrored header logo, arrows, film pills (قلب/إبر/كروشيه), stats grid and Studio tabs.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:16:14Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:16:14Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified visually in booted iOS Simulator (sim_ar_v2.png) and ar-SA store screenshots: dir=\"rtl\", mirrored header logo, arrows, film pills (قلب/إبر/كروشيه), stats grid and Studio tabs."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "I18N_RUNTIME_CHECK",
+      "phase": 1,
+      "agent": "i18n-name-agent",
+      "store": "both",
+      "title": "Runtime verification of translations, plurals, placeholders and truncation (German/Dutch text expansion) on both builds",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified in booted iPhone 17 Pro Max iOS Simulator (tr, en, de, nl, ar) with visual inspection, 124/124 unit tests passing (npm test), and Release generic/platform=iOS build + validate-for-store succeeded (Xcode 27.1).",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:16:14Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:16:14Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified in booted iPhone 17 Pro Max iOS Simulator (tr, en, de, nl, ar) with visual inspection, 124/124 unit tests passing (npm test), and Release generic/platform=iOS build + validate-for-store succeeded (Xcode 27.1)."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "LEARN_RECALL",
+      "phase": 1,
+      "agent": "asuman-auditor",
+      "store": "both",
+      "title": "Release memory recalled: lessons, patterns and open questions from earlier releases read before work starts (asuman_memory.py recall)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "recall: 12 lessons, 9 patterns, 2 open questions shown",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:22:31Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "memory",
+          "evidence": "recall: 12 lessons, 9 patterns, 2 open questions shown"
+        }
+      ],
+      "source": "memory"
+    },
+    {
+      "id": "POL_ANDROID_MANDATORY",
+      "phase": 1,
+      "agent": "policy-compliance-agent",
+      "store": "android",
+      "title": "Android mandatory compliance (Target API 36+, 16KB alignment, Play Billing, Data Safety, Account Deletion URL, Restricted Permissions, AD_ID, IARC, Closed Testing)",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "POL_EU_COMPLIANCE",
+      "phase": 1,
+      "agent": "policy-compliance-agent",
+      "store": "both",
+      "title": "EU/UK compliance checked live (DSA trader status on both stores, GDPR consent platform, European Accessibility Act scope, VAT-inclusive prices, Belgium loot boxes, Impressum, localized privacy policy)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified 2026-12-21 and confirmed with user (A4, A6): EU DSA Non-Trader status chosen by user; growth_audit.py confirmed zero ad/attribution/tracking SDKs (no GDPR CMP required); European Accessibility Act (in force 2025-06-28, W3C WAI) confirmed out of e-commerce/banking scope while maintaining VoiceOver/semantic HTML/reduced-motion accessibility; App Store VAT-inclusive localized pricing planned for EUR/GBP/CHF/SEK/PLN; Privacy Policy published at https://buyukkol.com/yuma/privacy/.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:25:51Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:25:51Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified 2026-12-21 and confirmed with user (A4, A6): EU DSA Non-Trader status chosen by user; growth_audit.py confirmed zero ad/attribution/tracking SDKs (no GDPR CMP required); European Accessibility Act (in force 2025-06-28, W3C WAI) confirmed out of e-commerce/banking scope while maintaining VoiceOver/semantic HTML/reduced-motion accessibility; App Store VAT-inclusive localized pricing planned for EUR/GBP/CHF/SEK/PLN; Privacy Policy published at https://buyukkol.com/yuma/privacy/."
+        }
+      ],
+      "source": "manual",
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "growth_audit",
+        "findings": 0
+      }
+    },
+    {
+      "id": "POL_IOS_MANDATORY",
+      "phase": 1,
+      "agent": "policy-compliance-agent",
+      "store": "ios",
+      "title": "iOS mandatory compliance (Xcode/SDK, PrivacyInfo.xcprivacy, App Privacy, Export Compliance, EU DSA, Account Deletion, privacy-preserving login option, ATT, Age Rating)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified 2026-12-21: Xcode 27.1 (27A9275) + iOS 17.0 target; PrivacyInfo.xcprivacy present (CA92.1 UserDefaults, NSPrivacyTracking=false, zero collected data types); ITSAppUsesNonExemptEncryption=false in Info.plist; no account creation (5.1.1v N/A) and no 3rd-party login (4.8 N/A); no IDFA/tracking/ads (5.1.2 N/A); Guideline 4.3(b) checked: original interactive 3D/2D knitting & crochet workshop with 150 patterns, 104 charts, PDF reader and yarn inventory.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:25:51Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:25:51Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified 2026-12-21: Xcode 27.1 (27A9275) + iOS 17.0 target; PrivacyInfo.xcprivacy present (CA92.1 UserDefaults, NSPrivacyTracking=false, zero collected data types); ITSAppUsesNonExemptEncryption=false in Info.plist; no account creation (5.1.1v N/A) and no 3rd-party login (4.8 N/A); no IDFA/tracking/ads (5.1.2 N/A); Guideline 4.3(b) checked: original interactive 3D/2D knitting & crochet workshop with 150 patterns, 104 charts, PDF reader and yarn inventory."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "POL_LIVE_CHECK",
+      "phase": 1,
+      "agent": "policy-compliance-agent",
+      "store": "both",
+      "title": "Live check of latest Apple App Store & Google Play mandatory requirements and deadlines",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified live 2026-12-21 via Apple Developer News/Upcoming Requirements: Xcode 26+/iOS 26 SDK active since 2026-04-28 (machine has Xcode 27.1 27A9275, deployment target iOS 17.0 >= iOS 15); Apple Age Rating new descriptors (sharedLocation, datingAndRelationships) hard deadline 2027-01-12 (22 days left, will be declared via asc age-rating edit); US state age laws (TX SB 2420 active, UT May 2027, LA Jul 2027) checked.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:25:51Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:25:51Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified live 2026-12-21 via Apple Developer News/Upcoming Requirements: Xcode 26+/iOS 26 SDK active since 2026-04-28 (machine has Xcode 27.1 27A9275, deployment target iOS 17.0 >= iOS 15); Apple Age Rating new descriptors (sharedLocation, datingAndRelationships) hard deadline 2027-01-12 (22 days left, will be declared via asc age-rating edit); US state age laws (TX SB 2420 active, UT May 2027, LA Jul 2027) checked."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "POL_US_COMPLIANCE",
+      "phase": 1,
+      "agent": "policy-compliance-agent",
+      "store": "both",
+      "title": "US compliance checked live (state app-store age laws, COPPA, California privacy notice, subscription price and cancellation disclosure, age rating tiers, external purchase link status)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified live 2026-12-21 and confirmed with user (A6): TX SB 2420 / UT / LA age-verification timelines reviewed; user confirmed Yuma is 4+ general audience (not Made for Kids / COPPA), collects zero personal data, has zero ads/tracking/accounts. Subscription prices, renewal cadence, intro offer terms and cancellation instructions shown before purchase in StoreKit 2 paywall.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:25:51Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:25:51Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified live 2026-12-21 and confirmed with user (A6): TX SB 2420 / UT / LA age-verification timelines reviewed; user confirmed Yuma is 4+ general audience (not Made for Kids / COPPA), collects zero personal data, has zero ads/tracking/accounts. Subscription prices, renewal cadence, intro offer terms and cancellation instructions shown before purchase in StoreKit 2 paywall."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "RC_PRICE_LOCALIZATION",
+      "phase": 1,
+      "agent": "revenuecat-agent",
+      "store": "both",
+      "title": "Price points reviewed per storefront (USD, EUR, GBP, CHF, SEK, PLN; VAT-inclusive in the EU/UK) with trials and intro offers",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified & applied 2026-12-21 with user approval (A1): USD ($24.99/$4.99/$1.99 + $0.99 1-month Pay Up Front intro) plus 72 VAT-inclusive rounded EU price points across 24 storefronts (Eurozone 20 countries EUR 24.99/4.99/1.99, GBR GBP 24.99/4.99/1.99, CHE CHF 25/5/2, SWE SEK 269/55/22, POL PLN 99.99/22.99/8.99), 175-territory UPFRONT plan availability, and 3/3 review screenshots. Read-back: all 3 subscriptions READY_TO_SUBMIT (0 errors).",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:40:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified & applied 2026-12-21 with user approval (A1): USD ($24.99/$4.99/$1.99 + $0.99 1-month Pay Up Front intro) plus 72 VAT-inclusive rounded EU price points across 24 storefronts (Eurozone 20 countries EUR 24.99/4.99/1.99, GBR GBP 24.99/4.99/1.99, CHE CHF 25/5/2, SWE SEK 269/55/22, POL PLN 99.99/22.99/8.99), 175-territory UPFRONT plan availability, and 3/3 review screenshots. Read-back: all 3 subscriptions READY_TO_SUBMIT (0 errors)."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "RC_RESTORE_LEGAL",
+      "phase": 1,
+      "agent": "revenuecat-agent",
+      "store": "both",
+      "title": "RevenueCat Restore Purchases flow + subscription legal links (Privacy Policy & Terms of Use)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified live 2026-12-21: Restore Purchases (AppStore.sync) + clickable Privacy Policy & Apple Standard EULA buttons in paywall.js (124/124 unit tests passing); pushed docs/yuma/ to portfoy main (5940e6d); curl confirmed HTTP 200 on https://buyukkol.com/yuma/privacy/, /support/, and /yuma/; asc metadata validate --check-urls --subscription-app passed 32 files with 0 errors and 0 warnings.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:48:30Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:29Z",
+          "from": "pending",
+          "to": "blocked",
+          "source": "manual",
+          "evidence": "In-app Restore Purchases (AppStore.sync), clickable Privacy Policy & Apple Standard EULA buttons in paywall.js, and EULA/Privacy links in all 16 App Store descriptions verified in code/tests. Blocked only on pushing local docs/yuma/privacy/ & docs/yuma/support/ to GitHub Pages so https://buyukkol.com/yuma/privacy/ and /support/ return HTTP 200 instead of 404."
+        },
+        {
+          "at": "2026-12-21T17:48:30Z",
+          "from": "blocked",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified live 2026-12-21: Restore Purchases (AppStore.sync) + clickable Privacy Policy & Apple Standard EULA buttons in paywall.js (124/124 unit tests passing); pushed docs/yuma/ to portfoy main (5940e6d); curl confirmed HTTP 200 on https://buyukkol.com/yuma/privacy/, /support/, and /yuma/; asc metadata validate --check-urls --subscription-app passed 32 files with 0 errors and 0 warnings."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "RC_SDK_CONFIG",
+      "phase": 1,
+      "agent": "revenuecat-agent",
+      "store": "both",
+      "title": "RevenueCat SDK installed & Purchases.configure initialized with platform keys",
+      "blocking": true,
+      "status": "waived",
+      "evidence": "Native StoreKit 2 verified in yuma/ios/Yuma/PlusStore.swift with Restore Purchases (AppStore.sync) and Apple Standard EULA.",
+      "waiverReason": "User explicitly chose on 2026-12-21 (A2) to keep existing native StoreKit 2 (PlusStore.swift) instead of installing RevenueCat SDK.",
+      "updatedAt": "2026-12-21T15:26:16Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:26:16Z",
+          "from": "pending",
+          "to": "waived",
+          "source": "manual",
+          "evidence": "Native StoreKit 2 verified in yuma/ios/Yuma/PlusStore.swift with Restore Purchases (AppStore.sync) and Apple Standard EULA."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "RC_STORE_WIRING",
+      "phase": 1,
+      "agent": "revenuecat-agent",
+      "store": "both",
+      "title": "App Store Connect (.p8 IAP key, Server Notifications V2) & Google Play (Service Account, RTDN) <-> RevenueCat product parity verified",
+      "blocking": true,
+      "status": "waived",
+      "evidence": "App Store Connect subscription group 22731732 (annual 6849956479, monthly 6849956572, weekly 6849956779) verified directly via asc CLI.",
+      "waiverReason": "User explicitly chose on 2026-12-21 (A2) to use native StoreKit 2 directly with App Store Connect without RevenueCat backend.",
+      "updatedAt": "2026-12-21T15:26:16Z",
+      "history": [
+        {
+          "at": "2026-12-21T15:26:16Z",
+          "from": "pending",
+          "to": "waived",
+          "source": "manual",
+          "evidence": "App Store Connect subscription group 22731732 (annual 6849956479, monthly 6849956572, weekly 6849956779) verified directly via asc CLI."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "ASO_ANDROID_METADATA",
+      "phase": 2,
+      "agent": "aso-discovery-agent",
+      "store": "android",
+      "title": "Android 100% localized metadata (title, short & full description, release notes)",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "ASO_DISCOVERABILITY_EXTRAS",
+      "phase": 2,
+      "agent": "aso-discovery-agent",
+      "store": "both",
+      "title": "Discoverability extras (categories, 5 Play tags, contact details, localized IAP names, In-App Events / LiveOps)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Pushed Primary EDUCATION + Secondary LIFESTYLE categories, copyright 2026 Ali Emre Buyukkol, 45 localized subscription names/descriptions across all 16 locales (group 22731732), App Review details & notes.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:16:14Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:16:14Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Pushed Primary EDUCATION + Secondary LIFESTYLE categories, copyright 2026 Ali Emre Buyukkol, 45 localized subscription names/descriptions across all 16 locales (group 22731732), App Review details & notes."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "ASO_IOS_METADATA",
+      "phase": 2,
+      "agent": "aso-discovery-agent",
+      "store": "ios",
+      "title": "iOS 100% localized metadata (name, subtitle, 90-100 char keywords, promo text, description, whatsNew, URLs)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "preflight: 0 findings; 1 storefront keyword warnings",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:15:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "script",
+          "evidence": "preflight: 0 findings; 1 storefront keyword warnings"
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "script"
+    },
+    {
+      "id": "CONV_FIRST_IMPRESSION",
+      "phase": 2,
+      "agent": "conversion-growth-agent",
+      "store": "both",
+      "title": "First impression: first 3 screenshots, icon, subtitle and Play short description carry the hook, with separate en-US and en-GB sets",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "User explicitly approved first-impression set (A1 on 2026-12-21): localized icon, distinct en-US/en-GB and es-ES/es-MX subtitles and first 3 editorial screenshots across all 16 locales.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:20:08Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "in_progress",
+          "source": "script",
+          "evidence": "preflight clean; first 3 screenshots, icon and hook still need a hand check with the user"
+        },
+        {
+          "at": "2026-12-21T17:20:08Z",
+          "from": "in_progress",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "User explicitly approved first-impression set (A1 on 2026-12-21): localized icon, distinct en-US/en-GB and es-ES/es-MX subtitles and first 3 editorial screenshots across all 16 locales."
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "manual"
+    },
+    {
+      "id": "CONV_GROWTH_PLAN",
+      "phase": 2,
+      "agent": "conversion-growth-agent",
+      "store": "both",
+      "title": "Written growth plan (.asuman/growth-plan.json): experiments, custom pages and featuring with hypothesis, variants, metric, storefronts and dates",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "growth_audit: 0 findings; plan /Users/buyukkol/projects/Yuma/yuma/.asuman/growth-plan.json",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:15:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "script",
+          "evidence": "growth_audit: 0 findings; plan /Users/buyukkol/projects/Yuma/yuma/.asuman/growth-plan.json"
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "growth_audit",
+        "findings": 0
+      },
+      "source": "script"
+    },
+    {
+      "id": "CONV_RATINGS_REVIEWS",
+      "phase": 2,
+      "agent": "conversion-growth-agent",
+      "store": "both",
+      "title": "In-app review prompt fires at a success moment; review reply plan has an owner",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Verified AppStore.requestReview(in: scene) in Workshop.swift triggered via maybeRequestReview() in app.js only after completed project milestones (complete/miniComplete), never on first launch or mid-task, throttled via state.reviewed. Review reply owner Ali Emre Buyukkol + weekly cadence in .asuman/growth-plan.json.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:16:14Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "in_progress",
+          "source": "script",
+          "evidence": "growth_audit clean; the review prompt exists; check that it fires after a success moment, never at launch, and that someone answers reviews"
+        },
+        {
+          "at": "2026-12-21T17:16:14Z",
+          "from": "in_progress",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Verified AppStore.requestReview(in: scene) in Workshop.swift triggered via maybeRequestReview() in app.js only after completed project milestones (complete/miniComplete), never on first launch or mid-task, throttled via state.reviewed. Review reply owner Ali Emre Buyukkol + weekly cadence in .asuman/growth-plan.json."
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "growth_audit",
+        "findings": 0
+      },
+      "source": "manual"
+    },
+    {
+      "id": "MEDIA_GRAPHICS",
+      "phase": 2,
+      "agent": "media-video-agent",
+      "store": "both",
+      "title": "Localized icons, feature graphics (1024x500) and phone/tablet screenshots across all locales",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "preflight: 0 findings",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:15:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "script",
+          "evidence": "preflight: 0 findings"
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "script"
+    },
+    {
+      "id": "MEDIA_REVIEW_USAGE_VIDEO",
+      "phase": 2,
+      "agent": "media-video-agent",
+      "store": "both",
+      "title": "Mandatory Review Usage / Walkthrough Video prepared for BOTH App Review and Google Play Review",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Recorded real unedited iOS Simulator walkthrough review-assets/ios-review-usage-video.mp4 (886x1920, 28.0s, 3.3 MB, SAR 1:1) showing cold launch and EN/DE/AR-RTL/TR flows plus timestamped walkthrough & StoreKit 2 test instructions in review-assets/review-notes.txt.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:16:14Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "in_progress",
+          "source": "script",
+          "evidence": "preflight clean; the file is there; watch it: full walkthrough, purchase, login, permissions"
+        },
+        {
+          "at": "2026-12-21T17:16:14Z",
+          "from": "in_progress",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Recorded real unedited iOS Simulator walkthrough review-assets/ios-review-usage-video.mp4 (886x1920, 28.0s, 3.3 MB, SAR 1:1) showing cold launch and EN/DE/AR-RTL/TR flows plus timestamped walkthrough & StoreKit 2 test instructions in review-assets/review-notes.txt."
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "manual"
+    },
+    {
+      "id": "MEDIA_STORE_VIDEOS",
+      "phase": 2,
+      "agent": "media-video-agent",
+      "store": "both",
+      "title": "Localized store promo videos (App Store App Previews + Google Play YouTube promo URLs)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Generated and ffprobe-verified 16 localized 20.0s App Previews (886x1920, 30fps, SAR 1:1, H.264 High yuv420p, 48kHz stereo AAC) plus mandatory 21:9 Product Page Header Banner Video previews/ios/header/yuma-header-21x9.mp4 (3840x1646, exact SAR 1:1, 60fps, 18.5s, 13 MB) and RGB24 no-alpha poster (hasAlpha=no).",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:16:14Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:15:28Z",
+          "from": "pending",
+          "to": "in_progress",
+          "source": "script",
+          "evidence": "preflight clean; every locale has a file or URL; watch them: right language, real app, nothing cut off"
+        },
+        {
+          "at": "2026-12-21T17:16:14Z",
+          "from": "in_progress",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Generated and ffprobe-verified 16 localized 20.0s App Previews (886x1920, 30fps, SAR 1:1, H.264 High yuv420p, 48kHz stereo AAC) plus mandatory 21:9 Product Page Header Banner Video previews/ios/header/yuma-header-21x9.mp4 (3840x1646, exact SAR 1:1, 60fps, 18.5s, 13 MB) and RGB24 no-alpha poster (hasAlpha=no)."
+        }
+      ],
+      "findings": [],
+      "lastCheck": {
+        "at": "2026-12-21T17:15:28Z",
+        "by": "preflight",
+        "findings": 0
+      },
+      "source": "manual"
+    },
+    {
+      "id": "ANDROID_APK_AUDIT",
+      "phase": 3,
+      "agent": "android-lane-agent",
+      "store": "android",
+      "title": "Android AAB/APK audited (targetSdk, debuggable, secrets, 16KB alignment, consent SDK, SDK->Data Safety)",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "ANDROID_LISTINGS_MEDIA_PUSH",
+      "phase": 3,
+      "agent": "android-lane-agent",
+      "store": "android",
+      "title": "Android localized listings, images and YouTube promo videos validated and pushed",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "ANDROID_REVIEW_VIDEO_NOTES",
+      "phase": 3,
+      "agent": "android-lane-agent",
+      "store": "android",
+      "title": "Android Review Usage Video URL & App Access / Permissions declarations submitted in Play Console",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "ANDROID_VALIDATE_COMMIT_READBACK",
+      "phase": 3,
+      "agent": "android-lane-agent",
+      "store": "android",
+      "title": "play_edit.py validate clean, gated commit completed and track status read back as active/ready",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "ANDROID_WORLDWIDE_COUNTRIES",
+      "phase": 3,
+      "agent": "android-lane-agent",
+      "store": "android",
+      "title": "Android worldwide availability configured (includeRestOfWorld=true & all Play countries active)",
+      "blocking": true,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "IOS_BUILD_AUTH",
+      "phase": 3,
+      "agent": "ios-lane-agent",
+      "store": "ios",
+      "title": "iOS asc auth validated, IPA uploaded and build status VALID",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "asc 7.15.0 Keychain auth valid; created IOS_APP_STORE profile Q4MG6C38C8, exported signed Yuma.ipa (18.1 MB) from verified Release archive 1.0 (3), uploaded via asc builds upload --wait, processed VALID (Build ID 08360fbc-c1b3-4f5e-8d22-1a60b5564e12), and attached to version 993ee696-1f16-486e-baeb-f319e1c7beb7.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:40:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "asc 7.15.0 Keychain auth valid; created IOS_APP_STORE profile Q4MG6C38C8, exported signed Yuma.ipa (18.1 MB) from verified Release archive 1.0 (3), uploaded via asc builds upload --wait, processed VALID (Build ID 08360fbc-c1b3-4f5e-8d22-1a60b5564e12), and attached to version 993ee696-1f16-486e-baeb-f319e1c7beb7."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "IOS_METADATA_MEDIA_PUSH",
+      "phase": 3,
+      "agent": "ios-lane-agent",
+      "store": "ios",
+      "title": "iOS localized metadata, screenshots and app previews pushed via dry-run -> apply",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Pushed and read back COMPLETE across all 16 App Store Connect locales (tr, en-US, en-GB, de-DE, fr-FR, es-ES, es-MX, it, nl-NL, ja, ko, zh-Hans, ar-SA, pl, sv, ru): 16 app-info + 16 version localizations, 80/80 iPhone 6.9-inch screenshots (APP_IPHONE_67), 6/6 iPad 13-inch screenshots (tr, en-US), 16/16 localized 20s App Previews, 45 localized subscription display names/descriptions, and 21:9 60fps Product Page Header Banner Video (Asset Library ID 15400019-8484-869f-8139-c97187274d02, 3840x1646 SAR 1:1) attached as PRODUCT_PAGE_HEADER_ASSET on all 16/16 locales.",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:54:05Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Pushed and read back COMPLETE across all 16 App Store Connect locales (tr, en-US, en-GB, de-DE, fr-FR, es-ES, es-MX, it, nl-NL, ja, ko, zh-Hans, ar-SA, pl, sv, ru): 16 app-info + 16 version localizations, 80/80 iPhone 6.9-inch screenshots (APP_IPHONE_67), 6/6 iPad 13-inch screenshots (tr, en-US), 16/16 localized 20s App Previews, and 45 localized subscription display names/descriptions."
+        },
+        {
+          "at": "2026-12-21T17:54:05Z",
+          "from": "verified",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Pushed and read back COMPLETE across all 16 App Store Connect locales (tr, en-US, en-GB, de-DE, fr-FR, es-ES, es-MX, it, nl-NL, ja, ko, zh-Hans, ar-SA, pl, sv, ru): 16 app-info + 16 version localizations, 80/80 iPhone 6.9-inch screenshots (APP_IPHONE_67), 6/6 iPad 13-inch screenshots (tr, en-US), 16/16 localized 20s App Previews, 45 localized subscription display names/descriptions, and 21:9 60fps Product Page Header Banner Video (Asset Library ID 15400019-8484-869f-8139-c97187274d02, 3840x1646 SAR 1:1) attached as PRODUCT_PAGE_HEADER_ASSET on all 16/16 locales."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "IOS_REVIEW_VIDEO_NOTES",
+      "phase": 3,
+      "agent": "ios-lane-agent",
+      "store": "ios",
+      "title": "iOS Review Usage Video attached/linked + App Review Notes & demo credentials set",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Created App Review Detail 0c5b4eb1-682a-45e8-8ba5-e41494b480f0 with developer contact info, timestamped walkthrough & StoreKit 2 test notes (review-assets/review-notes.txt), and attached review-assets/ios-review-usage-video.mp4 (attachment ID 355989e1-f0d7-45b2-af97-5ddd3bca5f7a, UPLOAD_COMPLETE).",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:40:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Created App Review Detail 0c5b4eb1-682a-45e8-8ba5-e41494b480f0 with developer contact info, timestamped walkthrough & StoreKit 2 test notes (review-assets/review-notes.txt), and attached review-assets/ios-review-usage-video.mp4 (attachment ID 355989e1-f0d7-45b2-af97-5ddd3bca5f7a, UPLOAD_COMPLETE)."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "IOS_VALIDATE_SUBMIT_READBACK",
+      "phase": 3,
+      "agent": "ios-lane-agent",
+      "store": "ios",
+      "title": "asc validate + review doctor clean, gated submission completed and remote state read back as active/ready",
+      "blocking": true,
+      "status": "blocked",
+      "evidence": "asc validate clean (0 errors, 0 blocking issues); Build 1.0 (3) (08360fbc-c1b3-4f5e-8d22-1a60b5564e12) VALID and attached; 3 subscriptions READY_TO_SUBMIT and staged in unsubmitted draft review submission 08570bc8-24b1-402e-9cfa-360d1755a5ec; live HTTPS 200 verified on https://buyukkol.com/yuma/privacy/, /support/, /yuma/. Intentionally held from submission per user instruction (\"Tamamını yap sadece yayınlama\"). Before final submit, 3 web-only App Store Connect declarations (unavailable via API key while asc web auth is unauthenticated) must be toggled in ASC Web UI: (1) App Privacy publish (\"No, we do not collect data from this app\" -> /v1/appDataUsages/), and (2) 2 App Information Compliance/Regulations declarations on appInfo 8e56e1a0-21d0-4b2e-a017-1808e6c072c8 (EU DSA Non-Trader + compliance questions).",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:54:05Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:29Z",
+          "from": "pending",
+          "to": "blocked",
+          "source": "manual",
+          "evidence": "Per User Decision A3, holding final asc review submit --confirm until user reviews App Store Connect readiness, pushes docs/yuma/ live for HTTP 200 legal URLs, and gives explicit submit authorization."
+        },
+        {
+          "at": "2026-12-21T17:54:05Z",
+          "from": "blocked",
+          "to": "blocked",
+          "source": "manual",
+          "evidence": "asc validate clean (0 errors, 0 blocking issues); Build 1.0 (3) (08360fbc-c1b3-4f5e-8d22-1a60b5564e12) VALID and attached; 3 subscriptions READY_TO_SUBMIT and staged in unsubmitted draft review submission 08570bc8-24b1-402e-9cfa-360d1755a5ec; live HTTPS 200 verified on https://buyukkol.com/yuma/privacy/, /support/, /yuma/. Intentionally held from submission per user instruction (\"Tamamını yap sadece yayınlama\"). Before final submit, 3 web-only App Store Connect declarations (unavailable via API key while asc web auth is unauthenticated) must be toggled in ASC Web UI: (1) App Privacy publish (\"No, we do not collect data from this app\" -> /v1/appDataUsages/), and (2) 2 App Information Compliance/Regulations declarations on appInfo 8e56e1a0-21d0-4b2e-a017-1808e6c072c8 (EU DSA Non-Trader + compliance questions)."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "IOS_WORLDWIDE_TERRITORIES",
+      "phase": 3,
+      "agent": "ios-lane-agent",
+      "store": "ios",
+      "title": "iOS worldwide availability configured for all 175 territories (+ EU DSA active)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "Configured Free base price schedule (USA) and worldwide availability across all 175 App Store territories with availableInNewTerritories=true (read back via asc pricing availability view). EU DSA Non-Trader status confirmed by user (A4).",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:40:28Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:40:28Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "manual",
+          "evidence": "Configured Free base price schedule (USA) and worldwide availability across all 175 App Store territories with availableInNewTerritories=true (read back via asc pricing availability view). EU DSA Non-Trader status confirmed by user (A4)."
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "LEARN_RETRO",
+      "phase": 3,
+      "agent": "asuman-auditor",
+      "store": "both",
+      "title": "Retrospective: this release harvested into memory and every recalled lesson judged (asuman_memory.py close)",
+      "blocking": true,
+      "status": "verified",
+      "evidence": "close: 9 helped, 0 wrong, 3 unused",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T17:55:49Z",
+      "history": [
+        {
+          "at": "2026-12-21T17:55:49Z",
+          "from": "pending",
+          "to": "verified",
+          "source": "memory",
+          "evidence": "close: 9 helped, 0 wrong, 3 unused"
+        }
+      ],
+      "source": "memory"
+    },
+    {
+      "id": "CONV_CUSTOM_PAGES",
+      "phase": 4,
+      "agent": "conversion-growth-agent",
+      "store": "both",
+      "title": "Custom product pages with assigned keywords (App Store) and custom store listings by country or search term (Play)",
+      "blocking": false,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "CONV_EXPERIMENTS",
+      "phase": 4,
+      "agent": "conversion-growth-agent",
+      "store": "both",
+      "title": "Run the planned tests: App Store Product Page Optimization and Play store listing experiments",
+      "blocking": false,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "CONV_FEATURING",
+      "phase": 4,
+      "agent": "conversion-growth-agent",
+      "store": "both",
+      "title": "Featuring nominations (App Store Connect), Play promotional content and the US/EU seasonal calendar",
+      "blocking": false,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    },
+    {
+      "id": "LEARN_OUTCOME",
+      "phase": 4,
+      "agent": "asuman-auditor",
+      "store": "both",
+      "title": "Store decision recorded for every store in scope; a refusal becomes a lesson (asuman_memory.py outcome)",
+      "blocking": false,
+      "status": "pending",
+      "evidence": "",
+      "waiverReason": "",
+      "updatedAt": "2026-12-21T15:22:31Z",
+      "history": []
+    }
+  ]
+}

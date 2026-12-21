@@ -1,0 +1,403 @@
+{
+  "tool": "store_preflight",
+  "summary": {
+    "stores": [
+      "ios"
+    ],
+    "isReady": true,
+    "ios": {
+      "checked": true,
+      "isReady": true,
+      "errors": 0,
+      "warnings": 2
+    },
+    "android": {
+      "checked": false,
+      "isReady": false,
+      "errors": 0,
+      "warnings": 0
+    },
+    "reviewVideoChecked": true,
+    "hasReviewVideo": true,
+    "completeness": {
+      "checked": true,
+      "isComplete": true,
+      "appType": "app",
+      "stores": [
+        "ios"
+      ],
+      "requiredLocales": [
+        "tr",
+        "ja",
+        "ko",
+        "zh-Hans",
+        "ar",
+        "pl",
+        "sv",
+        "ru",
+        "de",
+        "it",
+        "nl",
+        "en-GB",
+        "en-US",
+        "es-ES",
+        "es-MX",
+        "fr-FR"
+      ],
+      "defaultLocale": "tr",
+      "appUiChecked": true,
+      "appLocales": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "ru",
+        "sv",
+        "tr",
+        "zh-Hans"
+      ],
+      "declaredAppLocales": [],
+      "declaredAppLocalesReason": "",
+      "waived": [],
+      "waiverReason": "",
+      "releaseLocales": [
+        "tr",
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl"
+      ],
+      "missingAppLocales": [],
+      "hasReviewVideo": true,
+      "worldwideConfirmed": false,
+      "storefrontCoverage": {
+        "AT": {
+          "de-DE": "ok",
+          "en-GB": "ok"
+        },
+        "BE": {
+          "en-GB": "ok",
+          "nl-NL": "ok",
+          "fr-FR": "ok"
+        },
+        "CH": {
+          "de-DE": "ok",
+          "en-GB": "ok",
+          "fr-FR": "ok",
+          "it": "ok"
+        },
+        "DE": {
+          "de-DE": "ok",
+          "en-GB": "ok"
+        },
+        "ES": {
+          "es-ES": "ok",
+          "ca": "unused",
+          "en-GB": "ok"
+        },
+        "FR": {
+          "fr-FR": "ok",
+          "en-GB": "ok"
+        },
+        "GB": {
+          "en-GB": "ok"
+        },
+        "IE": {
+          "en-GB": "ok"
+        },
+        "IT": {
+          "it": "ok",
+          "en-GB": "ok"
+        },
+        "NL": {
+          "nl-NL": "ok",
+          "en-GB": "ok"
+        },
+        "US": {
+          "en-US": "ok",
+          "es-MX": "ok",
+          "ar-SA": "ok",
+          "zh-Hans": "ok",
+          "zh-Hant": "missing",
+          "fr-FR": "ok",
+          "ko": "ok",
+          "pt-BR": "unused",
+          "ru": "ok",
+          "vi": "unused"
+        }
+      },
+      "cellsOk": 160,
+      "cellsTotal": 160,
+      "percent": 100,
+      "blockingIssues": 0
+    }
+  },
+  "issues": [
+    {
+      "store": "ios",
+      "severity": "info",
+      "code": "IOS_DUO_SCREENSHOTS_MISSING",
+      "path": "/Users/buyukkol/projects/Yuma/screenshots/ios",
+      "message": "No iPhone Duo screenshots. They are required from April 2027 for apps built with the iOS 27.1 SDK or later.",
+      "fix": "Add 1398x2034 (outer) and 2007x2853 (inner) screenshots."
+    },
+    {
+      "store": "ios",
+      "severity": "warning",
+      "code": "ASO_STOREFRONT_LOCALE_UNUSED",
+      "path": "zh-Hant",
+      "message": "US also displays zh-Hant, which has no listing; its keyword field is reported to count for search there.",
+      "fix": "Add an App Store localization for zh-Hant with its own researched keywords."
+    },
+    {
+      "store": "ios",
+      "severity": "warning",
+      "code": "WORLDWIDE_NOT_CONFIRMED",
+      "path": "--worldwide-confirmed",
+      "message": "Worldwide availability (all 175 App Store territories) not yet confirmed.",
+      "fix": "Read the availability back, note any exclusion the user chose, then pass --worldwide-confirmed."
+    }
+  ],
+  "nextCommands": [
+    {
+      "store": "ios",
+      "command": "asc metadata validate --dir /Users/buyukkol/projects/Yuma/metadata --output table",
+      "mutates": false,
+      "needsUserInput": false,
+      "why": "Second opinion from the asc CLI's own validator."
+    },
+    {
+      "store": "ios",
+      "command": "asc metadata apply --app \"APP_ID\" --version 1.0 --platform IOS --dir /Users/buyukkol/projects/Yuma/metadata --dry-run --output table",
+      "mutates": false,
+      "needsUserInput": true,
+      "why": "Preview remote changes before applying."
+    },
+    {
+      "store": "ios",
+      "command": "asc metadata apply --app \"APP_ID\" --version 1.0 --platform IOS --dir /Users/buyukkol/projects/Yuma/metadata",
+      "mutates": true,
+      "needsUserInput": true,
+      "why": "Apply metadata after the dry run is reviewed."
+    }
+  ],
+  "completenessMatrix": {
+    "ios": {
+      "tr": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "ja": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "ko": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "zh-Hans": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "ar": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "pl": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "sv": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "ru": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "de": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "it": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "nl": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "en-GB": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "en-US": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "es-ES": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "es-MX": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      },
+      "fr-FR": {
+        "name": "ok",
+        "subtitle": "ok",
+        "privacyPolicyUrl": "ok",
+        "description": "ok",
+        "keywords": "ok",
+        "promotionalText": "ok",
+        "supportUrl": "ok",
+        "marketingUrl": "ok",
+        "iphoneShots": "ok",
+        "preview": "ok"
+      }
+    }
+  },
+  "manualChecks": [
+    "Policy: live check of Apple Upcoming Requirements and App Review Guidelines completed",
+    "RevenueCat: SDK, Purchases.configure, Restore Purchases, legal links, and Store <-> RevenueCat dashboard wiring verified (or explicitly waived)",
+    "Worldwide: App Store availability set to all 175 territories (or the exclusions the user chose) and EU DSA trader status set",
+    "Review Usage Video: real walkthrough video attached to App Store Review Information",
+    "App Store: primary/secondary category, age rating, App Privacy published, pricing and availability",
+    "App Store: localized IAP/subscription names, in-app events, custom product pages, review notes",
+    "Media: screenshot captions and video subtitles/voice-over are really in each locale's language",
+    "Links: privacy/support/marketing URLs open and are localized",
+    "Conversion: first 3 screenshots, icon and subtitle / short description carry the hook shown in search results",
+    "Conversion: growth plan written (.asuman/growth-plan.json) for experiments, custom pages and featuring",
+    "US: age rating tiers, state age-assurance laws, subscription price and cancellation disclosure reviewed",
+    "EU/UK: DSA trader status, GDPR consent for ads/tracking, accessibility scope, VAT-inclusive prices reviewed",
+    "Runtime: run the release build in every required app language and verify key coverage, placeholders, plural forms, fallback, and layouts under German/Dutch text expansion and RTL mirroring."
+  ]
+}

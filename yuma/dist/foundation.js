@@ -10,7 +10,7 @@ const chains={
 export const joinRing=i=>[30,31,32,34,36,37].includes(i)
 export function foundation(p,i){
  const hook=!!p.type
- const target=hook?chains[i]:p.count
+ const target=hook?(p.repeat?p.count+1:chains[i]):p.count
  const ring=joinRing(i)
  // Which chain to enter, counted from the hook, ignoring its live loop.
  const entry=!hook?null:ring?target:i===45?4:[8,47,76].includes(i)?3:2

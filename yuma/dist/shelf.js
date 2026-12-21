@@ -10,8 +10,8 @@ const folds=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u
 // Include the unsuffixed noun when a Turkish possessive changes its final consonant.
 const aliases={'çileği':'çilek','armudu':'armut','kabağı':'kabak balkabağı balkabak','yaprağı':'yaprak','bandı':'bant','ayracı':'ayraç','altlığı':'altlık','cebi':'cep','atkısı':'atkı','yastığı':'yastık','kesesi':'kese','zarfı':'zarf'}
 const roots=name=>name.toLocaleLowerCase('tr-TR').split(' ').map(word=>aliases[word]??'').join(' ')
-const keywords=projects.map(p=>folds([p.name,roots(p.name),p.group.includes(' ve ')?'':p.group,p.design,p.level,types[p.type],p.tools,patterns[p.sample]?.name,...p.lessons.map(i=>lessons[i].name)].join(' ')))
-const featured=[10,11,68,75,74,71,60,63,61,64,62,65,48,58,54,12,53,55,56,34,30,14,39,21,0,6,38,31]
+const keywords=projects.map(p=>folds([p.name,roots(p.name),p.group.includes(' ve ')?'':p.group,p.design,p.repeat?'şema desenli motif':'',p.level,types[p.type],p.tools,patterns[p.sample]?.name,...p.lessons.map(i=>lessons[i].name)].join(' ')))
+const featured=[10,11,78,87,68,75,74,71,95,106,60,63,61,64,62,65,48,58,54,12,53,55,56,34,30,14,39,21,0,6,38,31]
 const ordered=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))]
 export function results(s,filter,q,options){
  const normalized=folds(q).replaceAll('haraso','harosa')
@@ -24,7 +24,7 @@ export function results(s,filter,q,options){
   if(filter==='ongoing'&&(!w||w.ended)||filter==='done'&&!w?.ended||filter==='favorites'&&!s.saved.includes(i))return false
   if(options.type!==''&&p.type!==Number(options.type)||options.group&&p.group!==options.group)return false
   if(options.level&&p.level!==options.level||options.time&&p.minutes>+options.time)return false
-  return terms.every(word=>keywords[i].includes(word))
+  return terms.every(word=>word==='tig'?p.type===1:word==='sis'?p.type===0:keywords[i].includes(word))
  })
  if(options.order==='time')matches.sort((a,b)=>projects[a].minutes-projects[b].minutes)
  if(options.order==='level')matches.sort((a,b)=>levels.indexOf(projects[a].level)-levels.indexOf(projects[b].level))

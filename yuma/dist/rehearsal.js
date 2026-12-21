@@ -1,3 +1,4 @@
+import {studioSamples} from './studio-collection.js'
 import {samples} from './samples.js'
 import {icon} from './art.js'
 
@@ -18,7 +19,8 @@ export const patterns=[
  ['Dalgacık',['SYİİYS','SSSSSS'],'Ortaya doğru ilmekleri yükselt. En yüksek iki ilmekten sonra simetrik olarak kısalt.'],
  ['Limon kabuğu',['SİSİSİ','SİSİSİ','SİSİSİ'],'Sık iğne ile ikili trabzanı sırayla çalış. Dönünce kısa ilmek uzunun üstüne gelir.'],
  ['Merdiven',['SSYYİİ','İİYYSS','YYSSYY','SSYYSS'],'İkişerli grupları takip et. Dönüşte ilk grubun hangi kenara denk geldiğine dikkat et.'],
- ...samples
+ ...samples,
+ ...studioSamples
 ].map(([name,rows,tip])=>({name,rows,tip,order:rows.join(''),width:rows[0].length,type:+/[SYİ]/.test(rows[0])}))
 export const reverseRow=(row,left)=>Boolean(row%2)===left
 export function recommended(state,type=state.track){
@@ -77,7 +79,7 @@ export function rehearsal(s,id,handSwitch,fresh=false,returnTo=null){
  <div class="row heading"><button class="link" data-act="${returnTo===null?'learn':'backRecipe:'+returnTo}">${returnTo===null?'Derslere dön':'Tarife dön'}</button>${handSwitch}</div>
  <div class="split"><section class="panel sample">
  <div class="row"><span class="kicker">${icon(p.type?'hook':'needles',18)} Desen provası</span><b>${n} / ${p.order.length}</b></div>
- <h1>${p.name}</h1>
+ <h1>${p.name}</h1><progress aria-label="Tamamlanan ilmekler" value="${n}" max="${p.order.length}"></progress>
  <div class="weave">
  ${chart(p,n,s.left,fresh)}
  <div class="directions" role="status">${done?'Tüm sıralar tamamlandı':`${r+1}. sıra · ${n%p.width+1}. ilmek · ${rev?'Sağdan sola':'Soldan sağa'}`}</div></div>

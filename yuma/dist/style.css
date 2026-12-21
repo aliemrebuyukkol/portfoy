@@ -266,3 +266,10 @@ summary{font-weight:bold;cursor:pointer}
 @media(max-width:935px){.brand .yumaMark{width:119px}}
 @media(max-width:360px){.brand .yumaMark{width:100px}}
 .learning .brand .yumaMark{width:96px}
+.pwLinks{flex-wrap:wrap;gap:10px 14px;justify-content:center}
+[dir="rtl"]{direction:rtl;text-align:right}
+[dir="rtl"] .walkBack svg,[dir="rtl"] .obMain svg,[dir="rtl"] .mainAction svg,[dir="rtl"] .planStrip svg:last-child,[dir="rtl"] .pathStep svg:last-child,[dir="rtl"] .pickTitle button svg{transform:scaleX(-1)}
+[dir="rtl"] .right{margin-left:0;margin-right:auto}
+[dir="rtl"] .card .favorite{right:auto;left:10px}
+[dir="rtl"] .obTick{right:auto;left:12px}
+[dir="rtl"] .pwChoice{text-align:right}

@@ -40,12 +40,12 @@ Taslak her adımda yerel olarak saklanır. Planı düzenlerken vazgeçmek öncek
 - **Deniz Kitap Ayracı** tarifinde **Adım adım başla** ve **Birlikte başla** seçeneklerini izle. Düğümü takınca sayaç sıfır gösterir. Altı zinciri tamamla, tığa en yakın V’den sayıp ikinciye dokun. İlk sıra beş sık iğneyle başlar.
 - **Papatya Bardak Altlığı** için düğüm ilk ilmek sayılır. **Sayıyı düzelt** ile şişteki sayıyı gir. Yarıda bıraktığın hazırlığa aynı tarayıcıda kaldığın sayıdan dönebilirsin. **Hazırım, başlayalım** seçeneği ipi ve başlangıcı hazır olanlar için sayacı atlar.
 - **Bakır Yuvarlak Altlık** için dört zincirden sonra **Birleştirmeyi izle** seçeneğiyle ilk zincire ilmek kaydırmayı dene. **Kiraz Kalp** beş zincirle aynı hareketi kullanır. Altı amigurumi tarifinde ise iki zinciri açık bırak.
-- 76 standart tarifin başlangıç sayısı ve ilk batış yeri `foundation.js` içinde. İki mini proje kendi akışını korur. `setup.js` şematik çizimleri, `join.js` üç aşamalı halka animasyonunu üretir. Hazırlık ilerlemesi isteğe bağlı `work[id].setup` alanında saklanır. Sıra sayaçları ve puanlar hazırlıkta değişmez.
+- 148 standart tarifin başlangıç sayısı ve ilk batış yeri `foundation.js` içinde. İki mini proje kendi akışını korur. `setup.js` şematik çizimleri, `join.js` üç aşamalı halka animasyonunu üretir. Hazırlık ilerlemesi isteğe bağlı `work[id].setup` alanında saklanır. Sıra sayaçları ve puanlar hazırlıkta değişmez.
 - Şemalar sayı ve yön öğretir. Kullanıcı gerçek örgüsünü kendi sayar. Yönergeler ve çizimler henüz fiziksel örgü denemesiyle doğrulanmadı.
 
 ## V10 · İlmek ilmek örme
 
-- **Tarifler** ekranında **Tek tek anlatım** seçeneği 54 tarifi süzer. Aramaya `tek tek` veya `ilmek ilmek` yazmak da aynı işi yapar. 6 amigurumi tarifinin dairesel sayacı ayrı çalışır.
+- **Tarifler** ekranında **Tek tek anlatım** seçeneği 126 tarifi süzer. Aramaya `tek tek` veya `ilmek ilmek` yazmak da aynı işi yapar. 6 amigurumi tarifinin dairesel sayacı ayrı çalışır.
 - **Zeytin Kartlık** ile başla. Turuncu işaret sıradaki ilmeği, yeşil işaretler tamamlananları gösterir. Sağ ve sol el seçimleri gösterim yönünü değiştirir. **Nasıl yapılır?** o ilmeğin hareketini açar. Öğretmen önerileri de o ilmeğe göre değişir.
 - **İlmeği ördüm** ile ilerle. Ok simgesi bir ilmeği geri alır. **Düzelt** ile o sırada ördüğün sayıyı elle gir. Hedefi aşan sayı kaydedilmez. **Sıra özeti** aynı konumu korur. Eski kayıtlarda bu görünümle başlanır.
 - **Çizgili El Bezi** tarifinde 2. sırada sayacı 23 yap. **Renk değişimi** yardımı son çekişte yeşile geçişi gösterir. 4. sırada krem ipe dönülür.
@@ -54,10 +54,10 @@ Taslak her adımda yerel olarak saklanır. Planı düzenlerken vazgeçmek öncek
 ## Nereden başlamalı?
 
 - **Ana sayfa** bir sonraki işi gösterir. **Dersler** bölümünde düğümden ilk projeye dört basamak bulunur. Hedef, puan ve ödüller **Atölyem** bölümündedir.
-- **Tarifler** 12 kategoride 78 proje içerir. **İlk parçalar** grubundaki altı haroşa tarifi için hazırlık, düz örgü, ölçü kontrolü ve birleştirme adımlarını izle. Hedef sıra sayısını değiştirmek için **Sayaç ve notlar** bölümünü aç.
+- **Tarifler** 18 kategoride 150 proje içerir. **İlk parçalar** grubundaki altı haroşa tarifi için hazırlık, düz örgü, ölçü kontrolü ve birleştirme adımlarını izle. Hedef sıra sayısını değiştirmek için **Sayaç ve notlar** bölümünü aç.
 - **Amigurumi** grubundaki altı tarifte her yeni sık iğne için **Bir ilmek yaptım** düğmesine bas. Artırmada aynı tabana giren iki ilmek için iki kez, eksiltmede birleştirdiğin iki ilmek için bir kez bas. **Geri al** son sayıyı geri alır. Halkayı kendi başına saydıysan doğrudan **Turu ördüm** ile geçebilirsin.
 - Birlikte örerken **Birine öğretiyorum** bölümünü kullan. Uygulama, öğrencinin ördüğü fiziksel ilmeği algılamaz. Sayaç elle ilerler.
-- `path.js` ana sayfadaki öneriyi, `coach.js` adımları ve kısa dersleri, `decrease.js` eksiltme çizimini yönetir. 76 tarifte hazırlık ve bitirme bilgisi proje kaydında saklanır. İki başlangıç projesi kendi öğretim akışını kullanır.
+- `path.js` ana sayfadaki öneriyi, `coach.js` adımları ve kısa dersleri, `decrease.js` eksiltme çizimini yönetir. 148 tarifte hazırlık ve bitirme bilgisi proje kaydında saklanır. İki başlangıç projesi kendi öğretim akışını kullanır.
 
 ## İlk deneme
 
@@ -97,14 +97,20 @@ Başlangıç rehberi 22 adım içerir. Altı ortak hareketten sonra iki ayrı yo
 - Kategori, teknik, seviye ve süreyi birlikte seç. Sonuçları süre, seviye veya ada göre sırala. Arama Türkçe klavye gerektirmez. Örneğin `tig canta` veya `sis bere` yaz.
 - **Deseni dene** ilgili örneği açar. Çalışma sırasında **Tarife dön** seçeneği aynı ürünü açar. Prova ve proje ayrı ilerler.
 - Daire, sepet ve altıgen tur sayar. Beş motifte her adım için sayılan birim ayrıca belirtilir. Örneğin papatyada 10 sık iğne ardından 5 yaprak sayılır. File çantada kemerler sayılır.
-- Ölçü verilen modellerde 10 × 10 cm deneme parçası için hedef sıklık belirtilir. Sağlanan süreler tasarım tahminidir. Yeni ürün kartlarındaki görseller yapay zekâ ile üretilmiştir. Doku ve kenar ayrıntıları tarifle birebir örtüşmeyebilir.
+- Ölçü verilen modellerde 10 × 10 cm deneme parçası için hedef sıklık belirtilir. Sağlanan süreler tasarım tahminidir. Fotoğraflı kartlardaki görseller yapay zekâ ile üretilmiştir. Doku ve kenar ayrıntıları tarifle birebir örtüşmeyebilir.
 - Yayın öncesinde her örnek gerçek iplikle örülmeli. İp metrajı, alet numarası, bitmiş ölçü, yapım süresi ve takılınan adımlar ölçülerek tarif ve görsel birlikte kontrol edilmeli.
+
+## Yuma kütüphanesi
+
+Ana sayfada 150 tarif, 104 desen, 14 teknik ve 24 ipucu için ayrı girişler bulunur. 18 kategoriden birini seçebilir veya aramada `şema` yazarak desenli parçaları açabilirsin. 72 yeni tarif, 36 kullanım biçimi için birer şiş ve tığ tasarımı içerir. İki tasarımın motifleri ve ilmek yönergeleri farklıdır.
+
+`studio-collection.js` içinde sekiz satırlık bir desen, tek renkte yapılacak ilmekleri gösterir. Her satır için bir bayt kullanılır. Satırlar kapağın üstünden altına dizilir. İlk çalışılan sıra ise alttadır. Şişte arka yüz işlemleri ters çevrilir. Tığda yüksek ve alçak ilmekler aynı yönergeleri korur. Kapak görsellerini yeniden üretmek için macOS üzerinde Homebrew ile libwebp kurulu olduğunda `bash tools/charts.sh` komutunu çalıştır.
 
 ## Desen provası
 
-Dersler ekranından **Desen provası** kartını aç. 16 şiş ve 16 tığ örneğinde her sıra 6 veya 8 ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
+Dersler ekranından **Desen provası** kartını aç. 52 şiş ve 52 tığ örneğinde her sıra 6 veya 8 ilmekten oluşur. Ok etkin kutuyu, altı çizili grup o anda örülecek ilmekleri gösterir. Şemadaki işaretler yapılan işlemleri kaydeder. Sıra dönüşlerinde ok yön değiştirir.
 
-**İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. Sekiz desenli yedekler açılırken ilerleme korunur. Eski Desen ustası rozeti sekiz desende kalır. 32 deseni bitirdiğinde Desen koleksiyoncusu açılır.
+**İpucu** ile hareketi incele, **Hareketi izle** ile ilgili derse git ve **Provaya dön** ile kaldığın ilmeğe dön. Doğru seçimler tarayıcıda desen başına ayrı saklanır. İlk tamamlamada 20 puan kazanırsın. **Tekrar ör** seçimi o desenin kutularını temizler ve kazanılan puanı korur. 8 ve 32 desenli yedekler açılırken ilerleme korunur. Eski Desen ustası rozeti sekiz desende kalır. 32 deseni bitirdiğinde Desen koleksiyoncusu açılır.
 
 ## Eller ve görsel sorular
 
@@ -145,7 +151,7 @@ Dersler ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve k�
 
 - `scenes.js` ilmek, ip ve araçların üç boyutlu konumlarını hesaplar. `depth.js` gölgeleme ve örtüşmeyi derinlik tamponuyla çözer. `camera.js` görünüm ve sürüklemeyi yönetir. Hareket sırasında çözünürlük düşürülür.
 - `rehearsal.js` desen dizilerini, sıra yönünü, şema ve prova akışını içerir. Kayıtlarla uyum için desen sırası korunmalıdır.
-- `catalog.js` 78 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js`, `hooks.js`, `garden.js`, `pockets.js` ve `gifts.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
+- `catalog.js` 150 projeyi ve 14 mini dersi bir araya getirir. Yeni tarifler `knits.js`, `hooks.js`, `garden.js`, `pockets.js` ve `gifts.js`, yeni provalar `samples.js`, arama ve filtreler `shelf.js` içinde. Yeni sürümlerde yeni tarifleri mevcut grupların sonrasına ekle ve önbellek listesini güncelle. Her tarifin sıra yönergesi, malzeme ve bitirme adımları bulunur.
 - `model.js` ilerlemeyi, tek seferlik ödülleri, haftalık günleri ve yedek doğrulamayı yönetir. Puanlar kazanılan ve harcanan tutarlardan hesaplanır.
 - `app.js` sayfa, diyalog, kayıt ve erişilebilir etkileşimleri yönetir. `art.js` simgeleri üretir.
 - `guides.js` her hareket için uygulama, sonuç kontrolü ve hata giderme metinlerini içerir. `motion.js` Canvas çizimlerini, `player.js` oynatmayı yönetir. Dersler iki ayrı öğrenme yolunda sıralanır. Eski yedeklerle uyum için ders ve proje indisleri sabit kalmalıdır.
@@ -155,7 +161,7 @@ Dersler ekranındaki her teknikte üç bölüm, fiziksel uygulama önerisi ve k�
 
 ## Sınırlar
 
-Örnek bir web uygulamasıdır. Plus fiyat ekranında gerçek ödeme yapılmaz. Bulut eşitleme, hesap, video ve kamera analizi yoktur. Teknik şemalar hareketlerin kavramsal temsilleridir. Tarifler, tahmini süreler ve görseller bir örgü eğitmeniyle ve farklı ip kalınlıklarıyla fiziksel olarak doğrulanmadan ticari eğitim materyali olarak sunulmamalıdır.
+Örnek bir web uygulamasıdır. Plus fiyat ekranında gerçek ödeme yapılmaz. Bulut eşitleme, hesap ve kamera analizi yoktur. Teknik şemalar hareketlerin kavramsal temsilleridir. Tarifler, tahmini süreler ve görseller bir örgü eğitmeniyle ve farklı ip kalınlıklarıyla fiziksel olarak doğrulanmadan ticari eğitim materyali olarak sunulmamalıdır.
 
 Ürün ve atölye görselleri bu örnek için üretildi. DM Sans ve Fraunces alt kümelerinin OFL lisansları `dist/assets/` içindedir.
 

@@ -1,3 +1,4 @@
+import {studioProjects} from './studio-collection.js'
 import {giftProjects} from './gifts.js'
 import {attachSequence,stripe} from './sequence.js'
 import {pocketProjects} from './pockets.js'
@@ -101,7 +102,8 @@ export const projects = [
   ...release8.map((p,i)=>({...p,photo:'yarn'+i})),
   ...gardenProjects,
   ...pocketProjects,
-  ...giftProjects
+  ...giftProjects,
+  ...studioProjects
 ]
 const legacy=[
  ['Ev tekstili',45,'Haroşa',8],['Saç aksesuarı',120,'İnce lastik',0],

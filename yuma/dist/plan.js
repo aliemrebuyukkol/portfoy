@@ -7,6 +7,12 @@ export const collections=[
  [53,63,62,76,51,12,18,44,46,47,1,15,14,3],
  [68,75,52,66,58,54,59,57,55,56,9,61,29,33]
 ]
+// Keep the original lists and IDs; add matching chart projects by use.
+for(const [id,p] of projects.entries()){
+ if(!p.repeat)continue
+ const theme={'Küçük hediyeler':0,'Kitap ve kırtasiye':0,'Sofra ve ev':1,'Kumaş ve örgü':1,'Günlük aksesuar':2,'Duvar atölyesi':3}[p.group]
+ collections[theme].push(id)
+}
 export const durations=[5,10,20,30]
 export const teaching=d=>d.level===3
 export const firstSteps=d=>d.level===0||teaching(d)
@@ -43,23 +49,43 @@ function validChoices(d,num){
  return true
 }
 export function validPlan(s){
- if(s.plan!==undefined&&!validChoices(s.plan,5))return false
+ if(s.plan!==undefined&&(!validChoices(s.plan,5)||(s.plan.trialComplete!==undefined&&s.plan.trialComplete!==true)))return false
  const d=s.onboard
  if(d===undefined)return true
  return !s.making&&!s.row.active&&(!s.first.active||!s.first.at)&&Number.isInteger(d?.at)&&d.at>=0&&d.at<=8&&
   validChoices(d,d.at-1)&&typeof d.left==='boolean'&&Number.isInteger(d.goal)&&d.goal>=1&&d.goal<=7&&
-  (d.answer===null||d.project!==null&&[0,1,2].includes(d.answer))
+  (d.answer===null||d.project!==null&&[0,1,2].includes(d.answer))&&
+  (d.trialWon===undefined||d.project!==null&&d.trialWon===true)&&
+  (d.trialCount===undefined||d.project!==null&&Number.isInteger(d.trialCount)&&d.trialCount>=0&&d.trialCount<=3-projects[d.project].type&&
+   (d.answer===null||d.trialCount<3-projects[d.project].type&&d.answer!==2-projects[d.project].type-d.trialCount))
+}
+// Older drafts only stored the first answer. A correct one still counts.
+export function trialProgress(d){
+ const tool=projects[d.project].type,total=3-tool
+ const n=d.trialCount??Number(d.answer===total-1)
+ return {tool,total,n,target:total-1-n,done:n===total}
+}
+export function resetTrial(d){
+ d.answer=null
+ delete d.trialCount
+}
+export function advanceTrial(d,id){
+ if(d?.at!==6||!projects[d.project]||![0,1,2].includes(id))return false
+ const {done,n,target,total}=trialProgress(d)
+ if(done||id>target&&id<total)return false
+ d.trialCount=n+Number(id===target)
+ d.answer=id===target?null:id
+ if(d.trialCount===total)d.trialWon=true
+ return true
 }
 export function selectOption(d,v){
  const key=fields[d.at-1]
  if(!key||!Number.isInteger(v))return false
- const next={...d,[key]:v}
- if(v!==d[key]){
-  if(d.at<=4)next.project=null
-  next.answer=null
- }
+ const previous=d[key],next={...d,[key]:v}
+ if(v!==previous&&d.at<=4)next.project=null
  if(!validChoices(next,d.at))return false
  Object.assign(d,next)
+ if(v!==previous){resetTrial(d);delete d.trialWon}
  return true
 }
 export const canContinue=d=>d.at===0||d.at>5||d[fields[d.at-1]]!==null
@@ -67,6 +93,7 @@ export function applyPlan(s){
  const d=s.onboard
  if(!d||d.at!==8||!validPlan(s))return false
  s.plan=Object.fromEntries(fields.map(key=>[key,d[key]]))
+ if(d.trialWon)s.plan.trialComplete=true
  s.left=d.left;s.goal=d.goal;s.track=projects[d.project].type
  delete s.onboard
  return true

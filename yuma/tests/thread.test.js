@@ -13,9 +13,9 @@ const setup=i=>{
  const w=s.work[i]={...blank(i),byOne:true,ready:true}
  return {s,w,p:projects[i]}
 }
-test('54 tarifte her sıra hedefe ulaşıyor, harcanan taban ilmekleri ve hareketler tutarlı',()=>{
+test('126 tarifte her sıra hedefe ulaşıyor, harcanan taban ilmekleri ve hareketler tutarlı',()=>{
  const items=projects.flatMap((p,i)=>p.sequence?[i]:[])
- assert.equal(items.length,54)
+ assert.equal(items.length,126)
  for(const i of items){
   const {p,w,s}=setup(i)
   let previous=p.count
