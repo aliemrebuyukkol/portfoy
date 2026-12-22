@@ -2,6 +2,13 @@ import SwiftUI
 import PDFKit
 import UniformTypeIdentifiers
 
+struct PatternCounterSummary: Identifiable {
+    let id: Int
+    let name: String
+    let value: Int
+    let cycle: Int
+}
+
 struct PatternRequest {
     let index: Int
     let name: String
@@ -10,6 +17,7 @@ struct PatternRequest {
     let page: Int
     let id: UUID?
     let notes: [Int: String]
+    let linkedCounters: [PatternCounterSummary]
 
     init?(_ input: [String: Any]) {
         guard let index = input["index"] as? Int, (0..<24).contains(index),
@@ -29,6 +37,17 @@ struct PatternRequest {
             }
         }
         notes = cues
+        var counters = [PatternCounterSummary]()
+        for raw in input["counters"] as? [[String: Any]] ?? [] {
+            if let cid = raw["id"] as? Int,
+               let cname = raw["name"] as? String,
+               let cval = raw["value"] as? Int,
+               let ccycle = raw["cycle"] as? Int,
+               raw["linked"] as? Bool == true {
+                counters.append(PatternCounterSummary(id: cid, name: cname, value: cval, cycle: ccycle))
+            }
+        }
+        linkedCounters = counters
     }
 }
 
@@ -137,7 +156,7 @@ final class PatternPicker: NSObject, UIDocumentPickerDelegate {
                 guard let host else { return }
                 let page = min(request.page, document.pageCount)
                 update?(request.index, id, page, request.row)
-                let reader = PatternReader(document: document, request: request, progress: ReaderProgress(page: page, row: request.row)) { [weak self] at, row in
+                let reader = PatternReader(document: document, request: request, pdfID: id, progress: ReaderProgress(pdfID: id, page: page, row: request.row)) { [weak self] at, row in
                     self?.update?(request.index, id, at, row)
                 }
                 let screen = UIHostingController(rootView: reader)
@@ -176,54 +195,155 @@ private struct SheetView: UIViewRepresentable {
 }
 
 private final class ReaderProgress: ObservableObject {
+    let pdfID: UUID
+    let baseRow: Int
     @Published var page: Int
     @Published var row: Int
-    @Published var showGuide = false
-    @Published var position: CGFloat = 0.5
+    @Published var showGuide: Bool
+    @Published var showVertical: Bool
+    @Published var keepAwake: Bool
+    @Published var position: CGFloat
+    @Published var verticalPosition: CGFloat
+    @Published var bandHeight: CGFloat
+    @Published var colorIndex: Int
+    @Published var showJumpAlert = false
+    @Published var jumpText = ""
 
-    init(page: Int, row: Int) {
+    private var keyPrefix: String { "yuma.pdf.guide." + pdfID.uuidString }
+
+    init(pdfID: UUID, page: Int, row: Int) {
+        self.pdfID = pdfID
+        self.baseRow = row
         self.page = page
         self.row = row
+        let ud = UserDefaults.standard
+        let prefix = "yuma.pdf.guide." + pdfID.uuidString
+        let savedY = ud.double(forKey: prefix + ".y")
+        let savedX = ud.double(forKey: prefix + ".x")
+        let savedH = ud.double(forKey: prefix + ".h")
+        self.showGuide = ud.bool(forKey: prefix + ".on")
+        self.showVertical = ud.bool(forKey: prefix + ".v")
+        self.keepAwake = true
+        self.position = (savedY >= 0.04 && savedY <= 0.96) ? CGFloat(savedY) : 0.5
+        self.verticalPosition = (savedX >= 0.04 && savedX <= 0.96) ? CGFloat(savedX) : 0.5
+        self.bandHeight = (savedH >= 16 && savedH <= 64) ? CGFloat(savedH) : 28
+        self.colorIndex = ud.integer(forKey: prefix + ".c") % 3
+    }
+
+    func persistGuide() {
+        let ud = UserDefaults.standard
+        ud.set(showGuide, forKey: keyPrefix + ".on")
+        ud.set(showVertical, forKey: keyPrefix + ".v")
+        ud.set(Double(position), forKey: keyPrefix + ".y")
+        ud.set(Double(verticalPosition), forKey: keyPrefix + ".x")
+        ud.set(Double(bandHeight), forKey: keyPrefix + ".h")
+        ud.set(colorIndex, forKey: keyPrefix + ".c")
     }
 }
 
 private struct PatternReader: View {
     let document: PDFDocument
     let request: PatternRequest
+    let pdfID: UUID
     @ObservedObject var progress: ReaderProgress
     let update: (Int, Int) -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var priorIdleTimer = false
     private let pine = Color(red: 0.12, green: 0.32, blue: 0.24)
+    private let guideColors: [Color] = [.orange, Color(red: 0.14, green: 0.44, blue: 0.30), .blue]
+
+    private var activeGuideColor: Color {
+        guideColors[abs(progress.colorIndex) % guideColors.count]
+    }
+
+    private func linkedValue(for c: PatternCounterSummary) -> String {
+        let delta = progress.row - progress.baseRow
+        let v = max(0, min(9999, c.value + delta))
+        if c.cycle > 0 {
+            let step = v == 0 ? 0 : ((v - 1) % c.cycle) + 1
+            return "\(step)/\(c.cycle)"
+        }
+        return "\(v)"
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
+            HStack(spacing: 6) {
                 Button(NSLocalizedString("common.done", comment: "")) { dismiss() }.frame(minHeight: 44)
                 Spacer()
                 Text(request.name).font(.headline).lineLimit(1)
                 Spacer()
-                Button { progress.showGuide.toggle() } label: {
-                    Image(systemName: "ruler").frame(width: 48, height: 44).contentShape(Rectangle())
-                }.accessibilityLabel(NSLocalizedString(progress.showGuide ? "pdf.hideGuide" : "pdf.showGuide", comment: ""))
+                Button {
+                    progress.keepAwake.toggle()
+                    UIApplication.shared.isIdleTimerDisabled = progress.keepAwake
+                } label: {
+                    Image(systemName: progress.keepAwake ? "sun.max.fill" : "sun.max")
+                        .frame(width: 40, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(progress.keepAwake ? "Keep screen awake: on" : "Keep screen awake: off")
+                Menu {
+                    Button {
+                        progress.showGuide.toggle()
+                        progress.persistGuide()
+                    } label: {
+                        Label(NSLocalizedString(progress.showGuide ? "pdf.hideGuide" : "pdf.showGuide", comment: ""), systemImage: "ruler")
+                    }
+                    Button {
+                        progress.showVertical.toggle()
+                        progress.persistGuide()
+                    } label: {
+                        Label(progress.showVertical ? "Hide vertical marker" : "Show vertical marker", systemImage: "line.3.horizontal.decrease")
+                    }
+                    Divider()
+                    Button("Thin bar") { progress.bandHeight = 18; progress.showGuide = true; progress.persistGuide() }
+                    Button("Medium bar") { progress.bandHeight = 28; progress.showGuide = true; progress.persistGuide() }
+                    Button("Tall bar") { progress.bandHeight = 46; progress.showGuide = true; progress.persistGuide() }
+                    Divider()
+                    Button("Switch highlight color") {
+                        progress.colorIndex = (progress.colorIndex + 1) % 3
+                        progress.showGuide = true
+                        progress.persistGuide()
+                    }
+                } label: {
+                    Image(systemName: progress.showGuide || progress.showVertical ? "ruler.fill" : "ruler")
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(NSLocalizedString(progress.showGuide ? "pdf.hideGuide" : "pdf.showGuide", comment: ""))
             }.padding(.horizontal)
             GeometryReader { geo in
                 SheetView(document: document, index: progress.page - 1)
                     .overlay {
+                        if progress.showVertical {
+                            Rectangle().fill(activeGuideColor.opacity(0.20)).frame(width: 18)
+                                .overlay(alignment: .leading) { Rectangle().fill(activeGuideColor).frame(width: 2) }
+                                .overlay(alignment: .top) {
+                                    Image(systemName: "arrow.left.and.right").font(.caption2).foregroundStyle(.white)
+                                        .padding(6).background(pine, in: Circle()).padding(.top, 8)
+                                }
+                                .frame(width: 44).contentShape(Rectangle())
+                                .position(x: progress.verticalPosition * geo.size.width, y: geo.size.height / 2)
+                                .gesture(DragGesture(coordinateSpace: .named("pattern")).onChanged { value in
+                                    progress.verticalPosition = min(0.96, max(0.04, value.location.x / max(geo.size.width, 1)))
+                                }.onEnded { _ in progress.persistGuide() })
+                        }
+                    }
+                    .overlay {
                         if progress.showGuide {
-                            Rectangle().fill(.orange.opacity(0.23)).frame(height: 26)
-                                .overlay(alignment: .bottom) { Rectangle().fill(.orange).frame(height: 2) }
+                            Rectangle().fill(activeGuideColor.opacity(0.22)).frame(height: progress.bandHeight)
+                                .overlay(alignment: .bottom) { Rectangle().fill(activeGuideColor).frame(height: 2) }
                                 .overlay(alignment: .trailing) {
                                     Image(systemName: "arrow.up.and.down").foregroundStyle(.white)
                                         .padding(7).background(pine, in: Circle())
                                 }
-                                .frame(height: 44).contentShape(Rectangle())
+                                .frame(height: max(44, progress.bandHeight)).contentShape(Rectangle())
                                 .position(x: geo.size.width / 2, y: progress.position * geo.size.height)
                                 .gesture(DragGesture(coordinateSpace: .named("pattern")).onChanged { value in
                                     progress.position = min(0.96, max(0.04, value.location.y / max(geo.size.height, 1)))
-                                })
+                                }.onEnded { _ in progress.persistGuide() })
                                 .accessibilityLabel(NSLocalizedString("pdf.guide", comment: ""))
                                 .accessibilityAdjustableAction { direction in
                                     progress.position = min(0.96, max(0.04, progress.position + (direction == .increment ? 0.04 : -0.04)))
+                                    progress.persistGuide()
                                 }
                         }
                     }.coordinateSpace(name: "pattern")
@@ -241,6 +361,21 @@ private struct PatternReader: View {
                 Button { progress.page += 1 } label: { Image(systemName: "chevron.right").frame(width: 48, height: 44).contentShape(Rectangle()) }
                     .disabled(progress.page >= document.pageCount).accessibilityLabel(NSLocalizedString("pdf.nextPage", comment: ""))
             }.padding(.horizontal)
+            if !request.linkedCounters.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(request.linkedCounters) { counter in
+                            HStack(spacing: 4) {
+                                Image(systemName: "link").font(.caption2)
+                                Text(counter.name).font(.caption.weight(.semibold))
+                                Text(linkedValue(for: counter)).font(.caption.monospacedDigit().bold())
+                            }
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(pine.opacity(0.11), in: Capsule())
+                        }
+                    }.padding(.horizontal)
+                }.padding(.bottom, 4)
+            }
             if let note = request.notes[progress.row + 1] {
                 Text(note).font(.callout.bold()).padding(8).frame(maxWidth: .infinity)
                     .background(.orange.opacity(0.18)).accessibilityLabel(String(format: NSLocalizedString("pdf.rowNotePrefix", comment: ""), note))
@@ -253,10 +388,34 @@ private struct PatternReader: View {
                         .font(.headline).frame(maxWidth: .infinity, minHeight: 52).contentShape(Rectangle())
                 }.foregroundStyle(.white).background(pine, in: Capsule()).disabled(progress.row == request.total)
             }.padding(.horizontal).padding(.vertical, 8)
-            Text(String(format: NSLocalizedString("pdf.rowsDone", comment: ""), progress.row, request.total)).font(.footnote).padding(.bottom, 6)
+            Button {
+                progress.jumpText = String(progress.row)
+                progress.showJumpAlert = true
+            } label: {
+                HStack(spacing: 5) {
+                    Text(String(format: NSLocalizedString("pdf.rowsDone", comment: ""), progress.row, request.total))
+                    Image(systemName: "pencil").font(.caption2)
+                }.font(.footnote).padding(.bottom, 6)
+            }
         }
         .tint(pine).foregroundStyle(pine).background(Color(red: 0.99, green: 0.98, blue: 0.95))
         .preferredColorScheme(.light)
+        .alert(request.name, isPresented: $progress.showJumpAlert) {
+            TextField("0–\(request.total)", text: $progress.jumpText).keyboardType(.numberPad)
+            Button(NSLocalizedString("common.ok", comment: "")) {
+                if let val = Int(progress.jumpText.trimmingCharacters(in: .whitespaces)), (0...request.total).contains(val) {
+                    progress.row = val
+                }
+            }
+            Button(NSLocalizedString("common.close", comment: ""), role: .cancel) {}
+        }
+        .onAppear {
+            priorIdleTimer = UIApplication.shared.isIdleTimerDisabled
+            UIApplication.shared.isIdleTimerDisabled = progress.keepAwake
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = priorIdleTimer
+        }
         .onChange(of: progress.page) { update(progress.page, progress.row) }
         .onChange(of: progress.row) { update(progress.page, progress.row) }
     }

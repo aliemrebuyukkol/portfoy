@@ -1,0 +1,42 @@
+/* Craft Toolkit: shaping calculator, needle/hook converter, yarn substitution, TR/US/UK glossary */
+.tkShell{display:grid;gap:14px}
+.tkTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#eef0e7;padding:5px;border-radius:18px}
+.tkTabs button{min-height:40px;padding:8px 10px;border-radius:14px;font-size:.86rem;font-weight:700;color:#45584b;line-height:1.2}
+.tkTabs button.chosen{background:var(--pine);color:#fff}
+.tkBody p{margin:4px 0 10px;font-size:.93rem}
+.tkMode{margin:6px 0 12px}
+.tkForm h3{margin:12px 0 2px;font-size:.94rem;color:var(--pine)}
+.tkTriple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tkTriple label{margin:6px 0}
+.tkResult{background:#f3eddf;border:1px solid #e4dac6;border-radius:20px;padding:16px;margin-top:8px}
+.tkFormula{font:700 1.08rem/1.45 DM,sans-serif;color:var(--ink);margin:8px 0 12px!important}
+.tkBig{font:500 2rem/1.15 Fraunces,Georgia,serif;color:var(--pine);margin:6px 0 10px!important;font-variant-numeric:tabular-nums}
+.tkBig span{font-size:1.15rem;color:#526458}
+.tkBar{display:flex;gap:3px;margin:10px 0 8px;min-height:28px;align-items:stretch}
+.tkSeg{display:grid;place-items:center;font-style:normal;font-size:.76rem;font-weight:700;border-radius:8px;padding:0 4px;min-width:20px;font-variant-numeric:tabular-nums}
+.tkSeg.plain{background:#e3eadb;color:#27523b}
+.tkSeg.inc{background:#f6d5b8;color:#823a1d;min-width:22px}
+.tkSeg.dec{background:#e9d6dc;color:#782941;min-width:22px}
+.tkSeg.more{background:#ece6d8;color:#5e685d}
+.tkHint{display:block;margin-top:4px;color:#516254}
+.tkError{color:#943521;font-weight:600;padding:10px 0}
+.tkMatch{display:inline-block;padding:6px 12px;border-radius:20px;font-size:.84rem;font-weight:700}
+.tkMatch.ok{background:#dce9d6;color:#1e4d34}
+.tkMatch.warn{background:#f7dfcc;color:#7e3a1d}
+.tkCard{background:#f3eddf;border:1px solid #e4dac6;border-radius:22px;padding:18px;text-align:center;margin:10px 0 14px}
+.tkMm{font:500 3rem/1.05 Fraunces,Georgia,serif;color:var(--pine);font-variant-numeric:tabular-nums}
+.tkMm span{font-size:1.25rem;color:#586a5c}
+.tkGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px;padding:12px 0;border-top:1px solid #dfd4bf;border-bottom:1px solid #dfd4bf}
+.tkGrid b{display:block;font:700 1.25rem/1.2 Fraunces,Georgia,serif;color:var(--ink);margin-top:3px}
+.tkWeight{display:block;color:#506154;font-weight:600}
+.tkChips{display:flex;flex-wrap:wrap;gap:6px}
+.tkChips button{min-height:40px;padding:8px 12px;font-size:.86rem;border-radius:18px}
+.tkChips button.chosen{background:var(--pine);color:#fff}
+.tkGloss{display:grid;gap:8px;margin-top:8px}
+.tkGlossRow{background:#fffefa;border:1px solid var(--edge);border-radius:16px;padding:12px 14px}
+.tkGlossTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tkTag{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:14px;background:#e8efe1;color:var(--pine)}
+.tkGlossCols{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:#31493c;margin-bottom:4px}
+@media(min-width:540px){
+ .tkTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

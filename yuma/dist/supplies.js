@@ -21,12 +21,24 @@ export function validMediaID(s){
 function validLot(l){
  return l&&num(l.id,1e9,1)&&nameOK(l.name)&&num(l.grams,1000000)&&num(l.unit,5000,1)&&num(l.price,99999999)
 }
+export const GEAR_KINDS={needles:'Düz şiş',circular:'Misinalı şiş',dpn:'Çorap şişi (5’li)',hook:'Tığ'}
+function validGear(g){
+ return g&&num(g.id,1e9,1)&&Object.hasOwn(GEAR_KINDS,g.kind)&&
+  typeof g.size==='string'&&/^\d{1,2}(\.\d{1,2})?$/.test(g.size)&&
+  Number(g.size)>=0.5&&Number(g.size)<=30&&
+  num(g.cable??0,200)&&
+  typeof g.material==='string'&&g.material.length<=24&&
+  typeof g.note==='string'&&g.note.length<=60&&
+  (g.busy===undefined||typeof g.busy==='boolean')
+}
 function validLabor(l){
  return l&&num(l.minutes,600000)&&num(l.rate,99999999)&&num(l.extra,99999999)&&num(l.sale,99999999)
 }
 export function validSupplies(s){
  const list=s.stock===undefined?[]:s.stock
  if(!Array.isArray(list)||list.length>80||!list.every(validLot)||new Set(list.map(l=>l.id)).size!==list.length)return false
+ const gear=s.gear===undefined?[]:s.gear
+ if(!Array.isArray(gear)||gear.length>60||!gear.every(validGear)||new Set(gear.map(g=>g.id)).size!==gear.length)return false
  const photos=new Set()
  return (s.notebook||[]).every(p=>{
   if(p.labor!==undefined&&!validLabor(p.labor))return false
@@ -86,6 +98,7 @@ export function inventory(s,project,search=''){
  ${btn('lot','İplik ekle','btn full')}
  ${list.length>3?search:''}
  ${list.map(l=>btn('lot:'+l.id,'<span>'+esc(l.name)+'<small>'+l.unit+' g · '+cash(l.price)+'</small></span><b>'+l.grams+' g</b>','yarnLine')).join('')}
+ <div class="chips">${btn('gear','Şiş ve tığlarım','soft')}${btn('toolkit:yarn','İplik dönüşümü','soft')}</div>
  ${project?btn('costs',ready.length?'Projeye dön ve ip kullan':'Proje maliyetine dön'):''}</div>`
 }
 export function lotEditor(l){
@@ -127,4 +140,60 @@ export function journalView(p,native){
  ${native?'<label class="check"><input name="photo" type="checkbox"> Fotoğraf seçerek kaydet</label><small>Fotoğraflar cihazda kalır. JSON yedeği görselleri içermez.</small>':''}`,'Anı ekle'):'<p>20 anı kaydettin. Yeni anı için birini kaldır.</p>'}
  <div id="album">${list.map((e,i)=>`<article>${e.photo?btn('viewPhoto:'+i,'<span>Fotoğrafı aç</span>','memoryPhoto') :''}
  <small>${e.date.split('-').reverse().join('.')} · ${e.row} sıra</small><p>${esc(e.text)}</p>${btn('forget:'+i,'Anıyı sil')}</article>`).join('')}</div></div>`
+}
+export function putGear(s,data,id){
+ const list=s.gear??=[]
+ const old=list.find(g=>g.id===id)
+ const next=id||Math.max(0,...list.map(g=>g.id))+1
+ const size=String(data.get('size')||'').trim().replace(',','.')
+ const cableRaw=String(data.get('cable')||'').trim()
+ const gear={
+  id:next,
+  kind:String(data.get('kind')||'needles'),
+  size,
+  cable:cableRaw?Number(cableRaw):0,
+  material:String(data.get('material')||'').trim(),
+  note:String(data.get('note')||'').trim(),
+  busy:data.has('busy')
+ }
+ if(!validGear(gear))return 'Numarayı (0.5–30 mm) ve diğer alanları kontrol et.'
+ if(id&&!old)return 'Araç kaydı bulunamadı.'
+ if(old)Object.assign(old,gear)
+ else if(list.length<60)list.push(gear)
+ else return 'En fazla 60 şiş veya tığ saklayabilirsin.'
+ return ''
+}
+export function toggleGearBusy(s,id){
+ const item=s.gear?.find(g=>g.id===id)
+ if(!item)return false
+ item.busy=!item.busy
+ return true
+}
+export function gearInventory(s,search=''){
+ const list=[...(s.gear||[])].sort((a,b)=>Number(a.size)-Number(b.size)||a.kind.localeCompare(b.kind))
+ const inUse=list.filter(g=>g.busy).length
+ return `<div class="supply">
+  <div class="supplyHero gearHero">${icon('needles',38)}<div><small>${list.length} araç${inUse?' · '+inUse+' kullanımda':''}</small><b>Şiş ve tığlarım</b></div></div>
+  <p>${list.length?'Aynı numarayı tekrar almamak için elindeki şiş ve tığları takip et.':'Elindeki şiş ve tığ numaralarını ekle. Hangisinin bir projede kullanımda olduğunu tek dokunuşla işaretle.'}</p>
+  ${btn('gearItem','Şiş veya tığ ekle','btn full')}
+  ${list.length>3?search:''}
+  ${list.map(g=>`<div class="gearRow" data-indexed>
+   <button type="button" class="yarnLine gearInfo" data-act="gearItem:${g.id}">
+    <span>${esc(g.size)} mm · ${GEAR_KINDS[g.kind]}<small>${[g.cable?g.cable+' cm misina':'',g.material,g.note].filter(Boolean).map(esc).join(' · ')||'Detay eklemek için dokun'}</small></span>
+   </button>
+   <button type="button" class="gearBusy${g.busy?' on':''}" data-act="gearBusy:${g.id}" aria-pressed="${!!g.busy}">${g.busy?'Kullanımda':'Boşta'}</button>
+  </div>`).join('')}
+  <div class="chips">${btn('inventory','İpliklerime geç','soft')}${btn('toolkit:sizes','Numara dönüştürücü','soft')}</div>
+ </div>`
+}
+export function gearEditor(g){
+ return form('gear',`
+  <label>Tür<select name="kind">${Object.entries(GEAR_KINDS).map(([k,v])=>'<option value="'+k+'"'+(g?.kind===k?' selected':'')+'>'+v+'</option>').join('')}</select></label>
+  <div class="pair">
+   <label>Numara (mm)<input inputmode="decimal" type="text" maxlength="5" name="size" required value="${esc(g?.size||'4.0')}" placeholder="4.0"></label>
+   <label>Misina boyu (cm)<input type="number" inputmode="numeric" name="cable" min="0" max="200" value="${g?.cable||''}" placeholder="80"></label>
+  </div>
+  <label>Malzeme<input name="material" maxlength="24" value="${esc(g?.material||'')}" placeholder="Bambu, metal, ahşap…"></label>
+  <label>Not<input name="note" maxlength="60" value="${esc(g?.note||'')}" placeholder="Favori hırka şişim"></label>
+  <label class="check"><input type="checkbox" name="busy" ${g?.busy?'checked':''}> Şu an bir projede kullanımda</label>`,'Aracı kaydet')+(g?btn('discardGear:'+g.id,'Aracı sil'):'')
 }

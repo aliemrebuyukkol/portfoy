@@ -28,11 +28,21 @@ export function measure(p){
 export function validPDF(pdf){
  return pdf!==null&&typeof pdf==='object'&&typeof pdf.id==='string'&&/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(pdf.id)&&Number.isInteger(pdf.page)&&pdf.page>=1&&pdf.page<=500
 }
+function validCounter(c){
+ return c&&typeof c==='object'&&Number.isSafeInteger(c.id)&&c.id>=1&&c.id<=1e9&&
+  typeof c.name==='string'&&c.name.trim().length>0&&c.name.length<=28&&
+  Number.isInteger(c.value)&&c.value>=0&&c.value<=9999&&
+  Number.isInteger(c.cycle)&&(c.cycle===0||(c.cycle>=2&&c.cycle<=200))&&
+  typeof c.linked==='boolean'
+}
 export function validNotebook(list){
  return Array.isArray(list)&&list.length<=24&&list.every(p=>{
   const m=measure(p)
   if(!m||p.recent!==undefined&&typeof p.recent!=='boolean')return false
   if(p.pdf!==undefined&&!validPDF(p.pdf))return false
+  if(p.timerSec!==undefined&&(!Number.isInteger(p.timerSec)||p.timerSec<0||p.timerSec>59))return false
+  const counters=p.counters===undefined?[]:p.counters
+  if(!Array.isArray(counters)||counters.length>6||!counters.every(validCounter)||new Set(counters.map(c=>c.id)).size!==counters.length)return false
   const cues=p.cues===undefined?[]:p.cues
   if(!Array.isArray(cues)||cues.length>20||!cues.every(c=>Number.isInteger(c?.at)&&c.at>=1&&c.at<=m.total&&typeof c.text==='string'&&c.text.trim()&&c.text.length<=100)||new Set(cues.map(c=>c.at)).size!==cues.length)return false
   return typeof p.title==='string'&&p.title.trim()&&p.title.length<=36&&typeof p.note==='string'&&p.note.length<=500&&Number.isInteger(p.row)&&p.row>=0&&p.row<=m.total

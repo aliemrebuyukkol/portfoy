@@ -60,3 +60,26 @@
 }
 .pdfBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .pdfBar .soft{background:#eee4d5;color:#67422e}
+.loomPanel.tapCount{cursor:pointer}
+.tapHint{display:block;margin-top:10px;text-align:center;color:#546758;font-weight:600}
+.linkedStrip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.linkedPill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:18px;background:#e6ede0;color:var(--pine);font-size:.82rem;font-weight:600}
+.linkedPill.hit{background:#f8d9bf;color:#7c371c}
+.timerBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:18px;background:#f4efe4;border:1px solid #e6dfd0;margin:14px 0}
+.timerBar.live{background:#e5efe3;border-color:#c6dbc2}
+.timerInfo{display:flex;align-items:center;gap:10px;color:var(--pine)}
+.timerInfo small{display:block;font-size:.78rem;color:#526458}
+.timerInfo b{display:block;font:700 1.35rem/1.15 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timerBtn{min-height:42px;padding:8px 16px;font-size:.9rem}
+.subCounters{margin:16px 0;padding:14px 16px;border-radius:20px;background:#faf6ee;border:1px solid #e6dfd0}
+.subCounters h3{margin:0;font-size:1rem}
+.subAddBtn{min-height:38px;padding:7px 14px;font-size:.86rem}
+.subCounter{display:grid;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.subCounter:first-of-type{margin-top:10px}
+.subCounter.hit{background:#fdf0e4;margin-inline:-10px;padding:12px 10px;border-radius:14px;border-top-color:transparent}
+.subHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.subLinkBadge{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:12px;background:#e3ecdd;color:var(--pine)}
+.subControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.subVal{min-width:56px;text-align:center;font:700 1.25rem/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.subControls .round{width:40px;height:40px;min-height:40px}
+.subControls .round[aria-pressed=true]{background:#e3ecdd;color:var(--pine)}

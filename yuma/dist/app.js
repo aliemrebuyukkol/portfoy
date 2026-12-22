@@ -1,8 +1,9 @@
 import {detectLang,applyLang,translateDOM,translateText,langOptions,normalizeLang} from './i18n.js'
+import {toolkitView,renderShapingResult,renderYarnResult} from './toolkit.js'
 import {advice,adviceCount,patternIndex,categoryIndex} from './explore.js'
 import {reel,mountFilm,enterStep,updatePick,updateRhythm} from './films.js'
-import {projectTools,inventory,lotEditor,putLot,consume,undoUse,readLabor,previewCost,costView,laborEditor,journalView,validMediaID} from './supplies.js'
-import {pdfControls,manualPattern,manualForm,repeatSummary,resumeIndex,projectPage,counterPanel,cueForm,cuesList,setCue} from './notebook.js'
+import {projectTools,inventory,lotEditor,putLot,consume,undoUse,readLabor,previewCost,costView,laborEditor,journalView,validMediaID,gearInventory,gearEditor,putGear,toggleGearBusy} from './supplies.js'
+import {pdfControls,manualPattern,manualForm,repeatSummary,resumeIndex,projectPage,counterPanel,cueForm,cuesList,setCue,timerBar,formatTimer,totalProjectSeconds,subCountersPanel,counterForm,addCounter,stepCounter,syncLinkedCounters} from './notebook.js'
 import {validPDF,templates,needsPlus,editor,readPattern,measure,estimate} from './tailor.js'
 import {advanceTrial,resetTrial,newDraft,selectOption,applyPlan,canContinue,planTask} from './plan.js'
 import {welcomeHeader,onboarding,paintTrial,planView} from './onboarding.js'
@@ -72,6 +73,58 @@ const progress=n=>`<progress max="100" value="${n}" aria-label="İlerleme %${n}"
 const meta=(p)=>`<span class="meta">${icon(p.type?'hook':'needles',17)} ${types[p.type]} <i></i> ${icon('clock',16)} ${p.time}</span>`
 const handSwitch=()=>`<div class="segments">${['Sağ el','Sol el'].map((x,i)=>btn('hand:'+i,x,state.left===!!i?'chosen':'','aria-pressed="'+(state.left===!!i)+'"')).join('')}</div>`
 const activeLang=()=>detectLang(state.lang)
+const SPEECH_LANGS={tr:'tr-TR',en:'en-US',de:'de-DE',fr:'fr-FR',es:'es-ES',it:'it-IT',nl:'nl-NL',ja:'ja-JP',ko:'ko-KR','zh-Hans':'zh-CN',ar:'ar-SA',pl:'pl-PL',sv:'sv-SE',ru:'ru-RU'}
+const tkState={tab:'shaping',cur:48,delta:6,mode:'inc',sizeKind:'needles',mm:'4.0',gCraft:'all',yarn:{origSkeins:4,origGrams:50,origMeters:120,newGrams:100,newMeters:210,bufferPct:10}}
+let gearID=0,timerStart=null,timerTick=null
+function liveTimerExtra(){
+ return timerStart===null?0:Math.max(0,Math.floor((Date.now()-timerStart)/1000))
+}
+function flushTimer(refresh=false){
+ if(timerStart===null)return
+ clearTimeout(timerTick);timerTick=null
+ const elapsed=liveTimerExtra()
+ timerStart=null
+ const p=state.notebook?.[customIndex]
+ if(p&&elapsed>0){
+  const totalSec=(p.timerSec||0)+elapsed
+  const addMin=Math.floor(totalSec/60)
+  p.timerSec=totalSec%60
+  if(addMin>0){
+   const base=p.labor||{minutes:0,rate:0,extra:0,sale:0}
+   p.labor={...base,minutes:Math.min(600000,(base.minutes||0)+addMin)}
+  }
+  save()
+ }
+ if(refresh&&page==='personalProject'){
+  const box=$('#timerBox')
+  if(box&&p){box.innerHTML=timerBar(p,false,0);translateDOM(box,activeLang())}
+  refreshTools()
+ }
+}
+function scheduleTimerTick(){
+ clearTimeout(timerTick)
+ if(timerStart===null)return
+ timerTick=setTimeout(()=>{
+  const p=state.notebook?.[customIndex],clock=$('#timerClock')
+  if(timerStart===null||page!=='personalProject'||!p){flushTimer(false);return}
+  if(clock)clock.textContent=formatTimer(totalProjectSeconds(p)+liveTimerExtra())
+  scheduleTimerTick()
+ },1000)
+}
+function startTimer(){
+ if(page!=='personalProject'||!state.notebook?.[customIndex])return
+ timerStart=Date.now()
+ const box=$('#timerBox')
+ if(box){box.innerHTML=timerBar(state.notebook[customIndex],true,0);translateDOM(box,activeLang())}
+ scheduleTimerTick()
+}
+function showToolkit(tab=tkState.tab){
+ tkState.tab=tab
+ open('Örgü araçları',toolkitView(tab,tkState))
+}
+function showGear(){
+ open('Şiş ve tığlarım',gearInventory(state,listSearch('Numara veya tür ara')))
+}
 function maybeRequestReview(){
  if(!ios||state.reviewed)return
  state.reviewed=true
@@ -187,11 +240,12 @@ function refreshShelf(){
  limit=12
  main.querySelectorAll('.shelfChip').forEach((b,i)=>b.setAttribute('aria-pressed',String(groups[i]===options.group)))
  $('#results').innerHTML=gallery()
+ translateDOM($('#results'),activeLang())
  $('#choiceCount').textContent=activeCount(options)?' · '+activeCount(options):''
 }
 function library(){
  return `<div class="heading row"><h1>Tarifler <small class="libraryCount">${projects.length}</small></h1>
- ${btn('book',icon('book',18)+' Defterim','soft')}</div>
+ <div class="chips" style="margin:0">${btn('toolkit:shaping',icon('ruler',18)+' Araçlar','soft')}${btn('book',icon('book',18)+' Defterim','soft')}</div></div>
  <div class="shelfTabs">${Object.entries(shelves).map(([id,title])=>btn('filter:'+id,title,id===filter?'selected':'','aria-pressed="'+(id===filter)+'"')).join('')}</div>
  <div class="shelfBar">
  <label class="search">${icon('search')}<input type="search" id="search" placeholder="Tarif veya desen ara" aria-label="Tarif ara" value="${esc(query)}"></label>
@@ -313,7 +367,8 @@ window.yumaStore=(owned,data,message)=>{
 function updateDesign(form){
  const p=readPattern(new FormData(form))
  $('#estimate').innerHTML=estimate(p)
- $('#createCustom').textContent=!plus&&needsPlus(p,state.notebook||[])?'Plus seçeneklerini gör':'Tarifimi oluştur'
+ translateDOM($('#estimate'),activeLang())
+ $('#createCustom').textContent=translateText(!plus&&needsPlus(p,state.notebook||[])?'Plus seçeneklerini gör':'Tarifimi oluştur',activeLang())
  $('#tailorError').textContent=''
 }
 function book(){
@@ -338,19 +393,21 @@ function openPattern(pick){
  if(modal.open)close()
  window.speechSynthesis?.cancel()
  ios.postMessage({event:'pattern',index:customIndex,title:p.title,row:p.row,total:measure(p).total,
-  cues:p.cues||[],id:p.pdf?.id||'',page:p.pdf?.page||1,pick})
+  cues:p.cues||[],counters:p.counters||[],id:p.pdf?.id||'',page:p.pdf?.page||1,pick})
 }
 window.yumaPattern=(index,id,at,row)=>{
  const p=state.notebook?.[index]
  if(!ios||locked||page!=='personalProject'||customIndex!==index||!p||!validPDF({id,page:at})||
     !Number.isInteger(row)||row<0||row>measure(p).total)return
- const changed=p.row!==row
- if(row>p.row){track(state);ios.postMessage({event:'row'})}
+ const delta=row-p.row
+ const changed=delta!==0
+ if(delta>0){track(state);ios.postMessage({event:'row'})}
+ if(changed)syncLinkedCounters(p,delta)
  p.row=row
  p.pdf={id,page:at}
  save()
  const tools=$('#pdfTools')
- if(tools)tools.innerHTML=pdfControls(p)
+ if(tools){tools.innerHTML=pdfControls(p);translateDOM(tools,activeLang())}
  if(changed)refreshCustom()
 }
 function refreshCustom(){
@@ -359,8 +416,12 @@ function refreshCustom(){
  if(!panel){render();return}
  const focused=document.activeElement?.dataset?.act
  const previous=panel.querySelector('.rowStep')?.getBoundingClientRect().top
- panel.innerHTML=counterPanel(p,customIndex,speechButton())
+ panel.innerHTML=counterPanel(p,customIndex,speechButton(),focusMode)
+ translateDOM(panel,activeLang())
+ const subBox=$('#subCounterBox')
+ if(subBox){subBox.innerHTML=subCountersPanel(p);translateDOM(subBox,activeLang())}
  $('#cueList').innerHTML=cuesList(p)
+ translateDOM($('#cueList'),activeLang())
  const next=panel.querySelector('.rowStep')?.getBoundingClientRect().top
  if(previous!==undefined&&next!==undefined&&window.scrollY>0&&next!==previous){
   window.scrollBy({top:next-previous,behavior:'instant'})
@@ -378,7 +439,7 @@ function manualEditor(edit){
 let lotID=0,photoPending=null
 function refreshTools(){
  const root=$('#projectTools')
- if(root&&page==='personalProject')root.innerHTML=projectTools(state.notebook[customIndex])
+ if(root&&page==='personalProject'){root.innerHTML=projectTools(state.notebook[customIndex]);translateDOM(root,activeLang())}
 }
 function showCost(){
  open('Proje maliyeti',costView(state,state.notebook[customIndex]))
@@ -436,7 +497,7 @@ function studio(){
  <div class="stats"><span><b>${state.learned.length}</b>Teknik</span><span><b>${pieces}</b>Eser</span><span><b>${state.days.length}</b>Aktif gün</span></div></div>
  <section class="desk">
  <div class="deskTabs" aria-label="Atölye bölümleri" role="group">${[['summary','Özet'],['decor','Dekor'],['badges','Rozetler']].map(([id,name])=>btn('desk:'+id,name,'','aria-pressed="'+(studioPane===id)+'"')).join('')}</div>
- ${studioPane==='summary'?` ${notebookCard()}${btn('inventory',icon('yarn')+' İpliklerim · '+(state.stock||[]).reduce((sum,l)=>sum+l.grams,0)+' g','soft full')}<div class="weekArea">${weekly()}</div>
+ ${studioPane==='summary'?` ${notebookCard()}<div class="studioStashRow">${btn('inventory',icon('yarn')+' İpliklerim · '+(state.stock||[]).reduce((sum,l)=>sum+l.grams,0)+' g','soft')}${btn('gear',icon('needles')+' Şiş ve tığlarım · '+(state.gear||[]).length,'soft')}</div>${btn('toolkit:shaping',icon('ruler')+' Örgü araçları · Hesaplayıcı ve sözlük','soft full')}<div class="weekArea">${weekly()}</div>
 `:studioPane==='decor'?`
   <div class="panel"><h2>Dekorlar</h2><p>Öğrendikçe puan kazan, atölyeni güzelleştir.</p>
  ${decor.map(([name,cost],i)=>`<button class="list" data-act="buy:${i}"><span class="num">${icon(['star','leaf','home'][i])}</span><span><strong>${name}</strong><span class="meta">${state.owned.includes(i)?on(i)?'Kaldır':'Yerleştir':cost+' yün puanı'}</span></span>${icon(on(i)?'check':'plus')}</button>`).join('')}
@@ -481,7 +542,7 @@ function render(top=false){
  applyLang(lang)
  header()
  translateDOM($('#top'),lang)
- main.innerHTML=({paywall:()=>paywallView(state,storeView()),personalProject:()=>projectPage(state.notebook[customIndex],customIndex,speechButton(),focusMode,!!ios),onboard:()=>onboarding(state,!!ios&&!plus),plan:()=>planView(state),how:()=>quickLesson(state,howId,howStep,speechButton()),mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed,returnTo)})[page]()
+ main.innerHTML=({paywall:()=>paywallView(state,storeView()),personalProject:()=>projectPage(state.notebook[customIndex],customIndex,speechButton(),focusMode,!!ios,timerStart!==null,liveTimerExtra()),onboard:()=>onboarding(state,!!ios&&!plus),plan:()=>planView(state),how:()=>quickLesson(state,howId,howStep,speechButton()),mini:()=>miniPage(state,speechButton(),miniHelp),row:()=>rowPage(state,speechButton(),firstEarned),first:()=>firstPage(state,firstEarned,speechButton()),home,learn,projects:library,studio,lesson:lessonPage,counter,drill:()=>rehearsal(state,pattern,handSwitch(),placed,returnTo)})[page]()
  translateDOM(main,lang)
  if(top&&previous&&previous!==page&&page!=='onboard'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
   const index=id=>tabs.findIndex(([key])=>key===id)
@@ -508,8 +569,9 @@ function render(top=false){
  else if(focused)document.querySelector('[data-act="'+focused+'"]')?.focus({preventScroll:true})
 }
 function nav(next){
+ if(page==='personalProject'&&next!=='personalProject')flushTimer(false)
  if(modal.open)close()
- if(next!=='counter')setFocus(false)
+ if(next!=='counter'&&next!=='personalProject')setFocus(false)
  window.speechSynthesis?.cancel()
  if(next==='first'&&!state.first.at)next='home'
  page=next
@@ -527,7 +589,9 @@ async function setFocus(on){
  }catch{toast('Odak modu açık. Ekran kilidini engellemek bu cihazda desteklenmiyor.')}
 }
 document.addEventListener('visibilitychange',()=>{
- if(!document.hidden){
+ if(document.hidden){
+  flushTimer(true)
+ }else{
   if(focusMode)setFocus(true)
   if(page==='home'&&!modal.open)render()
  }
@@ -803,6 +867,7 @@ function act(raw){
   const n=limit
   limit+=12
   $('#results').innerHTML=gallery()
+  translateDOM($('#results'),activeLang())
   document.querySelectorAll('#results .tile')[n]?.focus()
   return
  }
@@ -829,6 +894,71 @@ function act(raw){
   confirmAction('Kendi atölyen','Örnek ilerleme ve bu profilde yaptığın değişiklikler silinecek. Yeni atölyene 60 yün puanıyla başlayacaksın.','fresh','Yeni profil oluştur');return
  case 'fresh':state=initial(false);state.onboard=newDraft(state);locked=false;save();nav('onboard');return
  case 'inventory':showStock();return
+ case 'gear':showGear();return
+ case 'gearItem':
+  gearID=i||0
+  open(gearID?'Aracı düzenle':'Şiş veya tığ ekle',gearEditor(state.gear?.find(g=>g.id===gearID)));return
+ case 'gearBusy':
+  if(toggleGearBusy(state,i)){save();if(page==='studio')render();showGear()}
+  return
+ case 'discardGear':
+  confirmAction('Aracı sil?','Bu şiş veya tığ envanterden kaldırılacak.','deleteGear:'+i,'Sil');return
+ case 'deleteGear':
+  state.gear=(state.gear||[]).filter(g=>g.id!==i);save();if(page==='studio')render();showGear();return
+ case 'toolkit':
+  showToolkit(arg||'shaping');return
+ case 'tkMode':
+  if(arg==='inc'||arg==='dec'){tkState.mode=arg;showToolkit('shaping')}
+  return
+ case 'tkSizeKind':
+  if(arg==='needles'||arg==='hook'){tkState.sizeKind=arg;showToolkit('sizes')}
+  return
+ case 'tkMm':
+  if(arg){tkState.mm=arg;showToolkit('sizes')}
+  return
+ case 'tkGlossary':
+  if(['all','hook','needles'].includes(arg)){tkState.gCraft=arg;showToolkit('glossary')}
+  return
+ case 'toggleTimer':
+  if(page!=='personalProject'||!state.notebook?.[customIndex])return
+  if(timerStart===null)startTimer()
+  else flushTimer(true)
+  return
+ case 'newSubCounter':
+  if(page!=='personalProject'||!state.notebook?.[customIndex])return
+  open('Ek sayaç ekle',counterForm());return
+ case 'subPreset':{
+  const presets=[['4 sıra tekrarı',4],['6 sıra burgu',6],['Kol eksiltmesi',8]]
+  const f=modal.querySelector('form'),pick=presets[i]
+  if(f&&pick){f.elements.namedItem('name').value=pick[0];f.elements.namedItem('cycle').value=pick[1];f.elements.namedItem('linked').checked=true}
+  return
+ }
+ case 'subStep':{
+  const p=state.notebook?.[customIndex]
+  const [,cid,deltaStr]=raw.split(':')
+  const c=p?.counters?.find(x=>x.id===Number(cid))
+  if(!c||page!=='personalProject')return
+  const hit=stepCounter(c,Number(deltaStr))
+  if(Number(deltaStr)>0)ios?.postMessage({event:'row'})
+  save();refreshCustom()
+  if(hit)toast(c.name+' · '+c.cycle+' sıra tekrarı tamamlandı!')
+  return
+ }
+ case 'subReset':{
+  const p=state.notebook?.[customIndex],c=p?.counters?.find(x=>x.id===i)
+  if(!c||page!=='personalProject')return
+  c.value=0;save();refreshCustom();return
+ }
+ case 'subLink':{
+  const p=state.notebook?.[customIndex],c=p?.counters?.find(x=>x.id===i)
+  if(!c||page!=='personalProject')return
+  c.linked=!c.linked;save();refreshCustom();return
+ }
+ case 'subDrop':{
+  const p=state.notebook?.[customIndex]
+  if(!p||page!=='personalProject')return
+  p.counters=(p.counters||[]).filter(x=>x.id!==i);save();refreshCustom();return
+ }
  case 'lot':
   lotID=i||0
   open(lotID?'İpliği düzenle':'İplik ekle',lotEditor(state.stock?.find(l=>l.id===lotID)));return
@@ -896,11 +1026,15 @@ function act(raw){
  case 'advanceCustom':case 'undoCustom':{
   const p=state.notebook?.[i]
   if(!p||page!=='personalProject'||customIndex!==i)return
-  const next=p.row+(action==='advanceCustom'?1:-1)
+  const delta=action==='advanceCustom'?1:-1
+  const next=p.row+delta
   if(next<0||next>measure(p).total)return
   p.row=next
-  if(action==='advanceCustom'){track(state);ios?.postMessage({event:'row'})}
-  window.speechSynthesis?.cancel();save();refreshCustom();return
+  const hits=syncLinkedCounters(p,delta)
+  if(delta>0){track(state);ios?.postMessage({event:'row'})}
+  window.speechSynthesis?.cancel();save();refreshCustom()
+  if(hits.length)toast(hits.map(c=>c.name+' ('+c.cycle+')').join(', ')+' tamamlandı!')
+  return
  }
  case 'removeCustom':confirmAction('Projeyi sil?','Tarif, günlük, sayaç, maliyet ve medya kopyaları silinecek. Kullanılan iplikler stoğa geri eklenmez.','deleteCustom:'+i,'Evet, sil');return
  case 'deleteCustom':state.notebook.splice(i,1);save();nav('home');book();return
@@ -1014,7 +1148,7 @@ function act(raw){
   speechSynthesis.cancel()
   const speechText=$('.asking')?[$('.gripTitle').innerText,$('.gripResult [role=status]').innerText].join('. '):$('#spoken').innerText+($('.orbit strong')?' '+$('.orbit strong').innerText:'')
   const speech=new SpeechSynthesisUtterance(speechText)
-  speech.lang='tr-TR';speech.rate=.85;speech.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('Sesli anlatım kullanılamadı.')}
+  speech.lang=SPEECH_LANGS[activeLang()]||'tr-TR';speech.rate=.85;speech.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('Sesli anlatım kullanılamadı.')}
   speechSynthesis.speak(speech);return
  }
  case 'focus':setFocus(!focusMode);render(true);return
@@ -1130,8 +1264,23 @@ document.addEventListener('input',e=>{
   $('#matches').textContent=term?count?count+' sonuç':'Eşleşme yok. Daha kısa bir ad dene.':''
   return
  }
+ if(e.target.form?.dataset.form==='tkShaping'){
+  const fd=new FormData(e.target.form)
+  tkState.cur=Number(fd.get('current'));tkState.delta=Number(fd.get('delta'))
+  const out=$('#tkOut')
+  if(out){out.innerHTML=renderShapingResult(tkState.cur,tkState.delta,tkState.mode);translateDOM(out,activeLang())}
+  return
+ }
+ if(e.target.form?.dataset.form==='tkYarn'){
+  const fd=new FormData(e.target.form)
+  tkState.yarn={origSkeins:Number(fd.get('origSkeins')),origGrams:Number(fd.get('origGrams')),origMeters:Number(fd.get('origMeters')),newGrams:Number(fd.get('newGrams')),newMeters:Number(fd.get('newMeters')),bufferPct:Number(fd.get('bufferPct'))}
+  const out=$('#tkOut')
+  if(out){out.innerHTML=renderYarnResult(tkState.yarn);translateDOM(out,activeLang())}
+  return
+ }
  if(e.target.form?.dataset.form==='labor'){
-  $('#liveCost').innerHTML=previewCost(state.notebook[customIndex],new FormData(e.target.form));return
+  $('#liveCost').innerHTML=previewCost(state.notebook[customIndex],new FormData(e.target.form))
+  translateDOM($('#liveCost'),activeLang());return
  }
  if(e.target.dataset?.custom!==undefined){
   state.notebook[Number(e.target.dataset.custom)].note=e.target.value;save();return
@@ -1177,6 +1326,21 @@ modal.addEventListener('change',async e=>{
 modal.addEventListener('submit',e=>{
  e.preventDefault()
  const data=new FormData(e.target),form=e.target.dataset.form
+ if(form==='gear'){
+  const error=putGear(state,data,gearID)
+  if(error){$('#supplyError').textContent=error;return}
+  save()
+  if(page==='studio')render()
+  showGear()
+  return
+ }
+ if(form==='subCounter'){
+  const p=state.notebook?.[customIndex]
+  if(!p)return
+  const error=addCounter(p,data)
+  if(error){$('#error').textContent=error;return}
+  save();close();refreshCustom();return
+ }
  if(form==='lot'){
   const error=putLot(state,data,lotID)
   if(error){$('#supplyError').textContent=error;return}

@@ -55,7 +55,7 @@ function affirm(s,plus){
 }
 function shortcuts(s){
  return `<div class="quickBar" role="navigation" aria-label="Hızlı erişim">
- ${[['book','book','Defterim'],['inventory','yarn','İpliklerim'],['drill:'+recommended(s),'play','Prova'],['goal','calendar','Hedefim']].map(([key,sym,label])=>`<button class="quickPill" data-act="${key}">${icon(sym,21)} ${label}</button>`).join('')}
+ ${[['book','book','Defterim'],['inventory','yarn','İpliklerim'],['toolkit:shaping','ruler','Araçlar'],['drill:'+recommended(s),'play','Prova']].map(([key,sym,label])=>`<button class="quickPill" data-act="${key}">${icon(sym,21)} ${label}</button>`).join('')}
  </div>`
 }
 export function landing(s,card,plus=false,personal=''){

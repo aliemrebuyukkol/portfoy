@@ -19,7 +19,12 @@ const paths={
  mark:'M6 21V3h12v18l-6-4Z', expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
  user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 1 1 16 0Z',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
- gift:'M3 8h18v4H3ZM5 12v9h14v-9M12 8v13M12 8C3 9 4 1 8 3q3 1 4 5c9 1 8-7 4-5q-3 1-4 5Z'
+ gift:'M3 8h18v4H3ZM5 12v9h14v-9M12 8v13M12 8C3 9 4 1 8 3q3 1 4 5c9 1 8-7 4-5q-3 1-4 5Z',
+ ruler:'M3 7h18v10H3ZM7 7v4m4-4v3m4-3v4m4-4v3',
+ timer:'M10 2h4m-2 12 3-3m5 2a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
+ pause:'M7 5h3v14H7ZM14 5h3v14h-3Z',
+ reset:'M4 12a8 8 0 1 1 2.3 5.6M4 12V7m0 5h5',
+ link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5'
 }
 export function icon(name,n=20,fill=false){
  return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
